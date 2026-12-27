@@ -1,7 +1,7 @@
 # 브랜치 AI Ledger 통합 인덱스
 
-생성 시각: 2026-10-14T05:42:23.582Z
-통합 브랜치: main
+생성 시각: 2026-12-27T12:29:31.144Z
+통합 브랜치: develop
 
 이 파일은 통합 브랜치에서 `npm --prefix .agent run branch:index`로 재생성합니다.
 기능 브랜치에서는 이 파일을 수정하지 않습니다.
@@ -18,6 +18,7 @@
 - unknown | chore__record-api-integration-tracking | scope 없음 | FEI-100-110 record API integration | .agent/branch-ledger/branches/chore__record-api-integration-tracking/20260621T152928Z-chore__record-api-integration-tracking-fei-100-110-record-api-integration.md
 - unknown | feature__community-trip-voting | scope 없음 | community thread feed and trip sticker voting | .agent/branch-ledger/branches/feature__community-trip-voting/20260825T031654Z-feature__community-trip-voting-community-thread-feed-and-trip-sticker-voting.md
 - unknown | feature__community-trip-voting | scope 없음 | vote region selection and candidate count | .agent/branch-ledger/branches/feature__community-trip-voting/20260913T165524Z-feature__community-trip-voting-vote-region-selection-and-candidate-count.md
+- unknown | feature__community-trip-voting | scope 없음 | develop integration and nationwide tagging | .agent/branch-ledger/branches/feature__community-trip-voting/20260916T080259Z-feature__community-trip-voting-develop-integration-and-nationwide-tagging.md
 - unknown | feature__feed-slide-polish | scope 없음 | 홈 배치 및 커뮤니티 슬라이드 | .agent/branch-ledger/branches/feature__feed-slide-polish/implementation.md
 - unknown | feature__frontend-api-integration-fei-141-180 | scope 없음 | FEI 141-180 frontend API integration | .agent/branch-ledger/branches/feature__frontend-api-integration-fei-141-180/20260623T003736Z-feature__frontend-api-integration-fei-141-180-fei-141-180-frontend-api-integration.md
 - unknown | feature__home-api-integration | scope 없음 | FEI-120 and FEI-121: HomePage API Integration | .agent/branch-ledger/branches/feature__home-api-integration/20260622T105334Z-feature__home-api-integration-fei-120-and-fei-121-homepage-api-integration.md

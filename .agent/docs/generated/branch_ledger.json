@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-10-14T05:42:23.582Z",
-  "integrationBranch": "main",
+  "generatedAt": "2026-12-27T12:29:31.144Z",
+  "integrationBranch": "develop",
   "entries": [
     {
       "id": "20260823T230734Z-bugfix__map-collaboration-reliability-note",
@@ -101,6 +101,16 @@
       "status": "",
       "title": "vote region selection and candidate count",
       "file": ".agent/branch-ledger/branches/feature__community-trip-voting/20260913T165524Z-feature__community-trip-voting-vote-region-selection-and-candidate-count.md"
+    },
+    {
+      "id": "20260916T080259Z-feature__community-trip-voting-develop-integration-and-nationwide-tagging",
+      "branch": "feature__community-trip-voting",
+      "branchKey": "feature__community-trip-voting",
+      "createdAt": "",
+      "scope": "",
+      "status": "",
+      "title": "develop integration and nationwide tagging",
+      "file": ".agent/branch-ledger/branches/feature__community-trip-voting/20260916T080259Z-feature__community-trip-voting-develop-integration-and-nationwide-tagging.md"
     },
     {
       "id": "implementation",

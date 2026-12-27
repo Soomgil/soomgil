@@ -19,10 +19,12 @@
       "language": "TypeScript",
       "dependencies": [
         "@stomp/stompjs",
+        "@svg-maps/south-korea",
         "@tailwindcss/vite",
         "axios",
         "exifr",
         "express",
+        "gsap",
         "heic2any",
         "html-to-image",
         "mapbox-gl",
@@ -195,14 +197,21 @@
           "scriptLang": "ts",
           "scriptSetup": true,
           "headings": [],
-          "images": [],
+          "images": [
+            {
+              "src": "@/assets/backgrounds/guest-farewell.jpg",
+              "alt": ""
+            }
+          ],
           "forms": 0,
           "classNames": [
             "app-layout",
-            "service-footer",
-            "{"
+            "guest-farewell",
+            "service-footer"
           ],
-          "assetRefs": []
+          "assetRefs": [
+            "@/assets/backgrounds/guest-farewell.jpg"
+          ]
         },
         {
           "path": "frontend/src/components/auth/OAuthButtons.vue",
@@ -483,12 +492,7 @@
               "text": "{{ title }}"
             }
           ],
-          "images": [
-            {
-              "src": "user.profileImageUrl",
-              "alt": "프로필 이미지"
-            }
-          ],
+          "images": [],
           "forms": 0,
           "classNames": [
             "material-symbols-rounded",
@@ -524,8 +528,80 @@
           "assetRefs": []
         },
         {
+          "path": "frontend/src/components/common/ProfileImage.vue",
+          "relativePath": "src/components/common/ProfileImage.vue",
+          "kind": "component",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [],
+          "images": [
+            {
+              "src": "src",
+              "alt": "alt"
+            }
+          ],
+          "forms": 0,
+          "classNames": [
+            "profile-image",
+            "profile-initial"
+          ],
+          "assetRefs": []
+        },
+        {
+          "path": "frontend/src/components/common/SheetHandle.vue",
+          "relativePath": "src/components/common/SheetHandle.vue",
+          "kind": "component",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [],
+          "images": [],
+          "forms": 0,
+          "classNames": [
+            "sidebar-sheet-handle"
+          ],
+          "assetRefs": []
+        },
+        {
           "path": "frontend/src/components/community/PopularStoryCarousel.vue",
           "relativePath": "src/components/community/PopularStoryCarousel.vue",
+          "kind": "component",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [
+            {
+              "level": 2,
+              "id": "",
+              "text": "{{ tr('인기 여행기', 'Popular stories') }}"
+            }
+          ],
+          "images": [
+            {
+              "src": "item.image",
+              "alt": ""
+            }
+          ],
+          "forms": 0,
+          "classNames": [
+            "===",
+            "active:",
+            "album-board",
+            "album-controls",
+            "album-head",
+            "album-scenery",
+            "index",
+            "material-symbols-rounded",
+            "playback",
+            "popular-carousel",
+            "position",
+            "story-dot",
+            "{",
+            "}"
+          ],
+          "assetRefs": []
+        },
+        {
+          "path": "frontend/src/components/community/StoryCard.vue",
+          "relativePath": "src/components/community/StoryCard.vue",
           "kind": "component",
           "scriptLang": "ts",
           "scriptSetup": true,
@@ -540,46 +616,6 @@
             {
               "src": "story.image",
               "alt": "story.title"
-            },
-            {
-              "src": "story.authorProfileImageUrl",
-              "alt": ""
-            }
-          ],
-          "forms": 0,
-          "classNames": [
-            "author-avatar",
-            "carousel-controls",
-            "featured-author",
-            "featured-copy",
-            "featured-photo",
-            "featured-polaroid",
-            "featured-stats",
-            "featured-story",
-            "featured-summary",
-            "material-symbols-rounded",
-            "photo-caption",
-            "popular-carousel",
-            "read-story",
-            "slide-count"
-          ],
-          "assetRefs": []
-        },
-        {
-          "path": "frontend/src/components/community/StoryCard.vue",
-          "relativePath": "src/components/community/StoryCard.vue",
-          "kind": "component",
-          "scriptLang": "ts",
-          "scriptSetup": true,
-          "headings": [],
-          "images": [
-            {
-              "src": "story.image",
-              "alt": "story.title"
-            },
-            {
-              "src": "story.authorProfileImageUrl",
-              "alt": "`${story.author} 프로필 사진`"
             }
           ],
           "forms": 0,
@@ -594,7 +630,10 @@
             "flex",
             "flex-col",
             "font-bold",
+            "font-semibold",
+            "gap-1",
             "gap-2",
+            "gap-3",
             "group",
             "group-hover:scale-105",
             "h-6",
@@ -603,7 +642,12 @@
             "hover:shadow-[0_12px_32px_rgba(0,102,255,0.08)]",
             "items-center",
             "justify-center",
+            "leading-snug",
+            "line-clamp-2",
+            "material-symbols-rounded",
             "mb-2",
+            "ml-auto",
+            "mt-3",
             "object-cover",
             "overflow-hidden",
             "p-4",
@@ -611,8 +655,14 @@
             "rounded-[24px]",
             "rounded-full",
             "text-[10px]",
+            "text-base",
+            "text-ink",
             "text-left",
+            "text-muted",
+            "text-muted/60",
+            "text-sm",
             "text-white",
+            "text-xs",
             "transition-all",
             "transition-transform",
             "w-6",
@@ -644,10 +694,6 @@
               "alt": ""
             },
             {
-              "src": "visibleStory.authorProfileImageUrl",
-              "alt": "`${visibleStory.author} 프로필 사진`"
-            },
-            {
               "src": "currentStoryPhoto(visibleStory)",
               "alt": "visibleStory.title"
             }
@@ -656,20 +702,21 @@
           "classNames": [
             "active:",
             "carousel-btn",
-            "fc-avatar",
             "feed-drag-preview",
             "feed-layout",
             "feed-photo-count",
             "feed-photo-nav",
             "material-symbols-rounded",
-            "muted",
             "next",
             "next-btn",
+            "note-avatar",
             "prev",
             "prev-btn",
-            "small",
+            "reader-author",
+            "reader-bar",
+            "reader-tags",
+            "report-link",
             "story-action-bar",
-            "story-author",
             "story-body",
             "story-detail-panel",
             "story-feed",
@@ -678,22 +725,17 @@
             "story-like-button",
             "story-overlay",
             "story-overlay-backdrop",
-            "story-overlay-close",
             "story-overlay-panel",
             "story-post",
             "story-post-head",
             "story-post-photo-frame",
             "story-post-photo-img",
-            "story-report-btn",
-            "tag",
-            "tag-row",
+            "story-tag",
             "visibleStory.likedByMe",
             "{",
             "}"
           ],
-          "assetRefs": [
-            "/images/랜딩페이지/korea_hero.png"
-          ]
+          "assetRefs": []
         },
         {
           "path": "frontend/src/components/community/StoryPostPreview.vue",
@@ -709,10 +751,6 @@
             }
           ],
           "images": [
-            {
-              "src": "auth.user.profileImageUrl",
-              "alt": "내 프로필 사진"
-            },
             {
               "src": "photos[photoIndex]",
               "alt": "title"
@@ -749,6 +787,20 @@
           "assetRefs": []
         },
         {
+          "path": "frontend/src/components/community/StoryReactionIcon.vue",
+          "relativePath": "src/components/community/StoryReactionIcon.vue",
+          "kind": "component",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [],
+          "images": [],
+          "forms": 0,
+          "classNames": [
+            "reaction-icon"
+          ],
+          "assetRefs": []
+        },
+        {
           "path": "frontend/src/components/community/StoryWriteModal.vue",
           "relativePath": "src/components/community/StoryWriteModal.vue",
           "kind": "component",
@@ -758,60 +810,208 @@
             {
               "level": 1,
               "id": "",
-              "text": "{{ isEditMode ? '여행기 수정' : '여행기 작성' }}"
-            },
-            {
-              "level": 2,
-              "id": "",
-              "text": "기록할 여행 *"
-            },
-            {
-              "level": 2,
-              "id": "",
-              "text": "사진 구성 *"
+              "text": "edit_note {{ isEditMode ? '여행기 수정' : '여행기 쓰기' }}"
             }
           ],
-          "images": [
-            {
-              "src": "photo.media.servingUrl ?? photo.media.publicUrl ?? ''",
-              "alt": "`여행 사진 ${photoPage * PHOTOS_PER_PAGE + idx + 1}`"
-            }
-          ],
+          "images": [],
           "forms": 1,
           "classNames": [
+            "<=",
+            "completionCount}",
+            "done:",
+            "isEditMode",
             "material-symbols-rounded",
-            "photo-strip",
-            "photo-strip__check",
-            "photo-strip__cover",
-            "photo-strip__empty",
-            "photo-strip__item",
-            "photo-strip__nav",
-            "photo-strip__row",
-            "photo-strip__upload",
-            "photo-strip__viewport",
-            "required-mark",
-            "selection-note",
-            "sr-only",
+            "progress-track",
+            "selectedTrip",
             "story-overlay",
             "story-overlay-backdrop",
             "story-overlay-panel",
             "story-write-close",
             "story-write-editor",
-            "story-write-eyebrow",
             "story-write-form",
             "story-write-header",
             "story-write-header__meta",
             "story-write-panel",
             "story-write-progress",
             "story-write-workspace",
-            "trip-select-wrap",
-            "trip-select-wrap__arrow",
             "write-section",
             "write-section__heading",
             "write-section__number",
-            "{"
+            "writer-tabs",
+            "{",
+            "{done:n",
+            "||",
+            "}"
           ],
           "assetRefs": []
+        },
+        {
+          "path": "frontend/src/components/home/HomeDiscovery.vue",
+          "relativePath": "src/components/home/HomeDiscovery.vue",
+          "kind": "component",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [
+            {
+              "level": 2,
+              "id": "home-places-title",
+              "text": "추천 여행지"
+            },
+            {
+              "level": 2,
+              "id": "home-stories-title",
+              "text": "여행자들의 이야기"
+            }
+          ],
+          "images": [
+            {
+              "src": "place.thumbnailUrl",
+              "alt": ""
+            }
+          ],
+          "forms": 0,
+          "classNames": [
+            "avatar",
+            "cover",
+            "discovery",
+            "home-place-card",
+            "home-stories",
+            "home-story-card",
+            "material-symbols-rounded",
+            "places",
+            "retry",
+            "section-heading",
+            "status",
+            "stories",
+            "story-info"
+          ],
+          "assetRefs": []
+        },
+        {
+          "path": "frontend/src/components/home/HomeFilm.vue",
+          "relativePath": "src/components/home/HomeFilm.vue",
+          "kind": "component",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [],
+          "images": [
+            {
+              "src": "landing ? destination.landingArt : destination.art",
+              "alt": ""
+            }
+          ],
+          "forms": 0,
+          "classNames": [
+            "art",
+            "controls",
+            "disableZoom",
+            "film",
+            "hidden",
+            "material-symbols-rounded",
+            "paused",
+            "paused:",
+            "still:",
+            "{",
+            "||",
+            "}"
+          ],
+          "assetRefs": []
+        },
+        {
+          "path": "frontend/src/components/home/HomeGallery.vue",
+          "relativePath": "src/components/home/HomeGallery.vue",
+          "kind": "component",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [
+            {
+              "level": 2,
+              "id": "daily-heading",
+              "text": "오늘의 숨길"
+            }
+          ],
+          "images": [
+            {
+              "src": "currentPhoto.imageUrl",
+              "alt": "currentPhoto.title || photoTitle"
+            },
+            {
+              "src": "photo.thumbnailUrl || photo.imageUrl",
+              "alt": ""
+            },
+            {
+              "src": "artwork.imageUrl",
+              "alt": "artwork.title || artwork.placeName || '여행 사진'"
+            }
+          ],
+          "forms": 0,
+          "classNames": [
+            "!previews.length",
+            "2",
+            "<=",
+            "caption",
+            "controls",
+            "frame",
+            "gallery-dots",
+            "gallery-grid",
+            "home-artwork-title",
+            "home-backdrop",
+            "home-photo-status",
+            "material-symbols-rounded",
+            "pair:",
+            "previews",
+            "previews.length",
+            "section-heading",
+            "single:",
+            "viewer",
+            "{",
+            "}"
+          ],
+          "assetRefs": []
+        },
+        {
+          "path": "frontend/src/components/home/TravelTest.vue",
+          "relativePath": "src/components/home/TravelTest.vue",
+          "kind": "component",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [
+            {
+              "level": 2,
+              "id": "quiz-title",
+              "text": "마음에 드는 풍경 4장을 골라주세요"
+            }
+          ],
+          "images": [
+            {
+              "src": "personalityFriends",
+              "alt": ""
+            }
+          ],
+          "forms": 0,
+          "classNames": [
+            "album-action",
+            "choices",
+            "close",
+            "done",
+            "friends",
+            "invite",
+            "invite-copy",
+            "issued:",
+            "primary",
+            "quiz-link",
+            "travel-choice",
+            "travel-result",
+            "travel-test",
+            "{",
+            "}"
+          ],
+          "assetRefs": [
+            "@/assets/backgrounds/mbti-personality-friends.jpg",
+            "@/assets/backgrounds/pass-scenes.jpg",
+            "@/assets/backgrounds/travel-choices.webp",
+            "@/assets/images/soomgil.svg"
+          ]
         },
         {
           "path": "frontend/src/components/itinerary/RouteTransportPanel.vue",
@@ -855,7 +1055,7 @@
             "app-footer-inner"
           ],
           "assetRefs": [
-            "@/assets/images/soomgil_logo_extract.png"
+            "@/assets/images/soomgil.svg"
           ]
         },
         {
@@ -885,7 +1085,7 @@
             "}"
           ],
           "assetRefs": [
-            "@/assets/images/soomgil_text_logo.png"
+            "@/assets/images/soomgil.svg"
           ]
         },
         {
@@ -903,6 +1103,20 @@
             "flex-col",
             "min-h-screen",
             "{"
+          ],
+          "assetRefs": []
+        },
+        {
+          "path": "frontend/src/components/layout/HeaderIcon.vue",
+          "relativePath": "src/components/layout/HeaderIcon.vue",
+          "kind": "component",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [],
+          "images": [],
+          "forms": 0,
+          "classNames": [
+            "name"
           ],
           "assetRefs": []
         },
@@ -944,23 +1158,28 @@
             "onboarding-header__progress"
           ],
           "assetRefs": [
-            "@/assets/images/soomgil_logo_none_text.png"
+            "@/assets/images/soomgil.svg"
           ]
         },
         {
-          "path": "frontend/src/components/layout/ServiceBackdrop.vue",
-          "relativePath": "src/components/layout/ServiceBackdrop.vue",
+          "path": "frontend/src/components/layout/TravelCompanion.vue",
+          "relativePath": "src/components/layout/TravelCompanion.vue",
           "kind": "component",
-          "scriptLang": "js",
-          "scriptSetup": false,
+          "scriptLang": "ts",
+          "scriptSetup": true,
           "headings": [],
           "images": [],
           "forms": 0,
           "classNames": [
-            "service-backdrop"
+            "companion",
+            "purpose",
+            "||"
           ],
           "assetRefs": [
-            "@/assets/backgrounds/sky-watercolor-background.webp"
+            "@/assets/backgrounds/face-bite.jpg",
+            "@/assets/backgrounds/face-rest.jpg",
+            "@/assets/backgrounds/face-snap.jpg",
+            "@/assets/backgrounds/face-trek.jpg"
           ]
         },
         {
@@ -978,6 +1197,8 @@
             "erasing:",
             "map-drawing-overlay",
             "map-drawing-stroke",
+            "selected:",
+            "stroke-hit",
             "tool",
             "{"
           ],
@@ -993,6 +1214,12 @@
           "images": [],
           "forms": 0,
           "classNames": [
+            "(item.drawing.label?.length",
+            "0)",
+            "60",
+            ">",
+            "??",
+            "dense:",
             "map-object",
             "map-object-handle",
             "map-object-hitbox",
@@ -1004,7 +1231,9 @@
             "map-object-rotation-line",
             "map-object-selection",
             "map-object-sticker",
-            "{"
+            "pin-note-text",
+            "{",
+            "}"
           ],
           "assetRefs": []
         },
@@ -1014,23 +1243,26 @@
           "kind": "component",
           "scriptLang": "ts",
           "scriptSetup": true,
-          "headings": [],
-          "images": [
+          "headings": [
             {
-              "src": "member.profileImageUrl",
-              "alt": ""
+              "level": 4,
+              "id": "",
+              "text": "누구의 취향을 볼까요?"
             }
           ],
+          "images": [],
           "forms": 0,
           "classNames": [
             "active:",
             "enabled",
             "map-taste-control",
             "material-symbols-rounded",
+            "taste-common",
             "taste-description",
             "taste-members",
             "taste-panel",
             "taste-reload",
+            "taste-scope",
             "taste-switch",
             "taste-switch-row",
             "taste-tab-indicator",
@@ -1060,8 +1292,22 @@
           "assetRefs": []
         },
         {
-          "path": "frontend/src/components/mypage/LikedPlacesModal.vue",
-          "relativePath": "src/components/mypage/LikedPlacesModal.vue",
+          "path": "frontend/src/components/map/WorkspaceIcon.vue",
+          "relativePath": "src/components/map/WorkspaceIcon.vue",
+          "kind": "component",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [],
+          "images": [],
+          "forms": 0,
+          "classNames": [
+            "workspace-icon"
+          ],
+          "assetRefs": []
+        },
+        {
+          "path": "frontend/src/components/mypage/ArchiveDialog.vue",
+          "relativePath": "src/components/mypage/ArchiveDialog.vue",
           "kind": "component",
           "scriptLang": "ts",
           "scriptSetup": true,
@@ -1069,8 +1315,33 @@
             {
               "level": 2,
               "id": "",
-              "text": "star 가고 싶은 장소"
-            },
+              "text": "{{ stories?'auto_stories':'star' }} {{ stories?'내 여행기':'꼭 가고 싶은 장소' }}"
+            }
+          ],
+          "images": [],
+          "forms": 1,
+          "classNames": [
+            "2}",
+            "<=",
+            "archive",
+            "archive-list",
+            "archive-panel",
+            "count",
+            "material-symbols-rounded",
+            "row",
+            "tiles",
+            "{few:",
+            "{journal:stories}"
+          ],
+          "assetRefs": []
+        },
+        {
+          "path": "frontend/src/components/mypage/LikedPlacesModal.vue",
+          "relativePath": "src/components/mypage/LikedPlacesModal.vue",
+          "kind": "component",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [
             {
               "level": 3,
               "id": "",
@@ -1083,13 +1354,10 @@
               "alt": "place.placeName"
             }
           ],
-          "forms": 1,
+          "forms": 0,
           "classNames": [
             "material-symbols-rounded",
-            "modal-scroll-container",
             "mypage-place-card",
-            "mypage-places-grid",
-            "mypage-section-title",
             "place-desc-text",
             "place-image-placeholder",
             "place-img-wrap",
@@ -1099,19 +1367,6 @@
             "place-tag-pill",
             "place-tag-row",
             "place-title-h3",
-            "saved-board-content",
-            "saved-board-empty",
-            "saved-board-heading",
-            "saved-board-pagination",
-            "saved-board-panel",
-            "saved-board-search",
-            "saved-note-board",
-            "section-icon",
-            "section-icon--sky",
-            "story-overlay",
-            "story-overlay-backdrop",
-            "story-overlay-close",
-            "story-overlay-panel",
             "{"
           ],
           "assetRefs": []
@@ -1124,62 +1379,20 @@
           "scriptSetup": true,
           "headings": [
             {
-              "level": 2,
+              "level": 3,
               "id": "",
-              "text": "auto_stories 내 여행기"
+              "text": "{{ story.title }}"
             }
           ],
-          "images": [
-            {
-              "src": "story.image",
-              "alt": "story.title"
-            },
-            {
-              "src": "story.authorProfileImageUrl",
-              "alt": "`${story.author} 프로필 사진`"
-            }
-          ],
+          "images": [],
           "forms": 0,
           "classNames": [
-            "===",
-            "active:",
-            "material-symbols-rounded",
-            "modal-scroll-container",
-            "my-stories-modal-content",
-            "my-stories-modal-grid",
-            "my-stories-modal-scroll",
-            "my-stories-pagination",
-            "mypage-empty-desc",
-            "mypage-empty-icon",
-            "mypage-empty-state",
-            "mypage-empty-state--inline",
-            "mypage-empty-title",
-            "mypage-header-search-row",
-            "mypage-search-inline",
-            "mypage-section-header",
-            "mypage-section-title",
-            "mypage-stories-magazine",
-            "mypage-story-magazine-item",
-            "page",
-            "pageNumber",
-            "section-icon",
-            "section-icon--violet",
-            "story-magazine-author",
-            "story-magazine-author-copy",
-            "story-magazine-avatar",
-            "story-magazine-body",
-            "story-magazine-image-wrap",
-            "story-magazine-tags",
-            "story-magazine-thumb",
-            "story-magazine-title",
-            "story-overlay",
-            "story-overlay-backdrop",
-            "story-overlay-close",
-            "story-overlay-panel",
-            "story-published-at",
-            "story-stats-row",
-            "{",
-            "}"
+            "place-info-wrap",
+            "place-region-category",
+            "place-tag-row",
+            "place-title-h3",
+            "reactions",
+            "story-tile"
           ],
           "assetRefs": []
         },
@@ -1229,6 +1442,107 @@
             "story-overlay-panel"
           ],
           "assetRefs": []
+        },
+        {
+          "path": "frontend/src/components/mypage/StoryCover.vue",
+          "relativePath": "src/components/mypage/StoryCover.vue",
+          "kind": "component",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [],
+          "images": [
+            {
+              "src": "story.image",
+              "alt": ""
+            }
+          ],
+          "forms": 0,
+          "classNames": [
+            "illustrated",
+            "scene",
+            "story-cover"
+          ],
+          "assetRefs": [
+            "@/assets/backgrounds/friends-album.jpg",
+            "@/assets/backgrounds/travel-seoul.webp"
+          ]
+        },
+        {
+          "path": "frontend/src/components/mypage/StoryReactions.vue",
+          "relativePath": "src/components/mypage/StoryReactions.vue",
+          "kind": "component",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [],
+          "images": [],
+          "forms": 0,
+          "classNames": [
+            "sr-only",
+            "story-reactions"
+          ],
+          "assetRefs": []
+        },
+        {
+          "path": "frontend/src/components/mypage/TravelFootprints.vue",
+          "relativePath": "src/components/mypage/TravelFootprints.vue",
+          "kind": "component",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [
+            {
+              "level": 2,
+              "id": "",
+              "text": "여행 발자취"
+            },
+            {
+              "level": 3,
+              "id": "",
+              "text": "{{ saved.length ? saved.length+'개 지역을 다녀왔어요' : readOnly ? '아직 방문 기록이 없어요' : '첫 번째 스탬프를 찍어보세요' }}"
+            },
+            {
+              "level": 2,
+              "id": "",
+              "text": "{{ readOnly ? '여행 스탬프' : '방문 기록' }}"
+            }
+          ],
+          "images": [
+            {
+              "src": "`/stamps/${id}.webp`",
+              "alt": ""
+            },
+            {
+              "src": "`/stamps/${active}.webp`",
+              "alt": ""
+            }
+          ],
+          "forms": 0,
+          "classNames": [
+            "!saved.includes(id),",
+            "===",
+            "book",
+            "choices",
+            "collection",
+            "id",
+            "imprint",
+            "imprint:",
+            "map-legend",
+            "material-symbols-rounded",
+            "next-row",
+            "primary",
+            "saved.includes(p.id)",
+            "stamp-preview",
+            "stamp-window",
+            "stamps",
+            "unvisited:",
+            "visited",
+            "visited:",
+            "{",
+            "}"
+          ],
+          "assetRefs": [
+            "/stamps/${active}.webp",
+            "/stamps/${id}.webp"
+          ]
         },
         {
           "path": "frontend/src/components/onboarding/MapSectionTour.vue",
@@ -1313,18 +1627,14 @@
             {
               "src": "placeImage(item.place)",
               "alt": "item.place.placeName"
-            },
-            {
-              "src": "member.profileImageUrl",
-              "alt": "멤버 프로필"
             }
           ],
           "forms": 1,
           "classNames": [
-            "[",
             "discovery-copy",
             "discovery-match-icon",
             "discovery-match-label",
+            "discovery-match-pill",
             "discovery-match-row",
             "discovery-match-value",
             "discovery-members",
@@ -1336,14 +1646,16 @@
             "discovery-result",
             "discovery-results",
             "discovery-scheduled",
-            "discovery-search",
             "discovery-spinner",
             "discovery-state",
             "discovery-state--error",
             "discovery-tabs",
             "discovery-thumb",
             "full-heart",
-            "material-symbols-rounded"
+            "material-symbols-rounded",
+            "planner-place-search",
+            "saved-more",
+            "search-summary"
           ],
           "assetRefs": []
         },
@@ -1468,7 +1780,7 @@
           ],
           "images": [
             {
-              "src": "logoUrl",
+              "src": "/soomgil-mark.svg",
               "alt": "숨길 로고"
             },
             {
@@ -1529,7 +1841,7 @@
             "{"
           ],
           "assetRefs": [
-            "@/assets/images/soomgil_logo_none_text.png"
+            "/soomgil-mark.svg"
           ]
         },
         {
@@ -1577,28 +1889,36 @@
               "level": 3,
               "id": "member-list-title",
               "text": "멤버"
-            }
-          ],
-          "images": [
+            },
             {
-              "src": "member.user.profileImageUrl",
-              "alt": "`${member.user.displayName} 프로필 사진`"
+              "level": 3,
+              "id": "invite-list-title",
+              "text": "초대 코드"
             }
           ],
+          "images": [],
           "forms": 0,
           "classNames": [
             "access-content",
             "access-error",
             "access-header",
             "access-list",
+            "access-list__body",
             "access-modal",
             "access-overlay",
             "access-section",
             "access-section__head",
+            "btn",
+            "compact",
+            "danger",
             "eyebrow",
             "icon-btn",
+            "invite-actions",
+            "invite-list",
             "material-symbols-rounded",
-            "member-avatar"
+            "member-avatar",
+            "primary",
+            "text-action"
           ],
           "assetRefs": []
         },
@@ -1667,6 +1987,8 @@
           "images": [],
           "forms": 0,
           "classNames": [
+            "?",
+            "inline",
             "range-apply",
             "range-clear",
             "range-close",
@@ -1674,9 +1996,25 @@
             "range-fields",
             "range-grid",
             "range-month",
-            "range-overlay",
             "range-weekday",
             "{outside:day.outside,endpoint:day.value===start||day.value===end,between:start&&end&&day.value>start&&day.value<end}"
+          ],
+          "assetRefs": []
+        },
+        {
+          "path": "frontend/src/components/trip/TripPeriodPicker.vue",
+          "relativePath": "src/components/trip/TripPeriodPicker.vue",
+          "kind": "component",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [],
+          "images": [],
+          "forms": 0,
+          "classNames": [
+            "material-symbols-rounded",
+            "period-calendar",
+            "period-card-copy",
+            "trip-period-card"
           ],
           "assetRefs": []
         },
@@ -1707,7 +2045,7 @@
             {
               "level": 3,
               "id": "trip-settings-title",
-              "text": "여행 관리"
+              "text": "luggage 여행 관리"
             },
             {
               "level": 4,
@@ -1725,14 +2063,10 @@
               "text": "참여 중인 멤버"
             }
           ],
-          "images": [
-            {
-              "src": "member.profileImageUrl",
-              "alt": "`${member.displayName} 프로필 사진`"
-            }
-          ],
+          "images": [],
           "forms": 1,
           "classNames": [
+            "===",
             "[",
             "advanced-modal",
             "advanced-overlay",
@@ -1740,7 +2074,6 @@
             "danger-button",
             "danger-zone",
             "delete-confirmation",
-            "eyebrow",
             "field",
             "form-label",
             "form-label-text",
@@ -1754,6 +2087,7 @@
             "invite-link-box",
             "invite-link-icon",
             "invite-share-section",
+            "managed-trip",
             "management-section",
             "management-section-head",
             "management-section-icon",
@@ -1767,6 +2101,7 @@
             "member-list",
             "member-name",
             "member-role",
+            "member.role",
             "members-header",
             "members-tab-content",
             "modal-body",
@@ -1776,13 +2111,12 @@
             "modal-overlay",
             "modal-tabs",
             "open,",
-            "period-card-copy",
+            "owner:",
             "primary",
             "show:",
             "trip-create-actions",
             "trip-create-error",
             "trip-create-form",
-            "trip-period-card",
             "trip-settings-card",
             "trip-settings-overlay",
             "trip-settings-tab-content",
@@ -1814,20 +2148,17 @@
             "vote-setup__cta",
             "vote-setup__destination",
             "vote-setup__error",
-            "vote-setup__eyebrow",
             "vote-setup__footer",
             "vote-setup__header",
             "vote-setup__hint",
             "vote-setup__hint--warn",
-            "vote-setup__lead",
+            "vote-setup__icon",
             "vote-setup__panel",
+            "vote-setup__quantity",
             "vote-setup__row",
             "vote-setup__row--question",
             "vote-setup__row--regions",
             "vote-setup__row-copy",
-            "vote-setup__row-icon",
-            "vote-setup__row-icon--count",
-            "vote-setup__row-icon--region",
             "vote-setup__stepper",
             "vote-setup__title"
           ],
@@ -1839,72 +2170,16 @@
           "kind": "component",
           "scriptLang": "ts",
           "scriptSetup": true,
-          "headings": [
-            {
-              "level": 2,
-              "id": "",
-              "text": "진행 중인 투표가 없어요"
-            },
-            {
-              "level": 2,
-              "id": "",
-              "text": "투표가 진행 중이에요"
-            },
-            {
-              "level": 2,
-              "id": "",
-              "text": "내 투표를 제출했어요"
-            },
-            {
-              "level": 1,
-              "id": "",
-              "text": "어디로 갈까요?"
-            }
-          ],
+          "headings": [],
           "images": [],
           "forms": 0,
           "classNames": [
             "material-symbols-rounded",
-            "page-hero",
-            "page-hero__actions",
-            "page-hero__copy",
-            "page-hero__gradient",
-            "page-hero__lead",
-            "page-hero__title",
             "page-with-hero",
             "section",
             "trip-vote",
             "trip-vote__back",
-            "trip-vote__close",
-            "trip-vote__cta",
-            "trip-vote__cta--ai",
-            "trip-vote__ghost",
-            "trip-vote__hero",
-            "trip-vote__hero-actions",
-            "trip-vote__idle",
-            "trip-vote__layout",
-            "trip-vote__narrow",
-            "trip-vote__observer-card",
-            "trip-vote__observer-copy",
-            "trip-vote__observer-cta",
-            "trip-vote__observer-progress",
-            "trip-vote__observer-progress-head",
-            "trip-vote__panel",
-            "trip-vote__progress",
-            "trip-vote__restart",
-            "trip-vote__result-actions",
-            "trip-vote__state-eyebrow",
-            "trip-vote__state-header",
-            "trip-vote__state-lead",
-            "trip-vote__waiting-actions",
-            "trip-vote__waiting-bar",
-            "trip-vote__waiting-caption",
-            "trip-vote__waiting-card",
-            "trip-vote__waiting-copy",
-            "trip-vote__waiting-heading",
-            "trip-vote__waiting-overview",
-            "trip-vote__waiting-progress",
-            "trip-vote__waiting-summary",
+            "vote-return",
             "{"
           ],
           "assetRefs": []
@@ -1936,15 +2211,14 @@
           "classNames": [
             "material-symbols-rounded",
             "vote-deck",
+            "vote-deck__add",
             "vote-deck__address",
-            "vote-deck__badge",
             "vote-deck__caption",
             "vote-deck__category",
             "vote-deck__controls",
             "vote-deck__count",
-            "vote-deck__count-unit",
-            "vote-deck__count-value",
             "vote-deck__counter",
+            "vote-deck__label",
             "vote-deck__name",
             "vote-deck__nav",
             "vote-deck__nav--next",
@@ -1954,12 +2228,34 @@
             "vote-deck__scrim",
             "vote-deck__slide",
             "vote-deck__stage",
-            "vote-deck__step",
-            "vote-deck__step--add",
+            "vote-deck__stepper",
             "vote-deck__thumb",
             "vote-deck__thumb-badge",
             "vote-deck__thumbs",
             "{"
+          ],
+          "assetRefs": []
+        },
+        {
+          "path": "frontend/src/components/voting/VotePostcards.vue",
+          "relativePath": "src/components/voting/VotePostcards.vue",
+          "kind": "component",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [],
+          "images": [
+            {
+              "src": "place.thumbnailUrl!",
+              "alt": "place.name || '투표한 여행지'"
+            }
+          ],
+          "forms": 0,
+          "classNames": [
+            "fallback",
+            "heart",
+            "material-symbols-rounded",
+            "postcards",
+            "print"
           ],
           "assetRefs": []
         },
@@ -2012,7 +2308,7 @@
             {
               "level": 2,
               "id": "",
-              "text": "함께 고른 여행지를 확인해보세요"
+              "text": "{{ rows.length ? '함께 고른 여행지를 확인해보세요' : '투표 결과' }}"
             }
           ],
           "images": [
@@ -2029,11 +2325,9 @@
             "sr-only",
             "vote-result",
             "vote-result__all",
-            "vote-result__badge",
             "vote-result__body",
             "vote-result__count",
             "vote-result__empty",
-            "vote-result__favorite",
             "vote-result__header",
             "vote-result__list",
             "vote-result__media",
@@ -2041,6 +2335,7 @@
             "vote-result__rank",
             "vote-result__row",
             "vote-result__selected",
+            "vote-result__tools",
             "{"
           ],
           "assetRefs": []
@@ -2055,35 +2350,35 @@
             {
               "level": 2,
               "id": "",
-              "text": "shopping_bag 스티커 보드"
+              "text": "내가 고른 곳 {{ rows.length }}"
             }
           ],
-          "images": [
-            {
-              "src": "row.candidate.thumbnailUrl",
-              "alt": "row.candidate.name ?? '후보 썸네일'"
-            }
-          ],
+          "images": [],
           "forms": 0,
           "classNames": [
             "material-symbols-rounded",
             "vote-cart",
-            "vote-cart__dot",
-            "vote-cart__dots",
             "vote-cart__empty",
             "vote-cart__header",
-            "vote-cart__hint",
-            "vote-cart__item",
-            "vote-cart__list",
-            "vote-cart__name",
             "vote-cart__remaining",
             "vote-cart__reset",
-            "vote-cart__stepper",
-            "vote-cart__submit",
-            "vote-cart__thumb",
-            "vote-cart__thumb--empty",
             "vote-cart__title",
-            "{"
+            "vote-cart__total",
+            "vote-cart__undo"
+          ],
+          "assetRefs": []
+        },
+        {
+          "path": "frontend/src/components/voting/VoteSummary.vue",
+          "relativePath": "src/components/voting/VoteSummary.vue",
+          "kind": "component",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [],
+          "images": [],
+          "forms": 0,
+          "classNames": [
+            "vote-summary"
           ],
           "assetRefs": []
         },
@@ -2162,118 +2457,66 @@
           "headings": [
             {
               "level": 1,
-              "id": "",
-              "text": "{{ locale === 'en' ? 'Travel stories' : '여행 이야기' }}"
+              "id": "stories-title",
+              "text": "{{ tr('여행 이야기', 'Travel stories') }}"
             },
             {
               "level": 2,
               "id": "",
-              "text": "방금 도착한 여행 이야기"
+              "text": "{{ tr('여행기 둘러보기', 'Explore stories') }}"
             },
             {
               "level": 3,
               "id": "",
               "text": "{{ story.title }}"
-            },
-            {
-              "level": 3,
-              "id": "",
-              "text": "{{ adjacentDragStory.title }}"
-            },
-            {
-              "level": 3,
-              "id": "",
-              "text": "{{ visibleStory.title }}"
             }
           ],
           "images": [
             {
-              "src": "story.image",
-              "alt": "story.title"
-            },
-            {
-              "src": "story.authorProfileImageUrl",
-              "alt": "`${story.author} 프로필 사진`"
-            },
-            {
-              "src": "adjacentDragStory.image",
+              "src": "@/assets/backgrounds/community-scene-journal.jpg",
               "alt": ""
             },
             {
-              "src": "visibleStory.authorProfileImageUrl",
-              "alt": "`${visibleStory.author} 프로필 사진`"
-            },
-            {
-              "src": "currentStoryPhoto(visibleStory)",
-              "alt": "visibleStory.title"
+              "src": "story.image",
+              "alt": "story.title"
             }
           ],
           "forms": 0,
           "classNames": [
             "===",
             "active:",
-            "carousel-btn",
             "community-content-container",
             "community-empty",
             "community-page",
             "community-pagination",
             "community-paper",
-            "community-pill",
-            "community-pill-primary",
-            "community-story-search",
             "currentPage",
-            "eyebrow",
-            "fc-avatar",
-            "feed-drag-preview",
-            "feed-layout",
-            "feed-photo-count",
-            "feed-photo-nav",
-            "latest-stories-eyebrow",
+            "editorial-banner",
+            "filled:searchQuery",
             "latest-stories-header",
-            "latest-stories-icon",
             "latest-stories-section",
             "latest-stories-title",
-            "latest-stories-tools",
             "material-symbols-rounded",
             "muted",
-            "next",
-            "next-btn",
             "page",
-            "page-hero",
-            "page-hero__copy",
-            "page-hero__eyebrow",
-            "page-hero__lead",
-            "page-hero__title",
-            "page-with-hero",
             "pg-arrow",
             "pg-btn",
             "pg-num",
-            "prev",
-            "prev-btn",
-            "primary-page-hero",
-            "search-box",
-            "search-box__button",
             "section",
             "small",
-            "story-action-bar",
-            "story-author",
-            "story-body",
+            "stat-label",
             "story-card-grid",
-            "story-detail-panel",
-            "story-feed",
-            "story-feed-window",
-            "story-heart-button",
-            "story-like-button",
-            "story-overlay",
-            "story-overlay-backdrop",
-            "story-overlay-close",
-            "story-overlay-panel",
+            "story-compose",
+            "story-copy",
+            "story-hero",
+            "story-intro",
             "story-photo-placeholder",
-            "story-post",
-            "story-post-head",
-            "story-post-photo-frame",
-            "story-post-photo-img",
-            "story-report-btn",
+            "story-results",
+            "story-scene",
+            "story-search-controls",
+            "story-search-field",
+            "story-sort",
+            "story-tag",
             "story-tile",
             "story-tile-author",
             "story-tile-author-name",
@@ -2287,12 +2530,16 @@
             "story-tile-summary",
             "story-tile-tags",
             "story-tile-title",
+            "story-toolbar",
+            "story-topics",
             "story-view-toggle",
-            "story-write-pill",
-            "story.likedByMe,"
+            "story.likedByMe,",
+            "today-pick-section",
+            "{",
+            "}"
           ],
           "assetRefs": [
-            "/images/랜딩페이지/korea_hero.png"
+            "@/assets/backgrounds/community-scene-journal.jpg"
           ]
         },
         {
@@ -2304,55 +2551,31 @@
           "headings": [
             {
               "level": 1,
-              "id": "",
-              "text": "어디로 떠나고 싶으세요?"
-            },
-            {
-              "level": 2,
-              "id": "",
-              "text": "{{ photoTitle }}"
+              "id": "home-heading",
+              "text": "오늘은 어디로 떠날까요?"
             }
           ],
-          "images": [
-            {
-              "src": "currentPhoto.imageUrl",
-              "alt": "currentPhoto.title || photoTitle"
-            }
-          ],
+          "images": [],
           "forms": 1,
           "classNames": [
-            "home-artwork-actions",
-            "home-artwork-caption",
-            "home-artwork-credit",
-            "home-artwork-cta-row",
-            "home-artwork-footer",
-            "home-artwork-info",
-            "home-artwork-label",
-            "home-artwork-title",
-            "home-backdrop",
-            "home-canvas",
-            "home-explore-link",
-            "home-gallery",
-            "home-ink-underlay",
-            "home-photo-controls",
-            "home-photo-count",
-            "home-photo-status",
-            "home-plan-link",
+            "destination",
+            "home-content",
+            "home-hero",
             "home-search",
             "home-search-history",
             "home-search-history-heading",
             "home-search-position",
-            "home-sr-only",
+            "home-sections",
+            "home-width",
             "material-symbols-rounded",
             "paper-search",
             "paper-search-field",
             "paper-search-icon",
             "paper-search-input",
-            "paper-search-submit"
+            "paper-search-submit",
+            "suggestions"
           ],
-          "assetRefs": [
-            "@/assets/textures/ink-reveal-mask.png"
-          ]
+          "assetRefs": []
         },
         {
           "path": "frontend/src/pages/LandingPage.vue",
@@ -2364,113 +2587,28 @@
             {
               "level": 1,
               "id": "",
-              "text": "함께 그리는 설렘, 여행의 모든 순간"
-            },
-            {
-              "level": 2,
-              "id": "",
-              "text": "여행 계획, 이제 함께 한곳에서"
-            },
-            {
-              "level": 3,
-              "id": "",
-              "text": "가고 싶은 곳을 함께 골라요"
-            },
-            {
-              "level": 3,
-              "id": "",
-              "text": "한 지도에서 일정을 함께 그려요"
-            },
-            {
-              "level": 3,
-              "id": "",
-              "text": "AI와 함께 동선을 다듬어요"
-            },
-            {
-              "level": 2,
-              "id": "",
-              "text": "피드 속 코스를 내 일정으로 가져오세요."
-            },
-            {
-              "level": 3,
-              "id": "",
-              "text": "{{ journey.title }}"
-            },
-            {
-              "level": 2,
-              "id": "",
-              "text": "다음 여행을 찾아볼까요?"
+              "text": "나의 여행 취향은? 사진 네 장으로 찾아요"
             }
           ],
           "images": [
             {
-              "src": "logoImg",
+              "src": "@/assets/images/soomgil.svg",
               "alt": "Soomgil"
-            },
-            {
-              "src": "/images/한밭수목원/한밭수목원_1_공공3유형.jpg",
-              "alt": "한밭수목원 풍경"
-            },
-            {
-              "src": "journey.image",
-              "alt": "journey.title"
             }
           ],
           "forms": 0,
           "classNames": [
-            "is-visible",
-            "landing-ai-demo",
-            "landing-ai-demo__badge",
-            "landing-ai-demo__route",
-            "landing-button",
-            "landing-button--classic",
-            "landing-button--large",
-            "landing-button--light",
-            "landing-button--outline",
-            "landing-classic-actions",
-            "landing-classic-content",
-            "landing-classic-kicker",
-            "landing-classic-lead",
-            "landing-classic-logo",
-            "landing-feed-preview",
-            "landing-feed-preview__header",
-            "landing-final",
-            "landing-hero",
-            "landing-hero--classic",
-            "landing-hero-background",
-            "landing-hero-shade",
-            "landing-itinerary-demo",
-            "landing-itinerary-demo__heading",
-            "landing-itinerary-demo__place",
-            "landing-match-demo",
-            "landing-match-demo__avatars",
-            "landing-match-demo__copy",
-            "landing-match-demo__members",
-            "landing-match-demo__score",
-            "landing-page",
-            "landing-process",
-            "landing-process-grid",
-            "landing-reveal",
-            "landing-section-heading",
-            "landing-step-icon",
-            "landing-step-icon--green",
-            "landing-step-icon--rose",
-            "landing-step-number",
-            "landing-stories",
-            "landing-stories-copy",
-            "landing-story-author",
-            "landing-story-content",
-            "landing-story-grid",
-            "material-symbols-rounded"
+            "intro",
+            "pill",
+            "welcome",
+            "wrap"
           ],
           "assetRefs": [
-            "/images/랜딩페이지/daejeon.png",
-            "/images/랜딩페이지/gyeongju.png",
-            "/images/랜딩페이지/jeju.png",
-            "/images/랜딩페이지/jeonju.png",
-            "/images/랜딩페이지/korea_hero.png",
-            "/images/한밭수목원/한밭수목원_1_공공3유형.jpg",
-            "@/assets/images/soomgil_logo_extract.png"
+            "@/assets/backgrounds/collection-scene-editorial.jpg",
+            "@/assets/backgrounds/community-scene-editorial.jpg",
+            "@/assets/backgrounds/friends-airport.jpg",
+            "@/assets/backgrounds/trips-scene-editorial.jpg",
+            "@/assets/images/soomgil.svg"
           ]
         },
         {
@@ -2494,38 +2632,27 @@
           "images": [],
           "forms": 1,
           "classNames": [
-            "app-shell",
-            "auth-card",
             "auth-check",
             "auth-feedback-slot",
             "auth-field-wrap",
-            "auth-form",
             "auth-form-head",
             "auth-form-options",
-            "auth-main-action",
-            "auth-modern-card",
-            "auth-modern-card--split",
-            "auth-modern-form",
-            "auth-modern-page",
-            "auth-page",
             "auth-submit-error",
             "auth-success-message",
             "auth-switch",
-            "auth-visual-content",
-            "auth-visual-image",
-            "auth-visual-panel",
-            "btn",
             "divider",
-            "eyebrow",
             "field",
+            "guest",
+            "guest-form",
+            "guest-submit",
+            "illustration",
+            "login",
             "material-symbols-rounded",
             "muted",
-            "primary",
-            "small"
+            "small",
+            "ticket"
           ],
-          "assetRefs": [
-            "/images/랜딩페이지/korea_hero.png"
-          ]
+          "assetRefs": []
         },
         {
           "path": "frontend/src/pages/MyPage.vue",
@@ -2536,53 +2663,85 @@
           "headings": [
             {
               "level": 1,
-              "id": "mypage-title",
-              "text": "여행으로 채운 나의 공간"
+              "id": "",
+              "text": "{{ displayName }} 님"
             },
             {
               "level": 2,
               "id": "",
-              "text": "{{ displayName }}"
+              "text": "나의 여행 취향"
+            },
+            {
+              "level": 3,
+              "id": "",
+              "text": "{{ companionName }}"
+            },
+            {
+              "level": 2,
+              "id": "section-liked-places-title",
+              "text": "꼭 가고 싶은 장소"
+            },
+            {
+              "level": 3,
+              "id": "",
+              "text": "{{ place.placeName }}"
+            },
+            {
+              "level": 2,
+              "id": "section-my-stories-title",
+              "text": "내 여행기"
+            },
+            {
+              "level": 2,
+              "id": "",
+              "text": "person_edit 프로필 수정"
             }
           ],
           "images": [
             {
-              "src": "displayUser.profileImageUrl",
-              "alt": "프로필 이미지"
+              "src": "profilePhoto",
+              "alt": ""
+            },
+            {
+              "src": "place.thumbnailUrl",
+              "alt": ""
+            },
+            {
+              "src": "previewPhoto",
+              "alt": "프로필 이미지 미리보기"
             }
           ],
           "forms": 0,
           "classNames": [
-            "account-page-hero",
-            "account-page-link",
+            "actions",
+            "activity-label",
+            "bars",
+            "copy",
+            "cover",
+            "default-photo",
+            "empty",
+            "heading",
+            "identity",
             "material-symbols-rounded",
-            "mypage-hero",
-            "mypage-hero__avatar",
-            "mypage-hero__content",
-            "mypage-page-heading",
-            "mypage-profile-card",
-            "mypage-shell",
-            "page-hero",
-            "page-hero__actions",
-            "page-hero__copy",
-            "page-hero__eyebrow",
-            "page-hero__lead",
-            "page-hero__title",
-            "page-with-hero",
-            "primary-page-hero",
-            "profile-avatar-col",
-            "profile-avatar-img",
-            "profile-avatar-wrap",
-            "profile-bio",
-            "profile-display-name",
-            "profile-handle",
-            "profile-header-card",
-            "profile-info-col",
-            "profile-stat-item",
-            "profile-stat-label",
-            "profile-stat-value",
-            "profile-stats-row",
-            "section",
+            "mypage-more-link",
+            "mypage-story-magazine-item",
+            "pages",
+            "passport",
+            "photo-button",
+            "photos",
+            "profile-bottom-col",
+            "profile-pass",
+            "signature",
+            "star",
+            "stories",
+            "story-magazine-title",
+            "story-meta",
+            "story-overlay",
+            "story-overlay-backdrop",
+            "story-overlay-close",
+            "story-overlay-panel",
+            "taste",
+            "taste-tags",
             "{"
           ],
           "assetRefs": []
@@ -2596,7 +2755,7 @@
           "headings": [
             {
               "level": 1,
-              "id": "",
+              "id": "journey-title",
               "text": "내 여행"
             },
             {
@@ -2617,12 +2776,12 @@
           ],
           "images": [
             {
-              "src": "trip.coverImageUrl!",
+              "src": "@/assets/backgrounds/trips-scene-journal.jpg",
               "alt": ""
             },
             {
-              "src": "member.user.profileImageUrl",
-              "alt": "member.user.displayName"
+              "src": "trip.coverImageUrl!",
+              "alt": ""
             }
           ],
           "forms": 1,
@@ -2634,16 +2793,17 @@
             "activeFilter",
             "app-shell",
             "btn",
-            "compact-title",
             "createModal.isOpen.value",
-            "eyebrow",
+            "editorial-banner",
             "field",
             "filter.value",
             "form-label",
             "form-label-text",
-            "getStatusCls(trip)",
+            "getTripStatus(trip)",
             "ghost",
             "icon-btn",
+            "journey-cover",
+            "journey-intro",
             "material-symbols-rounded",
             "modal-card",
             "modal-header",
@@ -2651,20 +2811,8 @@
             "my-trips-dashboard",
             "my-trips-timeline",
             "my-trips-timeline-wrapper",
-            "page-hero",
-            "page-hero__copy",
-            "page-hero__eyebrow",
-            "page-hero__lead",
-            "page-hero__title",
-            "page-with-hero",
-            "period-card-copy",
             "primary",
-            "primary-page-hero",
-            "search-box",
-            "section",
-            "section-title",
             "show:",
-            "sr-only",
             "timeline-card",
             "timeline-card-actions",
             "timeline-card-avatar-wrapper",
@@ -2678,7 +2826,6 @@
             "timeline-card-status-badge",
             "timeline-card-title",
             "timeline-card-vote",
-            "travel-page-head",
             "travel-paper",
             "trip-create-actions",
             "trip-create-button",
@@ -2690,6 +2837,7 @@
             "trip-create-modal",
             "trip-dashboard-layout",
             "trip-dashboard-main",
+            "trip-fields",
             "trip-intent-guide",
             "trip-list-head",
             "trip-list-section",
@@ -2698,16 +2846,19 @@
             "trip-members",
             "trip-options",
             "trip-pagination",
-            "trip-period-card",
-            "trip-search",
+            "trip-query",
             "trip-search-actions",
+            "trip-stamp",
             "trip-tabs",
+            "trip-ticket",
             "trip-toolbar",
             "trip-view-panel",
             "{",
             "}"
           ],
-          "assetRefs": []
+          "assetRefs": [
+            "@/assets/backgrounds/trips-scene-journal.jpg"
+          ]
         },
         {
           "path": "frontend/src/pages/NotFoundPage.vue",
@@ -2816,26 +2967,16 @@
           "images": [],
           "forms": 1,
           "classNames": [
-            "app-shell",
             "auth-back-to-login",
-            "auth-card",
-            "auth-form",
             "auth-form-head",
-            "auth-modern-card",
-            "auth-modern-card--split",
-            "auth-modern-form",
-            "auth-modern-page",
-            "auth-page",
-            "auth-visual-content",
-            "auth-visual-description--nowrap",
-            "auth-visual-image",
-            "auth-visual-panel",
-            "eyebrow",
-            "material-symbols-rounded"
+            "guest",
+            "guest-form",
+            "illustration",
+            "material-symbols-rounded",
+            "register",
+            "ticket"
           ],
-          "assetRefs": [
-            "/images/랜딩페이지/jeonju.png"
-          ]
+          "assetRefs": []
         },
         {
           "path": "frontend/src/pages/ResetPasswordPage.vue",
@@ -2860,37 +3001,25 @@
           "classNames": [
             "===",
             "active:",
-            "app-shell",
             "auth-back-to-login",
-            "auth-card",
             "auth-field-wrap",
-            "auth-form",
             "auth-form-head",
-            "auth-main-action",
-            "auth-modern-card",
-            "auth-modern-card--split",
-            "auth-modern-form",
-            "auth-modern-page",
-            "auth-page",
-            "auth-visual-content",
-            "auth-visual-image",
-            "auth-visual-panel",
-            "btn",
-            "eyebrow",
             "field",
+            "guest",
+            "guest-form",
+            "guest-submit",
+            "illustration",
             "material-symbols-rounded",
             "muted",
-            "primary",
-            "reset-password-card",
-            "reset-password-form",
-            "reset-password-visual-copy",
-            "reset-step-indicator",
+            "reset",
+            "reset-progress",
             "small",
             "step",
+            "ticket",
             "{"
           ],
           "assetRefs": [
-            "/images/랜딩페이지/korea_hero.png"
+            "@/assets/backgrounds/reset-passport.webp"
           ]
         },
         {
@@ -2902,7 +3031,7 @@
           "headings": [],
           "images": [
             {
-              "src": "m.profileImageUrl",
+              "src": "m.avatarUrl",
               "alt": "m.displayName || '멤버'"
             }
           ],
@@ -2941,12 +3070,7 @@
             {
               "level": 2,
               "id": "",
-              "text": "luggage 여행 {{ visibleTrips.length }}"
-            },
-            {
-              "level": 3,
-              "id": "",
-              "text": "{{ trip.title }}"
+              "text": "어디로 떠나볼까요?"
             },
             {
               "level": 2,
@@ -2957,6 +3081,16 @@
               "level": 3,
               "id": "",
               "text": "{{ place.name }}"
+            },
+            {
+              "level": 2,
+              "id": "",
+              "text": "luggage 내 여행 {{ visibleTrips.length }}"
+            },
+            {
+              "level": 3,
+              "id": "",
+              "text": "{{ trip.title }}"
             },
             {
               "level": 2,
@@ -2981,20 +3115,16 @@
           ],
           "images": [
             {
-              "src": "trip.coverImageUrl",
-              "alt": "trip.title"
+              "src": "'/images/랜딩페이지/'+region.image+'.png'",
+              "alt": ""
             },
             {
               "src": "place.thumbnailUrl",
               "alt": "place.name"
             },
             {
-              "src": "post.coverMedia?.servingUrl ?? post.coverMedia?.publicUrl ?? ''",
-              "alt": "post.title"
-            },
-            {
-              "src": "user.profileImageUrl",
-              "alt": "user.displayName"
+              "src": "trip.coverImageUrl",
+              "alt": "trip.title"
             }
           ],
           "forms": 1,
@@ -3003,14 +3133,17 @@
             "active:",
             "activeTab",
             "avatar",
+            "explorer",
+            "filters",
+            "finder",
+            "finder-clear",
+            "finder-field",
+            "finder-icon",
+            "finder-input",
+            "finder-submit",
+            "keywords",
             "material-symbols-rounded",
-            "paper-search",
-            "paper-search-clear",
-            "paper-search-field",
-            "paper-search-icon",
-            "paper-search-input",
-            "paper-search-submit",
-            "search-back-link",
+            "region",
             "search-body",
             "search-card",
             "search-card--place",
@@ -3018,7 +3151,6 @@
             "search-card--trip",
             "search-card--user",
             "search-card-author",
-            "search-card-avatar-fallback",
             "search-card-body",
             "search-card-eyebrow",
             "search-card-meta",
@@ -3030,7 +3162,6 @@
             "search-grid",
             "search-grid--users",
             "search-head",
-            "search-kicker",
             "search-more-btn",
             "search-page",
             "search-recent",
@@ -3039,21 +3170,18 @@
             "search-recent-item",
             "search-recent-list",
             "search-recent-remove",
-            "search-result-caption",
             "search-section",
             "search-section-count",
             "search-section-head",
             "search-section-icon",
-            "search-summary",
             "search-tab",
             "search-tabs",
+            "search-width",
             "tab.key",
             "{",
             "}"
           ],
-          "assetRefs": [
-            "@/assets/textures/ink-reveal-mask.png"
-          ]
+          "assetRefs": []
         },
         {
           "path": "frontend/src/pages/SettingsPage.vue",
@@ -3065,12 +3193,7 @@
             {
               "level": 1,
               "id": "",
-              "text": "나에게 맞는 여행 환경"
-            },
-            {
-              "level": 2,
-              "id": "",
-              "text": "{{ currentUser?.displayName || '여행자' }}"
+              "text": "{{ t('settings.title') }}"
             },
             {
               "level": 2,
@@ -3083,46 +3206,31 @@
               "text": "{{ t('settings.account') }}"
             }
           ],
-          "images": [
-            {
-              "src": "currentUser.profileImageUrl",
-              "alt": "currentUser?.displayName || 'User'"
-            }
-          ],
+          "images": [],
           "forms": 0,
           "classNames": [
-            "account-page-hero",
-            "account-page-link",
             "animate-spin",
-            "avatar-fallback",
             "btn",
             "bullet-icon",
             "danger-action-btn",
             "danger-bullet-item",
-            "email-icon",
             "error-status",
-            "lg:px-8",
             "loading-spinner-wrap",
             "loading-text",
             "material-symbols-rounded",
-            "max-w-6xl",
-            "mx-auto",
-            "page-hero",
-            "page-hero__actions",
-            "page-hero__copy",
-            "page-hero__eyebrow",
-            "page-hero__lead",
-            "page-hero__title",
-            "page-with-hero",
-            "panel-head-icon",
-            "panel-head-icon--orange",
-            "panel-head-icon--violet",
-            "panel-head-title-group",
+            "pref-head-icon",
+            "pref-head-icon--orange",
+            "pref-head-icon--violet",
+            "pref-head-title-group",
+            "pref-heading",
+            "pref-panel",
+            "pref-panel--danger",
+            "pref-panel--unified",
+            "pref-panel__head",
+            "pref-switch-control",
+            "pref-switch-track",
+            "preferences",
             "primary",
-            "primary-page-hero",
-            "profile-settings-page",
-            "px-4",
-            "py-8",
             "settings-actions-buttons",
             "settings-actions-status",
             "settings-cards-group",
@@ -3138,39 +3246,23 @@
             "settings-item__title",
             "settings-items-list",
             "settings-language-btn",
-            "settings-layout",
             "settings-loading-card",
             "settings-page",
-            "settings-panel",
-            "settings-panel--danger",
-            "settings-panel--unified",
-            "settings-panel__head",
             "settings-save-btn",
             "settings-save-status",
             "settings-section",
             "settings-section--actions",
             "settings-select-wrap",
-            "settings-summary",
-            "settings-summary__avatar",
-            "settings-summary__avatar-outer",
-            "settings-summary__avatar-wrap",
-            "settings-summary__bio",
-            "settings-summary__bio-section",
-            "settings-summary__cover",
-            "settings-summary__email-pill",
-            "settings-summary__email-section",
-            "settings-summary__name",
-            "settings-summary__profile",
-            "sm:px-6",
-            "summary-cover-art",
-            "switch-control",
-            "switch-track",
             "text-brand-rose",
             "visibility-segment-btn",
             "visibility-segmented-control",
             "{"
           ],
-          "assetRefs": []
+          "assetRefs": [
+            "@/assets/backgrounds/settings-1x.webp",
+            "@/assets/backgrounds/settings-2x.webp",
+            "@/assets/backgrounds/settings-3x.webp"
+          ]
         },
         {
           "path": "frontend/src/pages/StoriesPage.vue",
@@ -3278,6 +3370,85 @@
           "assetRefs": []
         },
         {
+          "path": "frontend/src/pages/SwipeActions.vue",
+          "relativePath": "src/pages/SwipeActions.vue",
+          "kind": "page",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [],
+          "images": [],
+          "forms": 0,
+          "classNames": [
+            "action-label",
+            "action-row",
+            "pick-disc",
+            "taste-actions"
+          ],
+          "assetRefs": []
+        },
+        {
+          "path": "frontend/src/pages/SwipeBurst.vue",
+          "relativePath": "src/pages/SwipeBurst.vue",
+          "kind": "page",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [],
+          "images": [],
+          "forms": 0,
+          "classNames": [
+            "bit",
+            "gust",
+            "main",
+            "pick-burst",
+            "wind"
+          ],
+          "assetRefs": []
+        },
+        {
+          "path": "frontend/src/pages/SwipeCollection.vue",
+          "relativePath": "src/pages/SwipeCollection.vue",
+          "kind": "page",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [],
+          "images": [
+            {
+              "src": "@/assets/backgrounds/collection-scene-journal.jpg",
+              "alt": ""
+            }
+          ],
+          "forms": 0,
+          "classNames": [
+            "album",
+            "breakdown",
+            "collection-hero",
+            "copy",
+            "cover",
+            "editorial-banner",
+            "inner",
+            "meter",
+            "tags",
+            "theme"
+          ],
+          "assetRefs": [
+            "@/assets/backgrounds/collection-scene-journal.jpg"
+          ]
+        },
+        {
+          "path": "frontend/src/pages/SwipeIcon.vue",
+          "relativePath": "src/pages/SwipeIcon.vue",
+          "kind": "page",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [],
+          "images": [],
+          "forms": 0,
+          "classNames": [
+            "pick-icon"
+          ],
+          "assetRefs": []
+        },
+        {
           "path": "frontend/src/pages/SwipePage.vue",
           "relativePath": "src/pages/SwipePage.vue",
           "kind": "page",
@@ -3287,7 +3458,7 @@
             {
               "level": 1,
               "id": "",
-              "text": "{{ onboardingMode ? '첫 여행 취향 찾기' : '취향 수집' }}"
+              "text": "{{ onboardingMode ? '첫 여행 취향 찾기' : '어디로 떠나고 싶나요?' }}"
             },
             {
               "level": 2,
@@ -3297,51 +3468,46 @@
           ],
           "images": [
             {
-              "src": "activePhoto",
-              "alt": "currentPlace.placeName"
+              "src": "cover(item)",
+              "alt": ""
             }
           ],
           "forms": 0,
           "classNames": [
-            "[swipeClass,",
             "app-shell",
+            "batch-message",
+            "board",
+            "boarding:",
             "btn",
-            "celebration-particle",
-            "celebration-ring",
+            "cheering:",
+            "friend",
             "lead",
             "material-symbols-rounded",
-            "page-hero",
-            "page-hero__copy",
-            "page-hero__eyebrow",
-            "page-hero__lead",
-            "page-hero__title",
-            "page-with-hero",
+            "next-batch",
             "panel",
+            "place-tile",
             "primary",
-            "primary-page-hero",
-            "ring-echo",
+            "reaction-error",
             "section",
-            "sketch-echo",
-            "swipe-breeze",
-            "swipe-card",
-            "swipe-celebration",
             "swipe-discovery",
-            "swipe-guide",
-            "swipe-guide--left",
-            "swipe-guide--right",
-            "swipe-guide--top",
             "swipe-help-btn",
             "swipe-layout",
             "swipe-main-column",
-            "swipe-place-placeholder",
             "swipe-stage",
-            "swipe-success",
-            "swipe-success-icon",
             "swipe-workspace-card",
             "swipeClass",
-            "{"
+            "taste-heading",
+            "taste-toolbar",
+            "taste-top",
+            "tile-empty",
+            "tile-title",
+            "undo-pick",
+            "{",
+            "}"
           ],
-          "assetRefs": []
+          "assetRefs": [
+            "@/assets/backgrounds/travel-friends.webp"
+          ]
         },
         {
           "path": "frontend/src/pages/TripInviteAcceptPage.vue",
@@ -3386,11 +3552,6 @@
           "headings": [
             {
               "level": 1,
-              "id": "user-profile-title",
-              "text": "{{ user.displayName }}님의 여행 공간"
-            },
-            {
-              "level": 2,
               "id": "",
               "text": "{{ user.displayName }}"
             },
@@ -3401,8 +3562,18 @@
             },
             {
               "level": 2,
-              "id": "section-liked-places-title",
-              "text": "star 슈퍼라이크한 장소"
+              "id": "",
+              "text": "여행 취향"
+            },
+            {
+              "level": 3,
+              "id": "",
+              "text": "{{ travelPreferences.styles[0]?.label }}"
+            },
+            {
+              "level": 2,
+              "id": "",
+              "text": "슈퍼라이크한 장소"
             },
             {
               "level": 3,
@@ -3412,114 +3583,44 @@
             {
               "level": 2,
               "id": "section-my-stories-title",
-              "text": "auto_stories {{ formatUiText(\"{0}님의 여행기\", \"Stories by {0}\", [user.displayName]) }}"
-            },
-            {
-              "level": 2,
-              "id": "",
-              "text": "explore 여행 취향"
+              "text": "여행기"
             }
           ],
           "images": [
             {
               "src": "user.profileImageUrl",
-              "alt": "프로필 이미지"
+              "alt": ""
             },
             {
-              "src": "(place.thumbnailUrl ?? '')",
-              "alt": "place.placeName"
-            },
-            {
-              "src": "story.image",
-              "alt": "story.title"
-            },
-            {
-              "src": "story.authorProfileImageUrl",
-              "alt": "`${story.author} 프로필 사진`"
+              "src": "place.thumbnailUrl",
+              "alt": ""
             }
           ],
           "forms": 0,
           "classNames": [
-            "account-page-hero",
-            "account-page-link",
-            "keepsake-board",
-            "keepsake-note",
-            "liked-places-layout",
+            "actions",
+            "activity-label",
+            "bars",
+            "copy",
+            "cover",
+            "empty",
+            "follow",
+            "heading",
+            "identity",
+            "locked",
             "material-symbols-rounded",
-            "mypage-body-container",
-            "mypage-empty-desc",
-            "mypage-empty-icon",
-            "mypage-empty-state",
-            "mypage-empty-title",
-            "mypage-glass-container",
-            "mypage-hero",
-            "mypage-hero__avatar",
-            "mypage-hero__content",
-            "mypage-more-link",
-            "mypage-page-heading",
-            "mypage-place-card",
-            "mypage-place-card--slider",
-            "mypage-places-slider",
-            "mypage-places-slider-wrapper",
-            "mypage-profile-card",
-            "mypage-section",
-            "mypage-section-content",
-            "mypage-section-header",
-            "mypage-section-title",
-            "mypage-shell",
-            "mypage-stories-magazine",
             "mypage-story-magazine-item",
-            "page-hero",
-            "page-hero__actions",
-            "page-hero__copy",
-            "page-hero__eyebrow",
-            "page-hero__lead",
-            "page-hero__title",
-            "page-with-hero",
-            "place-desc-text",
-            "place-img-wrap",
-            "place-info-wrap",
-            "place-region-category",
-            "place-super-like-btn",
-            "place-tag-pill",
-            "place-tag-row",
-            "place-title-h3",
-            "pref-empty",
-            "pref-empty-desc",
-            "pref-empty-icon",
-            "pref-empty-title",
-            "pref-style-bar",
-            "pref-style-fill",
-            "pref-style-header",
-            "pref-style-label",
-            "pref-style-list",
-            "pref-style-percent",
-            "pref-style-track",
-            "pref-tag-chip",
-            "pref-tag-list",
-            "preference-intro",
-            "preference-panel",
-            "primary",
-            "primary-page-hero",
-            "private-profile-lock",
-            "private-profile-lock__icon",
-            "profile-actions-row",
-            "profile-avatar-col",
-            "profile-avatar-img",
-            "profile-avatar-wrap",
-            "profile-bio",
-            "profile-bottom-col",
-            "profile-bottom-grid",
-            "profile-display-name",
-            "profile-empty-card",
-            "profile-handle",
-            "profile-header-card",
-            "profile-info-col",
-            "profile-pill-btn",
-            "profile-stat-item",
-            "profile-stat-label",
-            "profile-stat-value",
-            "profile-stats-row"
+            "pages",
+            "passport",
+            "photo-button",
+            "photos",
+            "profile-pass",
+            "signature",
+            "stories",
+            "story-meta",
+            "taste",
+            "taste-tags",
+            "visitor"
           ],
           "assetRefs": []
         },
@@ -3713,6 +3814,7 @@
           "relativePath": "src/api/http.test.ts",
           "imports": [
             "./http",
+            "@/realtime/collaborationSession",
             "vitest"
           ],
           "exports": []
@@ -4043,6 +4145,26 @@
           "exports": []
         },
         {
+          "path": "frontend/src/components/common/ProfileImage.test.ts",
+          "relativePath": "src/components/common/ProfileImage.test.ts",
+          "imports": [
+            "./ProfileImage.vue",
+            "@vue/test-utils",
+            "vitest"
+          ],
+          "exports": []
+        },
+        {
+          "path": "frontend/src/components/common/SheetHandle.test.ts",
+          "relativePath": "src/components/common/SheetHandle.test.ts",
+          "imports": [
+            "./SheetHandle.vue",
+            "@vue/test-utils",
+            "vitest"
+          ],
+          "exports": []
+        },
+        {
           "path": "frontend/src/components/community/PopularStoryCarousel.test.ts",
           "relativePath": "src/components/community/PopularStoryCarousel.test.ts",
           "imports": [
@@ -4051,6 +4173,36 @@
             "vitest"
           ],
           "exports": []
+        },
+        {
+          "path": "frontend/src/components/home/dailyDestination.test.ts",
+          "relativePath": "src/components/home/dailyDestination.test.ts",
+          "imports": [
+            "./dailyDestination",
+            "vitest"
+          ],
+          "exports": []
+        },
+        {
+          "path": "frontend/src/components/home/dailyDestination.ts",
+          "relativePath": "src/components/home/dailyDestination.ts",
+          "imports": [
+            "@/assets/backgrounds/home-busan.jpg",
+            "@/assets/backgrounds/home-daejeon.jpg",
+            "@/assets/backgrounds/home-gyeongju.jpg",
+            "@/assets/backgrounds/home-jeju.jpg",
+            "@/assets/backgrounds/home-seoul.jpg",
+            "@/assets/backgrounds/landscape-busan.jpg",
+            "@/assets/backgrounds/landscape-daejeon.jpg",
+            "@/assets/backgrounds/landscape-gyeongju.jpg",
+            "@/assets/backgrounds/landscape-jeju.jpg",
+            "@/assets/backgrounds/landscape-seoul.jpg"
+          ],
+          "exports": [
+            "dailyDestination",
+            "destinations",
+            "untilMidnight"
+          ]
         },
         {
           "path": "frontend/src/components/itinerary/RouteTransportPanel.test.ts",
@@ -4211,6 +4363,18 @@
             "MAP_STICKERS",
             "MapStickerDefinition",
             "stickerHref"
+          ]
+        },
+        {
+          "path": "frontend/src/components/map/stickyNotes.ts",
+          "relativePath": "src/components/map/stickyNotes.ts",
+          "imports": [
+            "@/types/itinerary"
+          ],
+          "exports": [
+            "isSticky",
+            "paperColor",
+            "papers"
           ]
         },
         {
@@ -4451,6 +4615,21 @@
           ]
         },
         {
+          "path": "frontend/src/composables/useStoryView.ts",
+          "relativePath": "src/composables/useStoryView.ts",
+          "imports": [
+            "@/api/user.api",
+            "@/types/community"
+          ],
+          "exports": [
+            "FALLBACK_IMAGE",
+            "StoryView",
+            "printDate",
+            "toStoryView",
+            "useStoryAuthors"
+          ]
+        },
+        {
           "path": "frontend/src/composables/useSwipe.ts",
           "relativePath": "src/composables/useSwipe.ts",
           "imports": [
@@ -4500,6 +4679,30 @@
           ],
           "exports": [
             "useToast"
+          ]
+        },
+        {
+          "path": "frontend/src/composables/useTravelType.test.ts",
+          "relativePath": "src/composables/useTravelType.test.ts",
+          "imports": [
+            "./useTravelType",
+            "vitest",
+            "vue"
+          ],
+          "exports": []
+        },
+        {
+          "path": "frontend/src/composables/useTravelType.ts",
+          "relativePath": "src/composables/useTravelType.ts",
+          "imports": [
+            "@/api/http",
+            "@/stores/auth.store",
+            "vue"
+          ],
+          "exports": [
+            "TravelCode",
+            "companionNames",
+            "useTravelType"
           ]
         },
         {
@@ -4574,7 +4777,11 @@
           "imports": [
             "./HomePage.vue",
             "@/api/award.api",
+            "@/api/community.api",
+            "@/api/place.api",
             "@/types/award",
+            "@/types/community",
+            "@/types/place",
             "@vue/test-utils",
             "pinia",
             "vitest"
@@ -4720,6 +4927,7 @@
             "./CommunityPage.vue",
             "./StoriesPage.vue",
             "./StoryWritePage.vue",
+            "@/components/community/StoryWriteModal.vue",
             "@vue/test-utils",
             "vitest"
           ],
@@ -5669,10 +5877,185 @@
           "animations": []
         },
         {
+          "path": "frontend/src/styles/archive-tile.css",
+          "relativePath": "src/styles/archive-tile.css",
+          "importsTailwind": false,
+          "tokens": [],
+          "classes": [
+            "is-unsaved",
+            "mypage-place-card",
+            "place-desc-text",
+            "place-image-placeholder",
+            "place-img-wrap",
+            "place-info-wrap",
+            "place-region-category",
+            "place-super-like-btn",
+            "place-tag-row",
+            "place-title-h3",
+            "reactions",
+            "story-cover",
+            "story-tile"
+          ],
+          "animations": []
+        },
+        {
+          "path": "frontend/src/styles/community-discovery.css",
+          "relativePath": "src/styles/community-discovery.css",
+          "importsTailwind": false,
+          "tokens": [],
+          "classes": [
+            "active",
+            "community-empty",
+            "community-page",
+            "community-paper",
+            "filled",
+            "latest-stories-header",
+            "latest-stories-title",
+            "material-symbols-rounded",
+            "reaction-icon",
+            "stat-label",
+            "story-card-grid",
+            "story-card-grid--list",
+            "story-compose",
+            "story-copy",
+            "story-intro",
+            "story-photo-placeholder",
+            "story-results",
+            "story-search-controls",
+            "story-search-field",
+            "story-sort",
+            "story-tag",
+            "story-tile",
+            "story-tile-author",
+            "story-tile-author-name",
+            "story-tile-avatar",
+            "story-tile-body",
+            "story-tile-footer",
+            "story-tile-image-wrap",
+            "story-tile-image-wrap--empty",
+            "story-tile-like",
+            "story-tile-stat",
+            "story-tile-summary",
+            "story-tile-tags",
+            "story-tile-title",
+            "story-toolbar",
+            "story-topics",
+            "story-view-toggle",
+            "today-pick-section"
+          ],
+          "animations": []
+        },
+        {
+          "path": "frontend/src/styles/community-reader.css",
+          "relativePath": "src/styles/community-reader.css",
+          "importsTailwind": false,
+          "tokens": [
+            "--edge",
+            "--heart-color",
+            "--reader-ink",
+            "--sky"
+          ],
+          "classes": [
+            "active",
+            "feed-layout",
+            "feed-photo-nav",
+            "material-symbols-rounded",
+            "nested",
+            "no-notes",
+            "note-avatar",
+            "note-by",
+            "note-field",
+            "note-list",
+            "note-meta",
+            "notes",
+            "reaction-icon",
+            "reader-author",
+            "reader-bar",
+            "reader-note",
+            "reader-tags",
+            "remove-note",
+            "replying",
+            "report-link",
+            "story-action-bar",
+            "story-body",
+            "story-detail-panel",
+            "story-feed",
+            "story-feed-window",
+            "story-heart-button",
+            "story-like-button",
+            "story-overlay",
+            "story-overlay-backdrop",
+            "story-post",
+            "story-post-head",
+            "story-post-photo-frame",
+            "story-post-photo-img",
+            "story-tag",
+            "write-note"
+          ],
+          "animations": []
+        },
+        {
+          "path": "frontend/src/styles/editorial-banner.css",
+          "relativePath": "src/styles/editorial-banner.css",
+          "importsTailwind": false,
+          "tokens": [
+            "--wash-end",
+            "--wash-start"
+          ],
+          "classes": [
+            "cover",
+            "editorial-banner",
+            "journey-cover",
+            "story-hero"
+          ],
+          "animations": []
+        },
+        {
+          "path": "frontend/src/styles/guest.css",
+          "relativePath": "src/styles/guest.css",
+          "importsTailwind": false,
+          "tokens": [
+            "--accent",
+            "--guest-art",
+            "--ink",
+            "--paper",
+            "--sky"
+          ],
+          "classes": [
+            "auth-back-to-login",
+            "auth-check",
+            "auth-feedback-slot",
+            "auth-field-wrap",
+            "auth-form-head",
+            "auth-form-options",
+            "auth-policy-list",
+            "auth-policy-slot",
+            "auth-submit-error",
+            "auth-switch",
+            "auth-terms-check",
+            "field",
+            "guest",
+            "guest-form",
+            "guest-submit",
+            "illustration",
+            "jpg",
+            "login",
+            "material-symbols-rounded",
+            "register",
+            "small",
+            "ticket"
+          ],
+          "animations": [
+            "arrival"
+          ]
+        },
+        {
           "path": "frontend/src/styles/main.css",
           "relativePath": "src/styles/main.css",
           "importsTailwind": true,
           "tokens": [
+            "--action-blue",
+            "--action-blue-hover",
             "--color-bg",
             "--color-brand-blue",
             "--color-brand-cyan",
@@ -5729,6 +6112,73 @@
             "search-input-wrapper",
             "search-submit-btn",
             "trip-search"
+          ],
+          "animations": []
+        },
+        {
+          "path": "frontend/src/styles/my-trips.css",
+          "relativePath": "src/styles/my-trips.css",
+          "importsTailwind": false,
+          "tokens": [
+            "--ink",
+            "--line",
+            "--muted"
+          ],
+          "classes": [
+            "active",
+            "btn",
+            "field",
+            "form-label",
+            "icon-btn",
+            "is-active",
+            "is-undated",
+            "journey-intro",
+            "legal-region-input-wrap",
+            "legal-region-options",
+            "material-symbols-rounded",
+            "modal-header",
+            "my-trips-dashboard",
+            "my-trips-timeline",
+            "my-trips-timeline-wrapper",
+            "primary",
+            "timeline-card",
+            "timeline-card-actions",
+            "timeline-card-avatar-wrapper",
+            "timeline-card-badges",
+            "timeline-card-body",
+            "timeline-card-header",
+            "timeline-card-info",
+            "timeline-card-role",
+            "timeline-card-status-badge",
+            "timeline-card-title",
+            "timeline-card-vote",
+            "travel-paper",
+            "trip-create-actions",
+            "trip-create-button",
+            "trip-create-card",
+            "trip-create-error",
+            "trip-create-form",
+            "trip-create-hint",
+            "trip-create-intro",
+            "trip-create-modal",
+            "trip-dashboard-layout",
+            "trip-dashboard-main",
+            "trip-fields",
+            "trip-intent-guide",
+            "trip-list-head",
+            "trip-list-section",
+            "trip-member-avatar",
+            "trip-member-overflow",
+            "trip-members",
+            "trip-options",
+            "trip-pagination",
+            "trip-query",
+            "trip-search-actions",
+            "trip-stamp",
+            "trip-tabs",
+            "trip-ticket",
+            "trip-toolbar",
+            "trip-view-panel"
           ],
           "animations": []
         },
@@ -6070,6 +6520,190 @@
           "animations": []
         },
         {
+          "path": "frontend/src/styles/passport.css",
+          "relativePath": "src/styles/passport.css",
+          "importsTailwind": false,
+          "tokens": [
+            "--accent",
+            "--paper"
+          ],
+          "classes": [
+            "actions",
+            "activity-label",
+            "bars",
+            "copy",
+            "cover",
+            "default-photo",
+            "empty",
+            "heading",
+            "identity",
+            "is-unsaved",
+            "jpg",
+            "material-symbols-rounded",
+            "pages",
+            "passport",
+            "photo-button",
+            "photos",
+            "profile-pass",
+            "quiz-link",
+            "signature",
+            "star",
+            "stories",
+            "story-cover",
+            "story-meta",
+            "taste",
+            "taste-tags",
+            "travel-test"
+          ],
+          "animations": [
+            "arrive"
+          ]
+        },
+        {
+          "path": "frontend/src/styles/route-planner.css",
+          "relativePath": "src/styles/route-planner.css",
+          "importsTailwind": false,
+          "tokens": [
+            "--full",
+            "--icon-color",
+            "--min",
+            "--road",
+            "--route-accent",
+            "--route-accent-rgb",
+            "--sheet-height",
+            "--tool-inactive-color",
+            "--violet"
+          ],
+          "classes": [
+            "active",
+            "active-memo",
+            "active-todo",
+            "add-note",
+            "add-stop-container",
+            "add-stop-dashed",
+            "ai-assistant-avatar",
+            "ai-chat-input-row",
+            "ai-chat-messages-container",
+            "ai-feature-guide",
+            "ai-feature-guide-content",
+            "ai-feature-guide-examples",
+            "ai-feature-guide-header",
+            "ai-feature-guide-tabs",
+            "ai-history-loading",
+            "ai-message",
+            "ai-message-avatar",
+            "ai-message-bubble",
+            "ai-welcome",
+            "ai-welcome-actions",
+            "ai-welcome-icon",
+            "avatar",
+            "avatar-img",
+            "avatar-presence-badge",
+            "avatar-tooltip",
+            "avatars",
+            "avatars-group",
+            "chat-entry",
+            "compact",
+            "compact-send-btn",
+            "custom-day",
+            "custom-heading",
+            "custom-presets",
+            "day-pill",
+            "day-scroll-btn",
+            "day-separator",
+            "day-stop-count",
+            "day-tab",
+            "day-tabs",
+            "day-tabs-container",
+            "day-title",
+            "detail-collapse",
+            "detailbar",
+            "detailbar-acc-row",
+            "detailbar-action-row",
+            "detailbar-add-plan-btn",
+            "detailbar-address-row",
+            "detailbar-category-pill",
+            "detailbar-close",
+            "detailbar-desc-section",
+            "detailbar-desc-text",
+            "detailbar-desc-toggle",
+            "detailbar-dislike-place-btn",
+            "detailbar-gallery",
+            "detailbar-header-info",
+            "detailbar-hero",
+            "detailbar-info-card",
+            "detailbar-like-place-btn",
+            "detailbar-likes-text",
+            "detailbar-main-title",
+            "detailbar-reaction-label--default",
+            "detailbar-reaction-row",
+            "detailbar-save-place-btn",
+            "detailbar-scroll",
+            "detailbar-section-title",
+            "detailbar-social-likes",
+            "empty-day",
+            "glyph-slash",
+            "has-detailbar-open",
+            "has-thumb",
+            "icon-btn",
+            "is-close",
+            "is-dragging",
+            "is-hidden",
+            "is-on",
+            "is-online",
+            "is-previewed",
+            "is-route-utility-collapsed",
+            "is-scheduled",
+            "is-sheet-expanded",
+            "is-sidebar-open",
+            "itinerary",
+            "jump-latest",
+            "line",
+            "map-canvas",
+            "map-more-button",
+            "map-more-menu",
+            "map-nearby-place-label",
+            "map-nearby-place-marker",
+            "map-pin-accessibility",
+            "map-pin-badge",
+            "map-pin-card",
+            "map-pin-card--full",
+            "map-pin-card--min",
+            "map-pin-img",
+            "map-pin-img-wrapper",
+            "map-pin-info",
+            "map-pin-title",
+            "map-shell",
+            "map-sticker-option",
+            "map-sticker-palette",
+            "map-taste-cluster-list",
+            "map-taste-marker",
+            "map-theme-button",
+            "map-theme-popover",
+            "map-theme-swatch",
+            "map-tools",
+            "map-tools-viewport",
+            "map-tour-help-button",
+            "mapboxgl-marker",
+            "material-symbols-rounded",
+            "memo-reload-btn",
+            "memo-status",
+            "memo-toolbar",
+            "nearby-list-toggle",
+            "nearby-menu",
+            "nearby-results",
+            "nearby-thumbnail",
+            "nearby-toggle",
+            "note-composer"
+          ],
+          "animations": [
+            "guide-show",
+            "place-photo-in",
+            "planner-content-in",
+            "thinking-pulse"
+          ]
+        },
+        {
           "path": "frontend/src/styles/route-sky-theme.css",
           "relativePath": "src/styles/route-sky-theme.css",
           "importsTailwind": false,
@@ -6204,6 +6838,98 @@
           ]
         },
         {
+          "path": "frontend/src/styles/search-discovery.css",
+          "relativePath": "src/styles/search-discovery.css",
+          "importsTailwind": false,
+          "tokens": [],
+          "classes": [
+            "active",
+            "available",
+            "category",
+            "explorer",
+            "filters",
+            "finder-clear",
+            "finder-field",
+            "finder-icon",
+            "finder-input",
+            "finder-submit",
+            "info-title",
+            "keywords",
+            "material-symbols-rounded",
+            "photo-back",
+            "photo-count",
+            "place-detail-accessibility",
+            "place-detail-accessibility-pill",
+            "place-detail-address",
+            "place-detail-close",
+            "place-detail-content",
+            "place-detail-description",
+            "place-detail-dialog",
+            "place-detail-expanded",
+            "place-detail-gallery",
+            "place-detail-heading",
+            "place-detail-info-card",
+            "place-detail-info-grid",
+            "place-detail-media",
+            "place-detail-media-placeholder",
+            "place-detail-media-reactions",
+            "place-detail-modal",
+            "place-detail-name",
+            "place-detail-reaction-btn",
+            "place-detail-reaction-btn--like",
+            "place-detail-reaction-btn--super",
+            "place-detail-section",
+            "place-detail-state",
+            "place-detail-state--error",
+            "place-detail-summary-toggle",
+            "place-detail-tags",
+            "place-detail-thumbnail",
+            "place-detail-toggle-label",
+            "place-extra",
+            "place-preview",
+            "place-reaction-feedback",
+            "read-story",
+            "region",
+            "search-card",
+            "search-card--user",
+            "search-card-author",
+            "search-card-body",
+            "search-card-eyebrow",
+            "search-card-meta",
+            "search-card-thumb",
+            "search-card-thumb--avatar",
+            "search-card-title",
+            "search-content",
+            "search-empty-panel",
+            "search-grid",
+            "search-grid--users",
+            "search-head",
+            "search-more-btn",
+            "search-page",
+            "search-recent",
+            "search-recent-clear",
+            "search-recent-head",
+            "search-recent-item",
+            "search-recent-list",
+            "search-recent-remove",
+            "search-section",
+            "search-section-count",
+            "search-section-head",
+            "search-section-icon",
+            "search-tab",
+            "search-tabs",
+            "search-width",
+            "shortened",
+            "story-cover",
+            "unavailable",
+            "webp"
+          ],
+          "animations": [
+            "detail-in",
+            "reveal"
+          ]
+        },
+        {
           "path": "frontend/src/styles/story-detail-theme.css",
           "relativePath": "src/styles/story-detail-theme.css",
           "importsTailwind": false,
@@ -6289,8 +7015,6 @@
           "relativePath": "src/styles/travel-page-actions.css",
           "importsTailwind": false,
           "tokens": [
-            "--action-blue",
-            "--action-blue-hover",
             "--action-border",
             "--action-soft"
           ],
@@ -6324,11 +7048,11 @@
       ],
       "summary": {
         "routes": 20,
-        "pages": 20,
-        "components": 51,
-        "sourceFiles": 160,
-        "styleFiles": 9,
-        "typeScriptSignals": 229
+        "pages": 24,
+        "components": 67,
+        "sourceFiles": 168,
+        "styleFiles": 18,
+        "typeScriptSignals": 258
       }
     },
     {
