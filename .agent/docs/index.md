@@ -4,6 +4,8 @@
 
 ## 핵심 문서
 
+- [숨길 캐릭터와 이미지 제작 가이드](design-docs/character-art.md) — 캐릭터 원본, 생성 프롬프트, 배너와 공통 헤더 검수 기준
+
 - `ai_harness_guide.md`: 하네스 실행 흐름.
 - `harness/project_bootstrap_guide.md`: macOS/Windows 공용 orchestration 프로젝트 생성 도구.
 - `git_workflow.md`: orchestration repo, submodule, Git Flow, commit convention 운영 규칙.
