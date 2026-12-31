@@ -6,21 +6,21 @@
 
 | 이름 | 타입 | 경로 | 상태 | 프레임워크 | 언어 | 요약 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| frontend | frontend | `frontend` | active | Vue | TypeScript | routes 20, pages 24, components 67 |
+| frontend | frontend | `frontend` | active | Vue | TypeScript | routes 18, pages 22, components 70 |
 | backend | backend | `backend` | active | Spring Boot | - | active |
 
 ## Frontend
 
 - package: `soomgil-frontend`
 - language: TypeScript
-- dependencies: `@stomp/stompjs`, `@svg-maps/south-korea`, `@tailwindcss/vite`, `axios`, `exifr`, `express`, `gsap`, `heic2any`, `html-to-image`, `mapbox-gl`, `pinia`, `qrcode`, `tailwindcss`, `vue`, `vue-router`
-- devDependencies: `@playwright/test`, `@types/node`, `@types/qrcode`, `@vitejs/plugin-vue`, `@vue/test-utils`, `@vue/tsconfig`, `jsdom`, `typescript`, `vite`, `vitest`, `vue-tsc`
+- dependencies: `@stomp/stompjs`, `@svg-maps/south-korea`, `@tailwindcss/vite`, `axios`, `exifr`, `express`, `gsap`, `heic2any`, `html-to-image`, `mapbox-gl`, `pinia`, `qrcode`, `tailwindcss`, `three`, `vue`, `vue-router`
+- devDependencies: `@playwright/test`, `@types/node`, `@types/qrcode`, `@types/three`, `@vitejs/plugin-vue`, `@vue/test-utils`, `@vue/tsconfig`, `jsdom`, `typescript`, `vite`, `vitest`, `vue-tsc`
 
 ### 라우트
 
 | 경로 | 이름 | Page | 인증 | Guest only |
 | :--- | :--- | :--- | :--- | :--- |
-| `/` | Landing | `src/pages/LandingPage.vue` | 공개 | 아니오 |
+| `/preview/travel-pass` | Landing | `src/pages/LandingPage.vue` | 공개 | 아니오 |
 | `/login` | Login | `src/pages/LoginPage.vue` | 공개 | 예 |
 | `/register` | Register | `src/pages/RegisterPage.vue` | 공개 | 예 |
 | `/verify-email` | VerifyEmail | `src/pages/VerifyEmailPage.vue` | 공개 | 예 |
@@ -33,9 +33,7 @@
 | `/swipe` | Swipe | `src/pages/SwipePage.vue` | 필요 | 아니오 |
 | `/trips/:tripId/swipe` | Route | `src/pages/RoutePage.vue` | 필요 | 아니오 |
 | `/trips/:tripId/vote` | TripVote | `src/pages/CommunityPage.vue` | 공개 | 아니오 |
-| `/community/feed` | Feed | `src/pages/StoriesPage.vue` | 공개 | 아니오 |
-| `/community/story-write` | StoryWrite | `src/pages/StoryWritePage.vue` | 필요 | 아니오 |
-| `/mypage` | MyPage | `src/pages/MyPage.vue` | 필요 | 아니오 |
+| `/community/feed` | Feed | `src/pages/MyPage.vue` | 필요 | 아니오 |
 | `/mypage/:userId` | UserProfile | `src/pages/UserProfilePage.vue` | 공개 | 아니오 |
 | `/settings` | Settings | `src/pages/SettingsPage.vue` | 필요 | 아니오 |
 | `/admin/moderation` | AdminModeration | `src/pages/AdminModerationPage.vue` | 필요 | 아니오 |
@@ -50,7 +48,7 @@
 - headings: 없음
 - forms: 0, images: 1
 - asset refs: `@/assets/backgrounds/guest-farewell.jpg`
-- classes: `app-layout`, `guest-farewell`, `service-footer`
+- classes: `app-layout`, `guest-farewell`, `service-footer`, `{`
 
 #### frontend/src/components/auth/OAuthButtons.vue
 
@@ -191,10 +189,10 @@
 
 - 종류: component
 - script: setup / ts
-- headings: h2 {{ tr('인기 여행기', 'Popular stories') }}
-- forms: 0, images: 1
+- headings: h3 {{ story.title }}
+- forms: 0, images: 2
 - asset refs: 없음
-- classes: `===`, `active:`, `album-board`, `album-controls`, `album-head`, `album-scenery`, `index`, `material-symbols-rounded`, `playback`, `popular-carousel`, `position`, `story-dot`, `{`, `}`
+- classes: `===`, `active`, `album-scenery`, `byline`, `cover-story`, `entry`, `expanded`, `feature-caption`, `featured-photo`, `featured-polaroid`, `featured-summary`, `index`, `index-label`, `list-author`, `material-symbols-rounded`, `mini-print`, `photo-caption`, `popular-carousel`, `portrait`, `position`, `selected:`, `story-index`, `toggle-index`, `{`, `}`
 
 #### frontend/src/components/community/StoryCard.vue
 
@@ -241,6 +239,15 @@
 - asset refs: 없음
 - classes: `<=`, `completionCount}`, `done:`, `isEditMode`, `material-symbols-rounded`, `progress-track`, `selectedTrip`, `story-overlay`, `story-overlay-backdrop`, `story-overlay-panel`, `story-write-close`, `story-write-editor`, `story-write-form`, `story-write-header`, `story-write-header__meta`, `story-write-panel`, `story-write-progress`, `story-write-workspace`, `write-section`, `write-section__heading`, `write-section__number`, `writer-tabs`, `{`, `{done:n`, `||`, `}`
 
+#### frontend/src/components/home/FilmIntro.vue
+
+- 종류: component
+- script: setup / ts
+- headings: h1 다음 추억은 어디서 만들까요?, h2 {{chapters[page]}}
+- forms: 0, images: 2
+- asset refs: `@/assets/film/anniversary.jpg`, `@/assets/film/breakfast.jpg`, `@/assets/film/couple.jpg`, `@/assets/film/family.jpg`, `@/assets/film/friends.jpg`, `@/assets/film/leaves.jpg`, `@/assets/film/ordinary.jpg`, `@/assets/film/parents.jpg`, `@/assets/film/petals.jpg`, `@/assets/film/snow.jpg`, `@/assets/film/solo.jpg`, `@/assets/film/summer-coast.jpg`, `@/assets/film/traces.jpg`, `@/assets/film/valley.jpg`, `@/assets/film/walks.jpg`, `@/assets/film/white-album.jpg`, `@/assets/images/soomgil.svg`
+- classes: `chapter`, `close-print`, `copy`, `dot`, `exit-album`, `exposure`, `film`, `film-brand`, `film-controls`, `film-frame`, `intro-label`, `negative`, `next-actions`, `pager`, `reel`, `sequence`, `stage`, `stamp`, `start-trip`, `track`, `{landscape:shot.wide}`, `{loaded,ready}`, `{wide:memories[index]?.wide}`
+
 #### frontend/src/components/home/HomeDiscovery.vue
 
 - 종류: component
@@ -264,9 +271,27 @@
 - 종류: component
 - script: setup / ts
 - headings: h2 오늘의 숨길
-- forms: 0, images: 3
+- forms: 0, images: 2
 - asset refs: 없음
-- classes: `!previews.length`, `2`, `<=`, `caption`, `controls`, `frame`, `gallery-dots`, `gallery-grid`, `home-artwork-title`, `home-backdrop`, `home-photo-status`, `material-symbols-rounded`, `pair:`, `previews`, `previews.length`, `section-heading`, `single:`, `viewer`, `{`, `}`
+- classes: `caption`, `controls`, `film-playback`, `frame`, `gallery-grid`, `home-artwork-title`, `home-photo-status`, `looping`, `material-symbols-rounded`, `section-heading`, `strip`, `viewer`, `{`, `}`
+
+#### frontend/src/components/home/PassportIssue.vue
+
+- 종류: component
+- script: setup / ts
+- headings: 없음
+- forms: 0, images: 0
+- asset refs: `@/assets/backgrounds/pass-scenes.jpg`
+- classes: 없음
+
+#### frontend/src/components/home/TravelGallery.vue
+
+- 종류: component
+- script: setup / ts
+- headings: h1 {{mine.quote}}
+- forms: 0, images: 3
+- asset refs: `@/assets/backgrounds/soomgil-busan-dusk.webp`, `@/assets/images/soomgil.svg`, `@/assets/stickers/travel/camera.png`, `@/assets/stickers/travel/check.png`, `@/assets/stickers/travel/heart.png`, `@/assets/stickers/travel/star.png`
+- classes: `brand`, `buddy`, `coast`, `copy`, `dusk`, `glints`, `join`, `label`, `material-symbols-rounded`, `pin`, `point`, `quote`, `story`, `tag`, `world`, `{friend:mate===s,other:mine&&mine!==s&&mate!==s}`, `{paired:mine}`
 
 #### frontend/src/components/home/TravelTest.vue
 
@@ -274,8 +299,8 @@
 - script: setup / ts
 - headings: h2 마음에 드는 풍경 4장을 골라주세요
 - forms: 0, images: 1
-- asset refs: `@/assets/backgrounds/mbti-personality-friends.jpg`, `@/assets/backgrounds/pass-scenes.jpg`, `@/assets/backgrounds/travel-choices.webp`, `@/assets/images/soomgil.svg`
-- classes: `album-action`, `choices`, `close`, `done`, `friends`, `invite`, `invite-copy`, `issued:`, `primary`, `quiz-link`, `travel-choice`, `travel-result`, `travel-test`, `{`, `}`
+- asset refs: `@/assets/backgrounds/film-pass-friends.jpg`, `@/assets/backgrounds/pass-scenes.jpg`, `@/assets/backgrounds/travel-choices.webp`, `@/assets/images/soomgil.svg`
+- classes: `album-action`, `album-link`, `choices`, `close`, `done`, `invite`, `issued:`, `primary`, `quiz-link`, `travel-choice`, `travel-result`, `travel-test`, `{`, `}`
 
 #### frontend/src/components/itinerary/RouteTransportPanel.vue
 
@@ -436,8 +461,8 @@
 - script: setup / ts
 - headings: 없음
 - forms: 0, images: 1
-- asset refs: `@/assets/backgrounds/friends-album.jpg`, `@/assets/backgrounds/travel-seoul.webp`
-- classes: `illustrated`, `scene`, `story-cover`
+- asset refs: 없음
+- classes: `material-symbols-rounded`, `no-photo`, `story-cover`
 
 #### frontend/src/components/mypage/StoryReactions.vue
 
@@ -660,27 +685,27 @@
 - 종류: page
 - script: setup / ts
 - headings: h1 {{ tr('여행 이야기', 'Travel stories') }}, h2 {{ tr('여행기 둘러보기', 'Explore stories') }}, h3 {{ story.title }}
-- forms: 0, images: 2
-- asset refs: `@/assets/backgrounds/community-scene-journal.jpg`
-- classes: `===`, `active:`, `community-content-container`, `community-empty`, `community-page`, `community-pagination`, `community-paper`, `currentPage`, `editorial-banner`, `filled:searchQuery`, `latest-stories-header`, `latest-stories-section`, `latest-stories-title`, `material-symbols-rounded`, `muted`, `page`, `pg-arrow`, `pg-btn`, `pg-num`, `section`, `small`, `stat-label`, `story-card-grid`, `story-compose`, `story-copy`, `story-hero`, `story-intro`, `story-photo-placeholder`, `story-results`, `story-scene`
+- forms: 0, images: 1
+- asset refs: 없음
+- classes: `===`, `active:`, `album-cover`, `album-stories`, `community-content-container`, `community-empty`, `community-page`, `community-pagination`, `community-paper`, `currentPage`, `filled:searchQuery`, `latest-stories-header`, `latest-stories-section`, `latest-stories-title`, `material-symbols-rounded`, `mobile-compose`, `muted`, `page`, `pg-arrow`, `pg-btn`, `pg-num`, `section`, `small`, `stat-label`, `story-card-grid`, `story-compose`, `story-photo-placeholder`, `story-search-controls`, `story-search-field`, `story-sort`
 
 #### frontend/src/pages/HomePage.vue
 
 - 종류: page
 - script: setup / ts
-- headings: h1 오늘은 어디로 떠날까요?
-- forms: 1, images: 0
-- asset refs: 없음
-- classes: `destination`, `home-content`, `home-hero`, `home-search`, `home-search-history`, `home-search-history-heading`, `home-search-position`, `home-sections`, `home-width`, `material-symbols-rounded`, `paper-search`, `paper-search-field`, `paper-search-icon`, `paper-search-input`, `paper-search-submit`, `suggestions`
+- headings: h1 어디로 떠나고 싶나요?
+- forms: 1, images: 1
+- asset refs: `@/assets/backgrounds/taste-prints.jpg`, `@/assets/film/couple.jpg`, `@/assets/film/family.jpg`, `@/assets/film/friends.jpg`, `@/assets/film/petals.jpg`, `@/assets/film/solo.jpg`, `@/assets/film/white-album.jpg`
+- classes: `album-link`, `album-links`, `clippings`, `destination`, `home-content`, `home-hero`, `home-search`, `home-search-history`, `home-search-history-heading`, `home-search-position`, `home-sections`, `home-width`, `material-symbols-rounded`, `paper-search`, `paper-search-field`, `paper-search-input`, `paper-search-submit`, `travel-spread`
 
 #### frontend/src/pages/LandingPage.vue
 
 - 종류: page
 - script: setup / ts
-- headings: h1 나의 여행 취향은? 사진 네 장으로 찾아요
-- forms: 0, images: 1
-- asset refs: `@/assets/backgrounds/collection-scene-editorial.jpg`, `@/assets/backgrounds/community-scene-editorial.jpg`, `@/assets/backgrounds/friends-airport.jpg`, `@/assets/backgrounds/trips-scene-editorial.jpg`, `@/assets/images/soomgil.svg`
-- classes: `intro`, `pill`, `welcome`, `wrap`
+- headings: h2 나의 여행 탑승권 발급 중
+- forms: 0, images: 0
+- asset refs: `@/assets/backgrounds/friends-airport.jpg`, `@/assets/backgrounds/pass-scenes.jpg`, `@/assets/backgrounds/travel-choices.webp`, `@/assets/backgrounds/travel-quiz-desk.webp`
+- classes: `close`, `immersive`, `label`, `panel`, `passport-preview`
 
 #### frontend/src/pages/LoginPage.vue
 
@@ -698,34 +723,34 @@
 - headings: h1 {{ displayName }} 님, h2 나의 여행 취향, h3 {{ companionName }}, h2 꼭 가고 싶은 장소, h3 {{ place.placeName }}, h2 내 여행기
 - forms: 0, images: 3
 - asset refs: 없음
-- classes: `actions`, `activity-label`, `bars`, `copy`, `cover`, `default-photo`, `empty`, `heading`, `identity`, `material-symbols-rounded`, `mypage-more-link`, `mypage-story-magazine-item`, `pages`, `passport`, `photo-button`, `photos`, `profile-bottom-col`, `profile-pass`, `signature`, `star`, `stories`, `story-magazine-title`, `story-meta`, `story-overlay`, `story-overlay-backdrop`, `story-overlay-close`, `story-overlay-panel`, `taste`, `taste-tags`, `{`
+- classes: `actions`, `activity-label`, `bars`, `copy`, `cover`, `default-photo`, `empty`, `glass`, `heading`, `identity`, `material-symbols-rounded`, `mypage-more-link`, `mypage-story-magazine-item`, `pages`, `passport`, `photo-button`, `photos`, `profile-bottom-col`, `profile-pass`, `signature`, `star`, `stories`, `story-magazine-title`, `story-meta`, `story-overlay`, `story-overlay-backdrop`, `story-overlay-close`, `story-overlay-panel`, `taste`, `taste-tags`
 
 #### frontend/src/pages/MyTripsPage.vue
 
 - 종류: page
 - script: setup / ts
-- headings: h1 내 여행, h2 여행 목록, h3 {{ trip.title }}, h3 새 여행 만들기
-- forms: 1, images: 2
-- asset refs: `@/assets/backgrounds/trips-scene-journal.jpg`
-- classes: `===`, `[getStatusCls(trip),`, `active`, `active:`, `activeFilter`, `app-shell`, `btn`, `createModal.isOpen.value`, `editorial-banner`, `field`, `filter.value`, `form-label`, `form-label-text`, `getTripStatus(trip)`, `ghost`, `icon-btn`, `journey-cover`, `journey-intro`, `material-symbols-rounded`, `modal-card`, `modal-header`, `modal-overlay`, `my-trips-dashboard`, `my-trips-timeline`, `my-trips-timeline-wrapper`, `primary`, `show:`, `timeline-card`, `timeline-card-actions`, `timeline-card-avatar-wrapper`
+- headings: h1 내 여행, h3 {{ trip.title }}, h3 새 여행 만들기
+- forms: 1, images: 1
+- asset refs: 없음
+- classes: `===`, `[getStatusCls(trip),`, `active`, `active:`, `activeFilter`, `album-cover`, `album-trips`, `app-shell`, `btn`, `createModal.isOpen.value`, `field`, `filter.value`, `form-label`, `form-label-text`, `getTripStatus(trip)`, `ghost`, `icon-btn`, `material-symbols-rounded`, `modal-card`, `modal-header`, `modal-overlay`, `my-trips-dashboard`, `my-trips-timeline`, `my-trips-timeline-wrapper`, `primary`, `show:`, `timeline-card`, `timeline-card-actions`, `timeline-card-avatar-wrapper`, `timeline-card-badges`
 
 #### frontend/src/pages/NotFoundPage.vue
 
 - 종류: page
 - script: setup / ts
 - headings: h1 {{ tr('페이지를 찾을 수 없습니다', 'Page not found') }}
-- forms: 0, images: 0
-- asset refs: 없음
-- classes: `bg-brand-violet`, `bg-clip-text`, `bg-gradient-to-br`, `flex`, `font-black`, `font-bold`, `from-brand-violet`, `hover:bg-brand-violet/90`, `items-center`, `justify-center`, `mb-8`, `min-h-screen`, `mt-2`, `mt-4`, `px-6`, `px-8`, `py-3`, `rounded-full`, `text-2xl`, `text-8xl`, `text-center`, `text-ink`, `text-muted`, `text-transparent`, `text-white`, `to-brand-blue`, `transition-colors`
+- forms: 0, images: 1
+- asset refs: `@/assets/backgrounds/arrival-lost.jpg`
+- classes: `error-code`, `flex`, `items-center`, `justify-center`, `mb-8`, `missing-page`, `mt-2`, `mt-4`, `px-6`, `return-home`, `text-center`, `text-muted`, `travel-print`
 
 #### frontend/src/pages/OAuthCallbackPage.vue
 
 - 종류: page
 - script: setup / ts
-- headings: h2 {{ tr('로그인 처리 중...', 'Processing login...') }}, h2 {{ tr('로그인 실패', 'Login failed') }}
-- forms: 0, images: 0
-- asset refs: 없음
-- classes: `app-shell`, `auth-card`, `auth-form`, `auth-main-action`, `auth-modern-card`, `auth-modern-form`, `auth-modern-page`, `auth-page`, `btn`, `material-symbols-rounded`, `muted`, `oauth-callback-state`, `oauth-error-icon`, `oauth-spinner`, `primary`, `small`
+- headings: h1 {{ tr('로그인 처리 중...', 'Processing login...') }}, h1 {{ tr('로그인 실패', 'Login failed') }}
+- forms: 0, images: 1
+- asset refs: `@/assets/backgrounds/arrival-oauth.jpg`
+- classes: `app-shell`, `arrival-card`, `arrival-form`, `arrival-page`, `auth-main-action`, `btn`, `material-symbols-rounded`, `muted`, `oauth-callback-state`, `oauth-spinner`, `primary`, `small`, `travel-print`
 
 #### frontend/src/pages/RegisterPage.vue
 
@@ -740,10 +765,10 @@
 
 - 종류: page
 - script: setup / ts
-- headings: h1 {{ tr('다시 여행을 이어가세요', 'Continue your journey') }}, h2 {{ tr('비밀번호 재설정', 'Reset password') }}
-- forms: 1, images: 0
-- asset refs: `@/assets/backgrounds/reset-passport.webp`
-- classes: `===`, `active:`, `auth-back-to-login`, `auth-field-wrap`, `auth-form-head`, `field`, `guest`, `guest-form`, `guest-submit`, `illustration`, `material-symbols-rounded`, `muted`, `reset`, `reset-progress`, `small`, `step`, `ticket`, `{`
+- headings: h2 {{ tr('비밀번호 재설정', 'Reset password') }}
+- forms: 1, images: 1
+- asset refs: `@/assets/backgrounds/arrival-reset.jpg`
+- classes: `===`, `active:`, `auth-back-to-login`, `auth-field-wrap`, `auth-form-head`, `field`, `guest`, `guest-form`, `guest-submit`, `material-symbols-rounded`, `muted`, `reset`, `reset-progress`, `small`, `step`, `ticket`, `travel-print`, `{`
 
 #### frontend/src/pages/RoutePage.vue
 
@@ -761,7 +786,7 @@
 - headings: h1 {{ searchHeading }}, h3 최근 검색어, h2 어디로 떠나볼까요?, h2 place 장소 {{ visiblePlaces.length }}, h3 {{ place.name }}, h2 luggage 내 여행 {{ visibleTrips.length }}
 - forms: 1, images: 3
 - asset refs: 없음
-- classes: `===`, `active:`, `activeTab`, `avatar`, `explorer`, `filters`, `finder`, `finder-clear`, `finder-field`, `finder-icon`, `finder-input`, `finder-submit`, `keywords`, `material-symbols-rounded`, `region`, `search-body`, `search-card`, `search-card--place`, `search-card--post`, `search-card--trip`, `search-card--user`, `search-card-author`, `search-card-body`, `search-card-eyebrow`, `search-card-meta`, `search-card-thumb`, `search-card-thumb--avatar`, `search-card-title`, `search-content`, `search-empty-panel`
+- classes: `===`, `?`, `active:`, `activeTab`, `avatar`, `explorer`, `filters`, `finder`, `finder-clear`, `finder-field`, `finder-icon`, `finder-input`, `finder-submit`, `hasQuery`, `keywords`, `material-symbols-rounded`, `region`, `search-body`, `search-card`, `search-card--place`, `search-card--post`, `search-card--trip`, `search-card--user`, `search-card-author`, `search-card-body`, `search-card-eyebrow`, `search-card-meta`, `search-card-thumb`, `search-card-thumb--avatar`, `search-card-title`
 
 #### frontend/src/pages/SettingsPage.vue
 
@@ -771,24 +796,6 @@
 - forms: 0, images: 0
 - asset refs: `@/assets/backgrounds/settings-1x.webp`, `@/assets/backgrounds/settings-2x.webp`, `@/assets/backgrounds/settings-3x.webp`
 - classes: `animate-spin`, `btn`, `bullet-icon`, `danger-action-btn`, `danger-bullet-item`, `error-status`, `loading-spinner-wrap`, `loading-text`, `material-symbols-rounded`, `pref-head-icon`, `pref-head-icon--orange`, `pref-head-icon--violet`, `pref-head-title-group`, `pref-heading`, `pref-panel`, `pref-panel--danger`, `pref-panel--unified`, `pref-panel__head`, `pref-switch-control`, `pref-switch-track`, `preferences`, `primary`, `settings-actions-buttons`, `settings-actions-status`, `settings-cards-group`, `settings-danger-action`, `settings-danger-bullet-list`, `settings-danger-row`, `settings-item-card`, `settings-item-card--toggle`
-
-#### frontend/src/pages/StoriesPage.vue
-
-- 종류: page
-- script: setup / ts
-- headings: h1 우리들의 여행 이야기 를 둘러보세요, h3 {{ story.title }}
-- forms: 0, images: 1
-- asset refs: `/images/랜딩페이지/korea_hero.png`
-- classes: `btn`, `detail-topline`, `ghost`, `muted`, `page-hero`, `page-hero__copy`, `page-hero__gradient`, `page-hero__lead`, `page-hero__title`, `page-with-hero`, `post-type`, `primary`, `section`, `story`, `story-list-card`, `story-list-grid`
-
-#### frontend/src/pages/StoryWritePage.vue
-
-- 종류: page
-- script: setup / ts
-- headings: h1 당신의 여행 을 들려주세요, h3 작성 미리보기
-- forms: 1, images: 1
-- asset refs: 없음
-- classes: `btn`, `content-container`, `detail-topline`, `editor-toolbar`, `field`, `form-group`, `form-group-icon-wrap`, `ghost`, `material-symbols-rounded`, `muted`, `page-hero`, `page-hero__copy`, `page-hero__eyebrow`, `page-hero__gradient`, `page-hero__lead`, `page-hero__title`, `page-with-hero`, `primary`, `section`, `small`, `text-area`, `upload-grid`, `write-form`, `write-layout`, `write-main`, `write-page`, `write-page-hero`, `write-preview-feed-frame`, `write-preview-sidebar`
 
 #### frontend/src/pages/SwipeActions.vue
 
@@ -812,10 +819,10 @@
 
 - 종류: page
 - script: setup / ts
-- headings: 없음
-- forms: 0, images: 1
-- asset refs: `@/assets/backgrounds/collection-scene-journal.jpg`
-- classes: `album`, `breakdown`, `collection-hero`, `copy`, `cover`, `editorial-banner`, `inner`, `meter`, `tags`, `theme`
+- headings: h1 취향 수집
+- forms: 0, images: 0
+- asset refs: 없음
+- classes: `album-cover`, `album-taste`, `breakdown`, `collection-title`, `meter`, `tags`, `theme`
 
 #### frontend/src/pages/SwipeIcon.vue
 
@@ -830,19 +837,19 @@
 
 - 종류: page
 - script: setup / ts
-- headings: h1 {{ onboardingMode ? '첫 여행 취향 찾기' : '어디로 떠나고 싶나요?' }}, h2 취향 수집 완료!
-- forms: 0, images: 1
+- headings: 없음
+- forms: 0, images: 0
 - asset refs: `@/assets/backgrounds/travel-friends.webp`
-- classes: `app-shell`, `batch-message`, `board`, `boarding:`, `btn`, `cheering:`, `friend`, `lead`, `material-symbols-rounded`, `next-batch`, `panel`, `place-tile`, `primary`, `reaction-error`, `section`, `swipe-discovery`, `swipe-help-btn`, `swipe-layout`, `swipe-main-column`, `swipe-stage`, `swipe-workspace-card`, `swipeClass`, `taste-heading`, `taste-toolbar`, `taste-top`, `tile-empty`, `tile-title`, `undo-pick`, `{`, `}`
+- classes: `app-shell`, `board`, `boarding:`, `collection-help`, `help-tip`, `material-symbols-rounded`, `section`, `swipe-discovery`, `{`, `}`
 
 #### frontend/src/pages/TripInviteAcceptPage.vue
 
 - 종류: page
 - script: setup / ts
 - headings: h1 {{ tr('초대 수락 완료!', 'Invitation accepted!') }}
-- forms: 0, images: 0
-- asset refs: 없음
-- classes: ``is-${state}``, `app-shell`, `invite-actions`, `invite-button`, `invite-lead`, `invite-loading`, `invite-page`, `invite-shell`, `invite-status`, `invite-trip-card`, `invite-trip-card__check`, `invite-trip-card__pin`, `material-symbols-rounded`, `primary`, `secondary`
+- forms: 0, images: 1
+- asset refs: `@/assets/backgrounds/arrival-invite.jpg`
+- classes: ``is-${state}``, `app-shell`, `arrival-cover`, `invite-actions`, `invite-button`, `invite-lead`, `invite-loading`, `invite-page`, `invite-shell`, `invite-status`, `invite-trip-card`, `invite-trip-card__check`, `invite-trip-card__pin`, `material-symbols-rounded`, `primary`, `secondary`
 
 #### frontend/src/pages/UserProfilePage.vue
 
@@ -851,16 +858,16 @@
 - headings: h1 {{ user.displayName }}, h2 비공개 프로필입니다, h2 여행 취향, h3 {{ travelPreferences.styles[0]?.label }}, h2 슈퍼라이크한 장소, h3 {{ place.placeName }}
 - forms: 0, images: 2
 - asset refs: 없음
-- classes: `actions`, `activity-label`, `bars`, `copy`, `cover`, `empty`, `follow`, `heading`, `identity`, `locked`, `material-symbols-rounded`, `mypage-story-magazine-item`, `pages`, `passport`, `photo-button`, `photos`, `profile-pass`, `signature`, `stories`, `story-meta`, `taste`, `taste-tags`, `visitor`
+- classes: `actions`, `activity-label`, `bars`, `copy`, `cover`, `empty`, `follow`, `heading`, `identity`, `locked`, `material-symbols-rounded`, `mypage-story-magazine-item`, `pages`, `passport`, `photo-button`, `photos`, `profile-back`, `profile-pass`, `signature`, `stories`, `story-meta`, `taste`, `taste-tags`, `visitor`
 
 #### frontend/src/pages/VerifyEmailPage.vue
 
 - 종류: page
 - script: setup / ts
-- headings: h1 {{ tr('여행을 시작하기 전,\n마지막 한 걸음', 'One last step\nbefore your journey') }}, h2 {{ tr('이메일 인증이 완료됐어요', 'Email verified') }}, h2 {{ submitting ? tr('이메일 인증 중…', 'Verifying email…') : tr('인증 메일을 확인해주세요', 'Check your verification email') }}
-- forms: 1, images: 0
-- asset refs: `/images/랜딩페이지/jeju.png`
-- classes: `app-shell`, `auth-card`, `auth-field-wrap`, `auth-form`, `auth-form-head`, `auth-main-action`, `auth-modern-card`, `auth-modern-form`, `auth-modern-page`, `auth-page`, `auth-submit-error`, `auth-success-message`, `auth-visual-content`, `auth-visual-panel`, `btn`, `email-login-link`, `email-recipient`, `email-resend-button`, `email-verification-actions`, `email-verification-card`, `email-verification-description`, `email-verification-form`, `email-verification-kicker`, `email-verification-visual`, `email-verification-visual__content`, `email-verification-visual__wash`, `eyebrow`, `field`, `ghost`, `material-symbols-rounded`
+- headings: h1 {{ tr('이메일 인증이 완료됐어요', 'Email verified') }}, h1 {{ submitting ? tr('이메일 인증 중…', 'Verifying email…') : tr('인증 메일을 확인해주세요', 'Check your verification email') }}
+- forms: 1, images: 1
+- asset refs: `@/assets/backgrounds/arrival-verify.jpg`
+- classes: `app-shell`, `arrival-card`, `arrival-form`, `arrival-page`, `auth-field-wrap`, `auth-form-head`, `auth-main-action`, `auth-submit-error`, `auth-success-message`, `btn`, `email-login-link`, `email-recipient`, `email-resend-button`, `email-verification-actions`, `email-verification-card`, `email-verification-description`, `email-verification-form`, `email-verification-kicker`, `field`, `ghost`, `material-symbols-rounded`, `muted`, `oauth-callback-state`, `primary`, `small`, `travel-print`, `verification-note`, `verification-progress`, `verification-token-fallback`
 
 ### Styles
 
@@ -871,6 +878,12 @@
 - animations: 없음
 
 #### frontend/src/styles/archive-tile.css
+
+- Tailwind import: 없음
+- tokens: 없음
+- animations: 없음
+
+#### frontend/src/styles/arrival.css
 
 - Tailwind import: 없음
 - tokens: 없음
@@ -891,13 +904,13 @@
 #### frontend/src/styles/editorial-banner.css
 
 - Tailwind import: 없음
-- tokens: `--wash-end`, `--wash-start`
+- tokens: `--action-blue`, `--action-blue-hover`, `--album-body`, `--album-edge`, `--album-ink`, `--album-page-title`, `--album-paper`, `--album-section-title`, `--album-serif`, `--album-shadow`, `--banner-inset`, `--button-radius`, `--card-heading`, `--card-radius`, `--cover-row`, `--footer-space`, `--grid-space`, `--image-radius`, `--page-max`, `--page-space`, `--page-width`, `--print-frame`, `--print-tone`, `--section-space`, `--text-note`, `--text-secondary`, `--toolbar-gap`, `--ui-button`
 - animations: 없음
 
 #### frontend/src/styles/guest.css
 
 - Tailwind import: 없음
-- tokens: `--accent`, `--guest-art`, `--ink`, `--paper`, `--sky`
+- tokens: `--accent`, `--crop`, `--guest-art`, `--ink`, `--sky`
 - animations: `arrival`
 
 #### frontend/src/styles/main.css
@@ -933,7 +946,7 @@
 #### frontend/src/styles/passport.css
 
 - Tailwind import: 없음
-- tokens: `--accent`, `--paper`
+- tokens: `--accent`, `--action-blue`, `--action-blue-hover`, `--paper`, `--scene`, `--serif`
 - animations: `arrive`
 
 #### frontend/src/styles/route-planner.css
