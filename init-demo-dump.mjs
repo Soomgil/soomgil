@@ -6,11 +6,12 @@ import { spawnSync } from 'node:child_process';
 
 const rootDir = dirname(fileURLToPath(import.meta.url));
 const tempRoot = '/tmp/soomgil-demo-init';
-const dbService = process.env.DB_SERVICE || 'postgres';
-const maxWaitSeconds = Number(process.env.SEED_WAIT_SECONDS || 480);
+const dbService = process.env.DB_SERVICE || 'mysql';
+// 첫 실행은 백엔드 컴파일까지 기다리므로 넉넉하게 둔다.
+const maxWaitSeconds = Number(process.env.SEED_WAIT_SECONDS || 1200);
 
 const files = {
-  demoDump: join(rootDir, 'backend', 'seeds', 'generated', 'soomgil_demo_dashboard_dump.sql'),
+  demoDump: join(rootDir, 'backend', 'seeds', 'generated', 'soomgil_demo_dashboard_dump.mysql.sql'),
   verifier: join(rootDir, 'backend', 'seeds', 'v2', 'verify_demo_v2.sql'),
 };
 
@@ -19,7 +20,8 @@ const env = {
   ...process.env,
 };
 
-const dbUser = env.DB_USERNAME || 'soomgil';
+// compose.yaml의 MYSQL_USER와 같은 고정 계정이다.
+const dbUser = 'soomgil';
 const dbName = env.DB_NAME || 'soomgil';
 
 main();
@@ -37,14 +39,14 @@ function main() {
   }
 
   const compose = resolveComposeCommand();
-  step('Starting PostgreSQL');
-  run(compose[0], [...compose.slice(1), '--profile', 'full', 'up', '-d', 'postgres']);
-  const containerId = getPostgresContainerId(compose);
+  step('Starting MySQL');
+  run(compose[0], [...compose.slice(1), '--profile', 'full', 'up', '-d', dbService]);
+  const containerId = getDatabaseContainerId(compose);
 
-  step('Waiting for PostgreSQL to accept connections');
+  step('Waiting for MySQL to accept connections (the first run can take a few minutes)');
   waitUntil(
-    () => run('docker', ['exec', containerId, 'pg_isready', '-U', dbUser, '-d', dbName], { allowFailure: true, quiet: true }).status === 0,
-    `PostgreSQL did not become ready within ${maxWaitSeconds} seconds.`,
+    () => queryScalar(containerId, 'SELECT 1') === '1',
+    `MySQL did not become ready within ${maxWaitSeconds} seconds.`,
   );
 
   resetDatabase(compose, containerId);
@@ -53,18 +55,18 @@ function main() {
   run(compose[0], [...compose.slice(1), '--profile', 'full', 'up', '--build', '-d', 'backend']);
 
   step('Waiting for backend Flyway migrations on the empty database');
-  // 테이블 몇 개가 보이는 시점은 마이그레이션 '도중'일 수 있다(예: V54가 users.onboarding_completed_at 을 추가하기 전).
+  // 테이블 몇 개가 보이는 시점은 마이그레이션 '도중'일 수 있다.
   // 저장소의 V*.sql 개수만큼 성공 기록이 쌓일 때까지 기다려 덤프가 완성된 스키마에 들어가게 한다.
   const migrationCount = readdirSync(join(rootDir, 'backend', 'src', 'main', 'resources', 'db', 'migration')).filter((name) => /^V\d+__.*\.sql$/.test(name)).length;
   waitUntil(
-    () => queryScalar(containerId, `SELECT (to_regclass('flyway_schema_history') IS NOT NULL AND (SELECT count(*) FROM flyway_schema_history WHERE success AND version IS NOT NULL) >= ${migrationCount})::int;`) === '1',
+    () => queryScalar(containerId, `SELECT COUNT(*) >= ${migrationCount} FROM flyway_schema_history WHERE success AND version IS NOT NULL`, dbName) === '1',
     `Flyway did not finish ${migrationCount} migrations within ${maxWaitSeconds} seconds. Check that the backend service finished starting.`,
   );
 
   stageSqlFiles(containerId);
 
-  runPsqlFile(containerId, `${tempRoot}/seeds/soomgil_demo_dashboard_dump.sql`, 'Applying complete dashboard demo dump');
-  runPsqlFile(containerId, `${tempRoot}/seeds/verify_demo_v2.sql`, 'Verifying demo v2 data invariants');
+  runSqlFile(containerId, `${tempRoot}/seeds/soomgil_demo_dashboard_dump.mysql.sql`, 'Applying complete dashboard demo dump');
+  runSqlFile(containerId, `${tempRoot}/seeds/verify_demo_v2.sql`, 'Verifying demo v2 data invariants');
 
   console.log('');
   console.log('Done. The previous database was removed and the demo dump was loaded from scratch.');
@@ -78,19 +80,18 @@ Prerequisite:
   Docker Desktop must be running.
 
 WARNING:
-  This command deletes and recreates DB_NAME before loading the demo dump.
+  This command deletes every Soomgil database in the MySQL container before loading the demo dump.
 
 Environment overrides:
-  DB_SERVICE=postgres
-  DB_USERNAME=soomgil
+  DB_SERVICE=mysql
   DB_NAME=soomgil
-  SEED_WAIT_SECONDS=180
+  SEED_WAIT_SECONDS=1200
 
 Runs in order:
   1. Stop the backend service
-  2. Drop and recreate DB_NAME
+  2. Drop all Soomgil databases and recreate DB_NAME
   3. Start the backend and wait for Flyway
-  4. Apply backend/seeds/generated/soomgil_demo_dashboard_dump.sql
+  4. Apply backend/seeds/generated/soomgil_demo_dashboard_dump.mysql.sql
   5. Apply backend/seeds/v2/verify_demo_v2.sql (quality checks)`);
 }
 
@@ -104,11 +105,11 @@ function resolveComposeCommand() {
   fail('Docker Compose was not found. Install Docker Compose v2 or docker-compose v1.');
 }
 
-function getPostgresContainerId(compose) {
+function getDatabaseContainerId(compose) {
   const result = run(compose[0], [...compose.slice(1), 'ps', '-q', dbService], { capture: true, allowFailure: true });
   const containerId = result.stdout.trim();
   if (result.status !== 0 || !containerId) {
-    fail(`PostgreSQL service "${dbService}" is not running. Start the stack first: docker compose --profile full up --build -d`);
+    fail(`MySQL service "${dbService}" is not running. Start the stack first: docker compose --profile full up --build -d`);
   }
   return containerId;
 }
@@ -117,16 +118,21 @@ function resetDatabase(compose, containerId) {
   step(`Stopping backend before resetting database "${dbName}"`);
   run(compose[0], [...compose.slice(1), '--profile', 'full', 'stop', 'backend'], { allowFailure: true });
 
-  step(`Dropping and recreating database "${dbName}"`);
-  run('docker', ['exec', containerId, 'dropdb', '-U', dbUser, '--if-exists', '--force', dbName]);
-  run('docker', ['exec', containerId, 'createdb', '-U', dbUser, '-O', dbUser, dbName]);
+  // 도메인마다 데이터베이스가 따로 있다(auth, trip 등). 앱 계정에 보이는 것은 모두 숨길이 만든 것이다.
+  const databases = runSql(containerId, "SELECT schema_name FROM information_schema.schemata WHERE schema_name NOT IN ('information_schema', 'performance_schema', 'mysql', 'sys')")
+    .split(/\r?\n/)
+    .filter(Boolean);
+  step(`Dropping databases: ${databases.join(', ') || '(none)'}`);
+  const statements = [...new Set([...databases, dbName])].map((name) => `DROP DATABASE IF EXISTS \`${name}\`;`);
+  // 데이터베이스끼리 외래 키로 이어져 있어, 지우는 동안에는 이 연결에서만 검사를 끈다.
+  runSql(containerId, `SET SESSION foreign_key_checks = 0; ${statements.join(' ')} CREATE DATABASE \`${dbName}\`;`);
 }
 
 function stageSqlFiles(containerId) {
-  step('Staging SQL files inside the PostgreSQL container');
+  step('Staging SQL files inside the MySQL container');
   run('docker', ['exec', containerId, 'sh', '-c', `rm -rf ${tempRoot} && mkdir -p ${tempRoot}/seeds`]);
 
-  dockerCp(files.demoDump, `${containerId}:${tempRoot}/seeds/soomgil_demo_dashboard_dump.sql`);
+  dockerCp(files.demoDump, `${containerId}:${tempRoot}/seeds/soomgil_demo_dashboard_dump.mysql.sql`);
   dockerCp(files.verifier, `${containerId}:${tempRoot}/seeds/verify_demo_v2.sql`);
 }
 
@@ -134,26 +140,25 @@ function dockerCp(source, destination) {
   run('docker', ['cp', source, destination]);
 }
 
-function runPsqlFile(containerId, filePath, label, workdir = undefined) {
+function runSqlFile(containerId, filePath, label) {
   step(label);
-  const args = ['exec'];
-  if (workdir) {
-    args.push('-w', workdir);
-  }
-  args.push(containerId, 'psql', '-U', dbUser, '-d', dbName, '-v', 'ON_ERROR_STOP=1', '-f', filePath);
-  run('docker', args);
+  run('docker', [
+    'exec', containerId, 'sh', '-c',
+    'MYSQL_PWD="$MYSQL_PASSWORD" exec mysql -h 127.0.0.1 -u "$1" --default-character-set=utf8mb4 --table "$2" < "$3"',
+    'sh', dbUser, dbName, filePath,
+  ]);
 }
 
-function queryScalar(containerId, sql) {
-  const result = run(
-    'docker',
-    ['exec', containerId, 'psql', '-U', dbUser, '-d', dbName, '-tAc', sql],
-    { capture: true, allowFailure: true, quiet: true },
-  );
-  if (result.status !== 0) {
-    return '';
-  }
-  return result.stdout.trim();
+function runSql(containerId, sql, database = '', options = {}) {
+  return run('docker', [
+    'exec', containerId, 'sh', '-c',
+    'MYSQL_PWD="$MYSQL_PASSWORD" exec mysql -h 127.0.0.1 -u "$1" --default-character-set=utf8mb4 -N -B -e "$2" $3',
+    'sh', dbUser, sql, database,
+  ], { capture: true, ...options }).stdout.trim();
+}
+
+function queryScalar(containerId, sql, database = '') {
+  return runSql(containerId, sql, database, { allowFailure: true });
 }
 
 function waitUntil(predicate, errorMessage) {

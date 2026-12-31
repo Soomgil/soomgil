@@ -45,7 +45,9 @@ async function main() {
   run(compose[0], args);
 
   if (mode === 'backend' || mode === 'both') {
-    await waitForUrl(`${backendUrl}/api/v1/health`, 'Backend');
+    // 첫 실행은 컴파일과 관광지 데이터 적재까지 기다려야 한다.
+    console.log('Waiting for the backend. The first run can take 10 minutes or more.');
+    await waitForUrl(`${backendUrl}/api/v1/health`, 'Backend', 1200);
     console.log(`Backend: ${backendUrl}`);
   }
   if (mode === 'frontend' || mode === 'both') {
@@ -102,8 +104,8 @@ function resolveComposeCommand() {
   fail('Docker Compose was not found. Start Docker Desktop and try again.');
 }
 
-async function waitForUrl(url, label) {
-  const timeoutAt = Date.now() + 180_000;
+async function waitForUrl(url, label, maxWaitSeconds = 180) {
+  const timeoutAt = Date.now() + maxWaitSeconds * 1000;
   while (Date.now() < timeoutAt) {
     try {
       const response = await fetch(url);
@@ -115,7 +117,7 @@ async function waitForUrl(url, label) {
     }
     await new Promise((resolve) => setTimeout(resolve, 1_000));
   }
-  fail(`${label} did not become ready within 180 seconds. Check Docker logs.`);
+  fail(`${label} did not become ready within ${maxWaitSeconds} seconds. Check Docker logs.`);
 }
 
 function run(command, args, options = {}) {
@@ -164,7 +166,7 @@ function printHelp() {
   node start-soomgil.mjs [both|backend|frontend|reset|stop]
 
 Without a mode, an interactive menu is displayed.
-The reset mode permanently deletes DB_NAME and loads the demo dump again.`);
+The reset mode permanently deletes all local Soomgil databases and loads the demo dump again.`);
 }
 
 function step(message) {

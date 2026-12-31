@@ -254,7 +254,7 @@
 | Backend | ![Java](https://img.shields.io/badge/Java_21-ED8B00?style=for-the-badge) ![Spring Boot](https://img.shields.io/badge/Spring_Boot_3.5-6DB33F?style=for-the-badge&logo=springboot&logoColor=white) ![Spring Modulith](https://img.shields.io/badge/Spring_Modulith-6DB33F?style=for-the-badge&logo=spring&logoColor=white) ![MyBatis](https://img.shields.io/badge/MyBatis-000000?style=for-the-badge) ![Flyway](https://img.shields.io/badge/Flyway-CC0200?style=for-the-badge&logo=flyway&logoColor=white) |
 | 인증·협업 | ![Spring Security](https://img.shields.io/badge/Spring_Security-6DB33F?style=for-the-badge&logo=springsecurity&logoColor=white) ![OAuth 2.0](https://img.shields.io/badge/OAuth_2.0-3C5A99?style=for-the-badge) ![Spring WebSocket](https://img.shields.io/badge/Spring_WebSocket-6DB33F?style=for-the-badge&logo=spring&logoColor=white) |
 | AI | ![Spring AI](https://img.shields.io/badge/Spring_AI-6DB33F?style=for-the-badge&logo=spring&logoColor=white) ![Google Gemini](https://img.shields.io/badge/Google_Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white) |
-| Data | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL_16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white) ![Redis](https://img.shields.io/badge/Redis_7-FF4438?style=for-the-badge&logo=redis&logoColor=white) ![S3 호환 저장소](https://img.shields.io/badge/S3_Compatible_Storage-569A31?style=for-the-badge) |
+| Data | ![MySQL](https://img.shields.io/badge/MySQL_8.4-4479A1?style=for-the-badge&logo=mysql&logoColor=white) ![Redis](https://img.shields.io/badge/Redis_7-FF4438?style=for-the-badge&logo=redis&logoColor=white) ![S3 호환 저장소](https://img.shields.io/badge/S3_Compatible_Storage-569A31?style=for-the-badge) |
 | 로컬 인프라 | ![Docker](https://img.shields.io/badge/Docker_Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white) ![MinIO](https://img.shields.io/badge/MinIO-C72E49?style=for-the-badge&logo=minio&logoColor=white) ![Mailpit](https://img.shields.io/badge/Mailpit-199BFC?style=for-the-badge) |
 | 검증 | ![Vitest](https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white) ![Vue Test Utils](https://img.shields.io/badge/Vue_Test_Utils-4FC08D?style=for-the-badge&logo=vuedotjs&logoColor=white) ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge) ![JUnit](https://img.shields.io/badge/JUnit_5-25A162?style=for-the-badge&logo=junit5&logoColor=white) ![Testcontainers](https://img.shields.io/badge/Testcontainers-2496ED?style=for-the-badge) |
 
@@ -266,7 +266,7 @@
 
 ## 🏗️ 시스템 아키텍처
 
-<img src="docs/assets/readme/architecture/system-architecture.png" width="100%" alt="숨길 웹 앱과 Spring Boot API, Mapbox 지도·경로 매칭, Gemini AI, PostgreSQL·Redis·파일 저장소·메일 서비스의 연결 구조" />
+<img src="docs/assets/readme/architecture/system-architecture.png" width="100%" alt="숨길 웹 앱과 Spring Boot API, Mapbox 지도·경로 매칭, Gemini AI, MySQL·Redis·파일 저장소·메일 서비스의 연결 구조" />
 
 <details>
 <summary>구성도 원본 (Mermaid)</summary>
@@ -277,7 +277,7 @@ flowchart TB
     UI -->|"REST · WebSocket / STOMP"| API["Spring Boot API"]
     UI --> MAP["Mapbox GL JS"]
     API --> MATCH["Mapbox Map Matching API"]
-    API --> DB[("PostgreSQL")]
+    API --> DB[("MySQL")]
     API --> CACHE[("Redis")]
     API --> STORAGE["S3 호환 저장소 · 로컬 MinIO"]
     API --> MAIL["메일 · 로컬 Mailpit"]
@@ -427,6 +427,14 @@ docker compose --profile full up --build -d
 ```
 
 이미 clone했다면 `git submodule update --init --recursive`로 제품 코드를 준비합니다. 환경변수는 [.env.example](.env.example)을 참고해 설정하세요. 지도에는 `MAPBOX_ACCESS_TOKEN`이 필요하며, AI·소셜 로그인 등 외부 연동도 해당 서비스 설정이 필요합니다.
+
+처음 실행하면 MySQL 데이터 폴더와 전국 관광지 데이터를 만들고 백엔드를 컴파일하느라 10분 넘게 걸릴 수 있습니다.
+
+예전에 PostgreSQL로 실행하던 환경이라면 다음을 먼저 확인합니다.
+
+1. `.env`의 `DB_PORT`를 `3306`으로 바꾸고 `DB_ROOT_PASSWORD`를 추가합니다.
+2. `docker compose --profile full down --remove-orphans`로 예전 컨테이너를 정리합니다. 기존 데이터가 든 `postgres-data` 볼륨은 지워지지 않습니다.
+3. 기존 데이터는 자동으로 옮겨지지 않습니다. 데모 데이터는 `node init-demo-dump.mjs`로 넣습니다.
 
 접속 주소:
 
