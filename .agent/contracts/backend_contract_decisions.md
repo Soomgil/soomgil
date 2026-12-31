@@ -20,7 +20,7 @@ DBML과 OpenAPI는 이 문서를 기준으로 생성합니다.
 ## 전체 범위
 
 - 범위: Production V1 풀스코프.
-- 백엔드 기준 스택: Spring Boot, PostgreSQL, Redis.
+- 백엔드 기준 스택: Spring Boot, MySQL 8.4, Redis.
 - API 성공 응답: HTTP-native JSON.
 - API 에러 응답: RFC7807 Problem Details.
 - 주요 개인정보/외부 노출 리소스 ID: UUID.
