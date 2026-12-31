@@ -301,7 +301,7 @@ flowchart LR
   <tr>
     <td><strong>Data</strong></td>
     <td>
-      <img src="https://img.shields.io/badge/PostgreSQL%2016-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL 16" />
+      <img src="https://img.shields.io/badge/MySQL%208.4-4479A1?style=flat-square&logo=mysql&logoColor=white" alt="MySQL 8.4" />
       <img src="https://img.shields.io/badge/Redis%207-DC382D?style=flat-square&logo=redis&logoColor=white" alt="Redis 7" />
       <img src="https://img.shields.io/badge/MinIO%20%2F%20S3-C72E49?style=flat-square&logo=minio&logoColor=white" alt="MinIO S3" />
     </td>
@@ -363,7 +363,7 @@ flowchart LR
     end
 
     subgraph DATA[Data Layer]
-        PG[(PostgreSQL)]
+        DB[(MySQL)]
         RD[(Redis)]
         S3[(MinIO / S3)]
     end
@@ -378,7 +378,7 @@ flowchart LR
     U --> V
     V -->|REST /api/v1| API
     V <-->|Realtime Events| WS
-    MOD --> PG
+    MOD --> DB
     MOD --> RD
     MOD --> S3
     MOD --> KTO
@@ -395,7 +395,7 @@ flowchart LR
 
 ## 🗄️ ERD
 
-숨길의 데이터 모델은 PostgreSQL을 기준으로 인증, 여행방, 일정, 장소, 취향, 기록과 커뮤니티 영역을 분리합니다. 테이블은 `auth.users`, `trip.trips`와 같이 schema-qualified name을 사용해 모듈의 경계를 표현합니다.
+숨길의 데이터 모델은 MySQL을 기준으로 인증, 여행방, 일정, 장소, 취향, 기록과 커뮤니티 영역을 분리합니다. 테이블은 `auth.users`, `trip.trips`와 같이 schema-qualified name을 사용해 모듈의 경계를 표현합니다.
 
 - [DBML 스키마](./.agent/contracts/schema.dbml)
 - [백엔드 계약 결정](./.agent/contracts/backend_contract_decisions.md)
@@ -487,7 +487,7 @@ undo/redo는 데이터베이스 트랜잭션 자체를 되돌리는 방식이 �
 | 도구 | 용도 |
 | :--- | :--- |
 | Git | 루트 저장소와 서브모듈 clone |
-| Docker Desktop | PostgreSQL, Redis, MinIO와 전체 애플리케이션 실행 |
+| Docker Desktop | MySQL, Redis, MinIO와 전체 애플리케이션 실행 |
 | Node.js 20.19+ 또는 22.12+ | 통합 실행 스크립트와 Frontend 개발 |
 | Java 21 | Backend를 로컬 프로세스로 실행할 때 필요 |
 
@@ -550,7 +550,7 @@ node start-soomgil.mjs reset      # 로컬 데모 DB 삭제 후 초기화
 node start-soomgil.mjs stop       # 전체 컨테이너 종료
 ```
 
-> `reset`은 `.env`의 `DB_NAME`에 해당하는 로컬 데이터베이스를 삭제하고 데모 데이터를 다시 적재합니다.
+> `reset`은 로컬 MySQL의 숨길 데이터베이스를 모두 삭제하고 데모 데이터를 다시 적재합니다.
 
 Windows에서는 `start-soomgil.bat`, macOS에서는 `start-soomgil.command`를 사용할 수 있습니다.
 

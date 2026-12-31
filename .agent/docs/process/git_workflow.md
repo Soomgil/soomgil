@@ -155,7 +155,7 @@ PR 본문에는 최소한 다음을 포함합니다.
 - orchestration repo: `npm --prefix .agent run harness:check`
 - frontend repo: frontend 자체 build/test 명령
 - backend repo: backend 자체 test/build/migration 검증
-- DBML 변경 시: DBML to PostgreSQL SQL 변환 확인
+- DBML 변경 시: DBML to MySQL SQL 변환 확인
 
 ## AI Agent Git 규칙
 

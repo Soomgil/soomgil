@@ -13,7 +13,7 @@
 - `.agent/docs/product-specs/service_requirements.md`: V1 서비스 요구사항, 선호도/추천/투표/일정/지도/커뮤니티/AI/기록/알림/협업 규칙.
 - `.agent/docs/product-specs/product_experience_policy.md`: 회원가입·홈·여행방 투표·지도 협업·커뮤니티 전환의 최신 제품 결정.
 - `.agent/contracts/backend_contract_decisions.md`: 백엔드 계약 결정, REST/Problem Details/권한/데이터 정책.
-- `.agent/contracts/schema.dbml`: PostgreSQL 기준 V1 데이터 모델.
+- `.agent/contracts/schema.dbml`: MySQL 기준 V1 데이터 모델.
 - `.agent/docs/product-specs/functional_spec.md`: 사용자 유형, 화면 범위, 백엔드 필요 기능.
 - `.agent/docs/frontend/page_map.md`: 화면/라우트 보조 자료. 확정 API 근거가 아니라 관련 화면 매핑에만 사용.
 
@@ -1916,7 +1916,7 @@ Deprecated: 전역 기록 탭 제거로 신규 화면에서 사용하지 않습�
 
 ### enum/status 정의
 
-OpenAPI component enum과 DBML status text가 일치해야 한다. PostgreSQL enum은 쓰지 않고 code-managed row 또는 varchar status를 사용한다는 계약을 따른다.
+OpenAPI component enum과 DBML status text가 일치해야 한다. DB enum 타입은 쓰지 않고 code-managed row 또는 varchar status를 사용한다는 계약을 따른다.
 
 중요 enum:
 
