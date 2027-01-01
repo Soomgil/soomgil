@@ -1,0 +1,136 @@
+{
+  "version": "5.0.0",
+  "questions": [
+    {
+      "id": "restaurant-link",
+      "question": "친구가 보낸 식당 링크, 제일 먼저 보는 건?",
+      "options": [
+        { "id": "b", "label": "거기서만 먹을 수 있는 메뉴가 있는지", "scores": { "TREK": 1, "BITE": 3, "SNAP": 0, "REST": 0 } },
+        { "id": "a", "label": "근처에 또 가 볼 데가 있는지", "scores": { "TREK": 3, "BITE": 0, "SNAP": 0, "REST": 0 } },
+        { "id": "d", "label": "오래 앉아 있어도 편한 자리인지", "scores": { "TREK": 0, "BITE": 0, "SNAP": 0, "REST": 3 } },
+        { "id": "c", "label": "음식이랑 가게가 사진만큼 예쁜지", "scores": { "TREK": 0, "BITE": 1, "SNAP": 3, "REST": 0 } }
+      ]
+    },
+    {
+      "id": "car-ride",
+      "question": "차로 이동하는 한 시간, 나도 모르게 하는 건?",
+      "options": [
+        { "id": "c", "label": "창밖이 예쁘면 얼른 폰을 꺼내 찍는다", "scores": { "TREK": 0, "BITE": 0, "SNAP": 3, "REST": 0 } },
+        { "id": "d", "label": "노래 틀어 놓고 창밖 보며 멍때린다", "scores": { "TREK": 0, "BITE": 0, "SNAP": 1, "REST": 3 } },
+        { "id": "a", "label": "지금 지나는 동네가 어딘지 지도를 켜 본다", "scores": { "TREK": 3, "BITE": 0, "SNAP": 0, "REST": 0 } },
+        { "id": "b", "label": "내리자마자 뭐 먹을지 찾아본다", "scores": { "TREK": 0, "BITE": 3, "SNAP": 0, "REST": 0 } }
+      ]
+    },
+    {
+      "id": "stopped-walking",
+      "question": "다 같이 걷다가 나만 멈춰 선 이유는?",
+      "options": [
+        { "id": "a", "label": "옆길로 가면 뭐가 나올지 궁금해서", "scores": { "TREK": 3, "BITE": 0, "SNAP": 0, "REST": 0 } },
+        { "id": "b", "label": "어디서 맛있는 냄새가 나서", "scores": { "TREK": 0, "BITE": 3, "SNAP": 0, "REST": 0 } },
+        { "id": "c", "label": "방금 본 풍경을 조금 더 보고 싶어서", "scores": { "TREK": 0, "BITE": 0, "SNAP": 3, "REST": 1 } },
+        { "id": "d", "label": "잠깐 앉았다 가기 좋은 자리가 보여서", "scores": { "TREK": 0, "BITE": 0, "SNAP": 0, "REST": 3 } }
+      ]
+    },
+    {
+      "id": "rain-cancelled",
+      "question": "비가 와서 일정이 취소됐을 때, 내 첫마디는?",
+      "options": [
+        { "id": "d", "label": "“잘됐다, 이참에 좀 쉬자.”", "scores": { "TREK": 0, "BITE": 0, "SNAP": 0, "REST": 3 } },
+        { "id": "c", "label": "“근데 비 오니까 여기 더 예쁘다.”", "scores": { "TREK": 0, "BITE": 0, "SNAP": 3, "REST": 0 } },
+        { "id": "b", "label": "“비 오니까 칼국수 당기지 않아?”", "scores": { "TREK": 0, "BITE": 3, "SNAP": 0, "REST": 0 } },
+        { "id": "a", "label": "“그럼 안 가 본 데 찾아서 가 보자.”", "scores": { "TREK": 3, "BITE": 0, "SNAP": 0, "REST": 0 } }
+      ]
+    },
+    {
+      "id": "enter-lodging",
+      "question": "숙소에 들어가자마자 제일 먼저 하는 건?",
+      "options": [
+        { "id": "b", "label": "이따 숙소에서 먹을 야식부터 정한다", "scores": { "TREK": 0, "BITE": 3, "SNAP": 0, "REST": 1 } },
+        { "id": "d", "label": "가방 내려놓고 침대에 대자로 눕는다", "scores": { "TREK": 0, "BITE": 0, "SNAP": 0, "REST": 3 } },
+        { "id": "c", "label": "짐 풀어 놓기 전에 방부터 찍는다", "scores": { "TREK": 0, "BITE": 0, "SNAP": 3, "REST": 0 } },
+        { "id": "a", "label": "방마다 문 열어 보며 구석구석 구경한다", "scores": { "TREK": 3, "BITE": 0, "SNAP": 0, "REST": 0 } }
+      ]
+    },
+    {
+      "id": "one-thing-left",
+      "question": "딱 하나만 할 시간이 남았다면, 뭘 할까?",
+      "options": [
+        { "id": "a", "label": "안 가 본 동네 천천히 걸어 보기", "scores": { "TREK": 3, "BITE": 0, "SNAP": 0, "REST": 1 } },
+        { "id": "c", "label": "숨은 노을 명소에 시간 맞춰 가기", "scores": { "TREK": 1, "BITE": 0, "SNAP": 3, "REST": 0 } },
+        { "id": "d", "label": "숙소 일찍 들어가 간식 먹으며 뒹굴기", "scores": { "TREK": 0, "BITE": 1, "SNAP": 0, "REST": 3 } },
+        { "id": "b", "label": "며칠 전부터 벼르던 저녁 먹기", "scores": { "TREK": 0, "BITE": 3, "SNAP": 0, "REST": 0 } }
+      ]
+    },
+    {
+      "id": "wasted-moment",
+      "question": "여행 중 제일 아까운 순간은?",
+      "options": [
+        { "id": "d", "label": "좋은 숙소 잡아 놓고 잠만 자고 나올 때", "scores": { "TREK": 0, "BITE": 0, "SNAP": 0, "REST": 3 } },
+        { "id": "b", "label": "배고파서 아무 데나 들어갔는데 별로일 때", "scores": { "TREK": 0, "BITE": 3, "SNAP": 0, "REST": 0 } },
+        { "id": "a", "label": "어딜 가나 비슷한 거리만 보다 왔을 때", "scores": { "TREK": 3, "BITE": 0, "SNAP": 0, "REST": 0 } },
+        { "id": "c", "label": "풍경 예쁜 길을 차로 휙 지나칠 때", "scores": { "TREK": 0, "BITE": 0, "SNAP": 3, "REST": 0 } }
+      ]
+    },
+    {
+      "id": "early-morning",
+      "question": "둘째 날 아침, 나만 일찍 깼다면?",
+      "options": [
+        { "id": "c", "label": "어제 찍은 사진을 하나씩 골라 본다", "scores": { "TREK": 0, "BITE": 0, "SNAP": 3, "REST": 0 } },
+        { "id": "a", "label": "해 뜨는 거 보면서 동네 한 바퀴 돈다", "scores": { "TREK": 3, "BITE": 0, "SNAP": 1, "REST": 0 } },
+        { "id": "b", "label": "아침으로 먹을 만한 빵집을 찾아본다", "scores": { "TREK": 0, "BITE": 3, "SNAP": 0, "REST": 0 } },
+        { "id": "d", "label": "다시 이불 덮고 조금 더 잔다", "scores": { "TREK": 0, "BITE": 0, "SNAP": 0, "REST": 3 } }
+      ]
+    },
+    {
+      "id": "last-50000-won",
+      "question": "집에 가는 날 5만 원이 남았다면, 어디에 쓸까?",
+      "options": [
+        { "id": "c", "label": "두고두고 볼 기념품 고르기", "scores": { "TREK": 0, "BITE": 0, "SNAP": 3, "REST": 0 } },
+        { "id": "b", "label": "맛있었던 거 넉넉히 포장해 가기", "scores": { "TREK": 0, "BITE": 3, "SNAP": 0, "REST": 0 } },
+        { "id": "d", "label": "택시 타고 편하게 돌아가기", "scores": { "TREK": 0, "BITE": 0, "SNAP": 0, "REST": 3 } },
+        { "id": "a", "label": "안 해 본 체험 하나 더 하기", "scores": { "TREK": 3, "BITE": 0, "SNAP": 0, "REST": 0 } }
+      ]
+    },
+    {
+      "id": "friend-says",
+      "question": "같이 간 친구가 나한테 제일 자주 하는 말은?",
+      "options": [
+        { "id": "d", "label": "“또 앉았어? 이제 가자.”", "scores": { "TREK": 0, "BITE": 0, "SNAP": 0, "REST": 3 } },
+        { "id": "a", "label": "“거긴 또 왜 들어가 봐?”", "scores": { "TREK": 3, "BITE": 0, "SNAP": 0, "REST": 0 } },
+        { "id": "c", "label": "“아직도 찍어? 빨리 와.”", "scores": { "TREK": 0, "BITE": 0, "SNAP": 3, "REST": 0 } },
+        { "id": "b", "label": "“방금 먹었는데 또 먹어?”", "scores": { "TREK": 0, "BITE": 3, "SNAP": 0, "REST": 0 } }
+      ]
+    },
+    {
+      "id": "photo-album",
+      "question": "여행 후 내 사진첩에 유독 많은 사진은?",
+      "options": [
+        { "id": "a", "label": "지나가다 신기해서 찍은 정체 모를 것들", "scores": { "TREK": 3, "BITE": 0, "SNAP": 0, "REST": 0 } },
+        { "id": "d", "label": "아무 데나 편하게 늘어져 있는 우리", "scores": { "TREK": 0, "BITE": 0, "SNAP": 0, "REST": 3 } },
+        { "id": "b", "label": "또 가려고 메뉴판까지 찍어 둔 가게", "scores": { "TREK": 0, "BITE": 3, "SNAP": 1, "REST": 0 } },
+        { "id": "c", "label": "한 장 건지려고 똑같이 찍은 수십 장", "scores": { "TREK": 0, "BITE": 0, "SNAP": 3, "REST": 0 } }
+      ]
+    },
+    {
+      "id": "month-later",
+      "question": "한 달 뒤, 내가 단톡방에 보낼 것 같은 말은?",
+      "options": [
+        { "id": "b", "label": "“그 집 국물 맛 아직도 생각나.”", "scores": { "TREK": 0, "BITE": 3, "SNAP": 0, "REST": 0 } },
+        { "id": "c", "label": "“그날 하늘 색 진짜 예뻤는데.”", "scores": { "TREK": 0, "BITE": 0, "SNAP": 3, "REST": 0 } },
+        { "id": "a", "label": "“골목 끝까지 갔다가 찾은 만둣집 기억나?”", "scores": { "TREK": 3, "BITE": 1, "SNAP": 0, "REST": 0 } },
+        { "id": "d", "label": "“이름도 모르는 바닷가에 누워 있던 거 좋았어.”", "scores": { "TREK": 1, "BITE": 0, "SNAP": 0, "REST": 3 } }
+      ]
+    }
+  ],
+  "tieBreaker": {
+    "id": "come-again",
+    "intro": "막상막하! 마지막 한 장만 더 골라 주세요.",
+    "question": "‘여기 또 오자’ 싶었던 곳은?",
+    "options": [
+      { "code": "TREK", "label": "아직 못 가 본 데가 남은 동네" },
+      { "code": "BITE", "label": "집에 와서도 그 맛이 생각나는 동네" },
+      { "code": "SNAP", "label": "다른 계절에도 보고 싶은 동네" },
+      { "code": "REST", "label": "아무 일정 없이 며칠 있고 싶은 동네" }
+    ]
+  }
+}
