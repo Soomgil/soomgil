@@ -990,6 +990,30 @@ paths:
                 $ref: '#/components/schemas/TripInvite'
         '403':
           $ref: '#/components/responses/Forbidden'
+  /trip-invites/{inviteCode}:
+    get:
+      tags: [Trips]
+      summary: 초대 미리보기
+      operationId: previewTripInvite
+      description: 로그인 전에도 여행과 초대한 사람을 확인한다.
+      security: []
+      parameters:
+        - name: inviteCode
+          in: path
+          required: true
+          schema:
+            type: string
+            minLength: 4
+            maxLength: 64
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TripInvitePreview'
+        '404':
+          $ref: '#/components/responses/NotFound'
   /trip-invites/{inviteCode}/accept:
     post:
       tags: [Trips]
@@ -1075,7 +1099,7 @@ paths:
       tags: [Swipe]
       summary: 전역 스와이프 feed
       operationId: getSwipeFeed
-      description: trip 종속이 아닌 전역 개인 선호도 수집 feed. MVP에서는 trip context를 받거나 저장하지 않는다.
+      description: trip 종속이 아닌 전역 개인 선호도 수집 feed. MVP에서는 trip context를 받거나 저장하지 않는다. 덜 평가한 종류부터 장소 종류를 번갈아 반환한다. excludeRecent가 true이면 반응한 장소를 빼고, 반응 없이 본 장소는 처음 보는 장소가 모자랄 때만 뒤에 채운다.
       parameters:
         - name: legalRegionCode
           in: query
@@ -1109,6 +1133,18 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SwipeFeedResponse'
+  /places/{provider}/{externalPlaceId}/view:
+    put:
+      tags: [Preference]
+      summary: 반응 없이 본 장소 기록
+      description: 마지막으로 본 시각만 남긴다. 반응, 이벤트 로그, 취향 점수는 바꾸지 않는다.
+      operationId: recordPlaceView
+      parameters:
+        - $ref: '#/components/parameters/provider'
+        - $ref: '#/components/parameters/externalPlaceId'
+      responses:
+        '204':
+          description: No Content
   /places/{provider}/{externalPlaceId}/swipe-reaction:
     get:
       tags: [Preference]
@@ -1255,6 +1291,7 @@ paths:
       operationId: listTripPlaceRecommendations
       description: >
         matchedMembers는 avatar/id/name 수준만 반환하고 raw/normalized score는 반환하지 않는다.
+        직접 평가한 근거가 있는 멤버만 matchedMembers에 포함한다.
         bbox는 필수이며, 클라이언트는 검색 실행 또는 수동 새로고침 시점의 현재 지도 viewport를 전달한다.
         지도 pan/zoom만으로 자동 재호출하지 않는다.
       parameters:
@@ -3972,6 +4009,41 @@ components:
         createdAt:
           type: string
           format: date-time
+    TripInvitePreview:
+      type: object
+      required: [availability]
+      properties:
+        availability:
+          type: string
+          enum: [AVAILABLE, ALREADY_MEMBER, EXPIRED, UNAVAILABLE]
+        tripId:
+          type: string
+          format: uuid
+          nullable: true
+          description: 이미 참여 중일 때만 제공한다.
+        tripTitle:
+          type: string
+          nullable: true
+        displayDestination:
+          type: string
+          nullable: true
+        startDate:
+          type: string
+          format: date
+          nullable: true
+        endDate:
+          type: string
+          format: date
+          nullable: true
+        inviterName:
+          type: string
+          nullable: true
+        inviterProfileImageUrl:
+          type: string
+          nullable: true
+        memberCount:
+          type: integer
+          nullable: true
     AcceptTripInviteRequest:
       type: object
       properties:
@@ -4161,7 +4233,8 @@ components:
           format: double
         recommendationReason:
           type: string
-          description: 상세 tag/score 없이 짧은 표시 문구만 허용.
+          nullable: true
+          description: 상세 tag/score 없이 짧은 표시 문구만 허용. 아무도 평가하지 않은 종류의 장소면 null.
     PagedPlaceRecommendation:
       type: object
       properties:

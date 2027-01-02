@@ -617,7 +617,7 @@ RFC7807 Problem Details를 사용한다.
 - 실패 응답 예시: `403 ProblemDetails(code=TRIP_MEMBER_REQUIRED)`.
 - 관련 화면: `/trips/:tripId/route`, `/trips/:tripId/swipe`.
 - 근거: `trip.trips`, `trip.trip_members`.
-- 확인 필요: 초대 링크 진입 전 preview 응답 필요 여부.
+- 초대 링크 진입 전 정보는 `GET /trip-invites/{inviteCode}`가 제공한다.
 
 #### PATCH `/trips/{tripId}`
 
@@ -673,11 +673,23 @@ RFC7807 Problem Details를 사용한다.
 - 실패 응답 예시: `403 ProblemDetails(code=TRIP_OWNER_REQUIRED)`.
 - 관련 화면: 여행방 초대.
 - 근거: `.agent/contracts/backend_contract_decisions.md`, `trip.trip_invites`, `notification.notifications`.
-- 확인 필요: 만료 기본값, 초대 코드 길이, 직접 초대 알림 문구.
+- 만료: 링크 초대는 `expiresAt`이 없으면 7일 뒤. 직접 초대는 만료 없음.
+- 확인 필요: 초대 코드 길이, 직접 초대 알림 문구.
+
+#### GET `/trip-invites/{inviteCode}`
+
+- 설명: 참여하기 전에 여행과 초대한 사람을 확인한다.
+- 인증/권한: 공개. 로그인했다면 이미 참여 중인지 함께 알려 준다.
+- Path parameters: `inviteCode`.
+- Response body schema: `TripInvitePreview`.
+- 성공 응답 예시: `200 {"availability":"AVAILABLE","tripId":null,"tripTitle":"부산 주말","inviterName":"지훈","memberCount":3}`
+- `availability`: `AVAILABLE`, `ALREADY_MEMBER`, `EXPIRED`, `UNAVAILABLE`. 뒤의 두 값이면 여행 정보는 모두 null이고, `tripId`는 `ALREADY_MEMBER`일 때만 준다.
+- 실패 응답 예시: `404 ProblemDetails(code=RESOURCE_NOT_FOUND)`. 없는 초대이거나 삭제·보관된 여행.
+- 관련 화면: 초대 링크 landing.
 
 #### POST `/trip-invites/{inviteCode}/accept`
 
-- 설명: 초대 코드/링크로 여행방에 참여한다.
+- 설명: 초대 코드/링크로 여행방에 참여한다. 링크 초대는 여러 명이 수락할 수 있고, 새 멤버와 기존 활성 멤버는 서로 팔로우한다.
 - 인증/권한: 로그인 사용자.
 - Path parameters: `inviteCode`.
 - Query parameters: 없음.
@@ -706,10 +718,11 @@ RFC7807 Problem Details를 사용한다.
 ### Onboarding / Home Preference
 
 - `GET /onboarding/preference-survey`: active 버전의 동일한 관광지 10개 조회.
-- `PUT /onboarding/preference-survey/responses`: 10개 전체 `LIKE`/`NOPE` 응답을 원자적으로 제출하고 onboarding을 완료.
+- `PUT /onboarding/preference-survey/responses`: 10개 전체 `LIKE`/`SUPER_LIKE`/`NOPE` 응답을 원자적으로 제출하고 onboarding을 완료.
 - `GET /home/place-background`: 다음 관광지 배경과 현재 사용자 반응 조회.
 - `PUT /places/{provider}/{externalPlaceId}/preference-reaction`: source와 반응을 저장.
 - `DELETE /places/{provider}/{externalPlaceId}/preference-reaction`: 제거 이벤트를 남기고 현재 상태 해제.
+- `PUT /places/{provider}/{externalPlaceId}/view`: 반응 없이 넘긴 장소의 본 시각만 기록. `204`. 반응과 취향 점수는 바꾸지 않는다.
 
 ### Trip Vote
 
@@ -1600,7 +1613,7 @@ Deprecated: 전역 기록 탭 제거로 신규 화면에서 사용하지 않습�
 - Query parameters: 없음.
 - Request body schema: `CreateCommunityPostRequest` with `baseVersion`.
 - Response body schema: `CommunityPostDetail`.
-- 성공 응답 예시: `201 {"id":"...","sourceTripId":"...","visibility":"UNLISTED","snapshotVersion":1,"shareToken":"raw-token-once","shareUrl":"https://soomgil.example.com/community/posts/...?..."}`
+- 성공 응답 예시: `201 {"id":"...","sourceTripId":"...","visibility":"UNLISTED","snapshotVersion":1,"shareToken":"raw-token-once","shareUrl":"https://soomgil.me/community?story=...&share=..."}`
 - 실패 응답 예시: `403 ProblemDetails(code=TRIP_MEMBER_REQUIRED)`, `409 ProblemDetails(code=SOURCE_TRIP_VERSION_CONFLICT)`.
 - 관련 화면: `/community/story-write`.
 - 근거: 커뮤니티 snapshot 요구사항, `community.posts`.
@@ -1642,7 +1655,7 @@ Deprecated: 전역 기록 탭 제거로 신규 화면에서 사용하지 않습�
 - Query parameters: 없음.
 - Request body schema: 없음.
 - Response body schema: `CommunityPostShareTokenResponse`.
-- 성공 응답 예시: `200 {"postId":"...","shareToken":"raw-token-once","shareUrl":"https://soomgil.example.com/community/posts/...?...","rotatedAt":"2026-06-11T00:00:00Z"}`
+- 성공 응답 예시: `200 {"postId":"...","shareToken":"raw-token-once","shareUrl":"https://soomgil.me/community?story=...&share=...","rotatedAt":"2026-06-11T00:00:00Z"}`
 - 실패 응답 예시: `403 ProblemDetails(code=POST_AUTHOR_REQUIRED)`.
 - 관련 화면: 게시글 수정/공유 링크 관리.
 - 근거: `community.posts.share_token_hash`, `share_token_rotated_at`.

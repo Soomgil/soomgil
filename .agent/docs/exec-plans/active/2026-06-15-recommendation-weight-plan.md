@@ -389,12 +389,12 @@ place_id ASC
 초기 config:
 
 ```text
-matched_member_threshold = 0.15
+matched_member_threshold = 0.5
 ```
 
 ```text
 matched_member =
-member_place_score >= matched_member_threshold
+이 장소의 태그를 직접 평가한 근거가 있고 member_place_score >= matched_member_threshold
 또는 SUPER_LIKE tab에서 해당 장소를 SUPER_LIKE한 멤버
 ```
 
@@ -558,7 +558,7 @@ backend/src/main/resources/mappers/preference/PreferenceQueryMapper.xml
 preference.statistics.alpha = 100
 preference.tag-selection.min-confidence = 0.55
 preference.tag-selection.max-confirmed-tags = 10
-preference.recommendation.matched-member-threshold = 0.15
+preference.recommendation.matched-member-threshold = 0.5
 preference.synthetic-persona.required-count = 50
 preference.synthetic-persona.max-noise-rate = 0.05
 ```

@@ -15,7 +15,7 @@
 | `/home` | Home | `frontend/src/pages/HomePage.vue` | 필요 |
 | `/search` | Search | `frontend/src/pages/SearchResultsPage.vue` | 필요 |
 | `/my-trips` | MyTrips | `frontend/src/pages/MyTripsPage.vue` | 필요 |
-| `/trip-invites/:inviteCode` | TripInviteAccept | `frontend/src/pages/TripInviteAcceptPage.vue` | 필요 |
+| `/trip-invites/:inviteCode` | TripInviteAccept | `frontend/src/pages/TripInviteAcceptPage.vue` | 참여할 때만 필요 |
 | `/swipe` | Swipe | `frontend/src/pages/SwipePage.vue` | 필요 |
 | `/trips/:tripId/route` | Route | `frontend/src/pages/RoutePage.vue` | 필요 |
 | `/trips/:tripId/vote` | TripVote | `/trips/:tripId/route?vote=1` redirect | 필요 |
@@ -30,6 +30,9 @@
 | `/:pathMatch(.*)*` | NotFound | `frontend/src/pages/NotFoundPage.vue` | 공개 |
 
 ## 홈 화면
+
+- 다음 여행과 할 일은 홈이 아니라 공통 헤더의 일정 창에서 보여줍니다. 데이터는 `composables/useNextTrip.ts`, 우선순위는 `utils/nextTripStep.ts`에서 정합니다.
+- 날짜와 초대는 `/trips/:tripId/route?manage=info|members`, 투표는 `/trips/:tripId/vote`로 연결해 해당 창을 바로 엽니다.
 
 - `/home`은 화이트 종이 질감 위에 수상작을 중앙 배치하고 먹 번짐 마스크로 가장자리를 표현합니다. 검색창 위 카테고리 버튼은 제거했으며 캡슐형 입력창에서 전체 검색을 시작합니다.
 - 사진은 원본 크기가 기본이며 가로 사진 너비 720px, 세로 사진 높이 520px가 최소 목표입니다. 화면이 작으면 전시 공간을 우선하고 비율을 유지합니다.
