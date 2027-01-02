@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T12:29:31.144Z",
+  "generatedAt": "2027-01-02T12:45:50.892Z",
   "integrationBranch": "develop",
   "entries": [
     {
@@ -453,6 +453,16 @@
       "file": ".agent/branch-ledger/branches/feature__map-collaboration-objects/20260823T170038Z-feature__map-collaboration-objects-note.md"
     },
     {
+      "id": "20261231T101045Z-feature__mysql-migration-mysql-migration",
+      "branch": "feature__mysql-migration",
+      "branchKey": "feature__mysql-migration",
+      "createdAt": "",
+      "scope": "",
+      "status": "",
+      "title": "PostgreSQL에서 MySQL 8.4로 전환",
+      "file": ".agent/branch-ledger/branches/feature__mysql-migration/20261231T101045Z-feature__mysql-migration-mysql-migration.md"
+    },
+    {
       "id": "20260918T153429Z-feature__onboarding-preference-map-tour",
       "branch": "feature__onboarding-preference-map-tour",
       "branchKey": "feature__onboarding-preference-map-tour",
@@ -551,6 +561,16 @@
       "status": "",
       "title": "취향 수집 사진 탐색과 애니메이션, 홈 상단 검색, 인기 여행기 캐러셀",
       "file": ".agent/branch-ledger/branches/feature__swipe-card-details/20260916T131417Z-feature__swipe-card-details-note.md"
+    },
+    {
+      "id": "20270102T105842Z-feature__travel-quiz-v5-note",
+      "branch": "feature__travel-quiz-v5",
+      "branchKey": "feature__travel-quiz-v5",
+      "createdAt": "",
+      "scope": "",
+      "status": "",
+      "title": "취향 수집을 릴스형 화면으로 변경",
+      "file": ".agent/branch-ledger/branches/feature__travel-quiz-v5/20270102T105842Z-feature__travel-quiz-v5-note.md"
     },
     {
       "id": "20260618T065800Z-feature__trip-basic-access-note",
