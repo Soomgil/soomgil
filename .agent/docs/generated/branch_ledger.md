@@ -1,6 +1,6 @@
 # 브랜치 AI Ledger 통합 인덱스
 
-생성 시각: 2026-12-27T12:29:31.144Z
+생성 시각: 2027-01-02T12:45:50.892Z
 통합 브랜치: develop
 
 이 파일은 통합 브랜치에서 `npm --prefix .agent run branch:index`로 재생성합니다.
@@ -53,6 +53,7 @@
 - unknown | feature__map-action-polish | scope 없음 | 지도 취향 보기 · 투표 안내 축소 | .agent/branch-ledger/branches/feature__map-action-polish/map-taste-view.md
 - unknown | feature__map-action-polish | scope 없음 | 마이페이지 캐시와 UI 언어 일관성 | .agent/branch-ledger/branches/feature__map-action-polish/mypage-cache-and-ui-locale.md
 - unknown | feature__map-collaboration-objects | scope 없음 | 지도 협업 오브젝트 구현 | .agent/branch-ledger/branches/feature__map-collaboration-objects/20260823T170038Z-feature__map-collaboration-objects-note.md
+- unknown | feature__mysql-migration | scope 없음 | PostgreSQL에서 MySQL 8.4로 전환 | .agent/branch-ledger/branches/feature__mysql-migration/20261231T101045Z-feature__mysql-migration-mysql-migration.md
 - unknown | feature__onboarding-preference-map-tour | scope 없음 | 신규 사용자 취향 온보딩과 지도 섹션 안내 | .agent/branch-ledger/branches/feature__onboarding-preference-map-tour/20260918T153429Z-feature__onboarding-preference-map-tour.md
 - unknown | feature__place-search-detail | scope 없음 | 태그 좋아요 통계 정책 | .agent/branch-ledger/branches/feature__place-search-detail/20260620T023313Z-feature__place-search-detail-tag-statistics-policy.md
 - unknown | feature__place-search-detail | scope 없음 | 프론트 장소 취향 추천 연결 | .agent/branch-ledger/branches/feature__place-search-detail/20260621T065741Z-feature__place-search-detail-note.md
@@ -63,6 +64,7 @@
 - unknown | feature__route-api-integration | scope 없음 | FEI-140: RoutePage API 연동 완료 (mockPlaces 제거) | .agent/branch-ledger/branches/feature__route-api-integration/20260622T103004Z-feature__route-api-integration-fei-140-routepage-api-mockplaces.md
 - unknown | feature__route-api-integration | scope 없음 | FEI-120 and FEI-121: HomePage API Integration | .agent/branch-ledger/branches/feature__route-api-integration/20260622T104801Z-feature__route-api-integration-fei-120-and-fei-121-homepage-api-integration.md
 - unknown | feature__swipe-card-details | scope 없음 | 취향 수집 사진 탐색과 애니메이션, 홈 상단 검색, 인기 여행기 캐러셀 | .agent/branch-ledger/branches/feature__swipe-card-details/20260916T131417Z-feature__swipe-card-details-note.md
+- unknown | feature__travel-quiz-v5 | scope 없음 | 취향 수집을 릴스형 화면으로 변경 | .agent/branch-ledger/branches/feature__travel-quiz-v5/20270102T105842Z-feature__travel-quiz-v5-note.md
 - unknown | feature__trip-basic-access | scope 없음 | 김지훈 백엔드 완료 조건 보완 | .agent/branch-ledger/branches/feature__trip-basic-access/20260618T065800Z-feature__trip-basic-access-note.md
 - unknown | feature__trip-basic-access | scope 없음 | 프론트엔드 3인 역할 배분 | .agent/branch-ledger/branches/feature__trip-basic-access/20260619T131321Z-feature__trip-basic-access-note.md
 - unknown | feature__trip-basic-access | scope 없음 | 프론트 역할 최종 검토 보완 | .agent/branch-ledger/branches/feature__trip-basic-access/20260619T132309Z-feature__trip-basic-access-note.md
