@@ -30,7 +30,7 @@ TREK 코드는 유지한다. 과거의 초록 공룡 이미지는 참조에서 �
 | 화면 | 기준 파일과 구도 |
 | --- | --- |
 | 홈 | `landscape-{seoul,busan,jeju,daejeon,gyeongju}.jpg` 지역별 풍경. 왼쪽은 검색창, 오른쪽은 여행자의 시선으로 본 장소. 캐릭터는 본문 검사 배너에만 배치한다. |
-| 랜딩 | `home-busan.jpg` 등 기존 여행 장면에 네 친구가 함께 등장한다. |
+| 랜딩 | `home-busan.jpg` 등 기존 여행 장면에 네 친구가 함께 등장한다. 첫 장면의 `film/room-map.webp`, `room-map-phone.webp`는 예시 여행으로 찍은 실제 여행방 화면이므로 여행방 UI가 크게 바뀌면 다시 찍는다. |
 | 내 여행·취향 수집·커뮤니티 | `{trips,collection,community}-scene-editorial.jpg` 각각 1536×335. 왼쪽은 제목과 진척도, 오른쪽은 기차·사진 정리·여행 기록 장면. 크림·세이지·파우더 블루 순서. |
 | 홈 검사와 탑승권 | `mbti-personality-friends.jpg` 검사 전후 같은 장면을 쓴다. 물범이 여권을 안고 수달에게 기댄다. 수달은 지도를 펼치고 햄스터는 빵을 먹는 토끼를 촬영한다. 검사 후에는 문구와 버튼만 바꾼다. `pass-scenes.jpg`는 2×2로 위쪽 REST, SNAP 아래쪽 TREK, BITE. |
 | 내 프로필과 다른 사람 프로필 | `pass-covers.jpg`는 위에서 SNAP, TREK, BITE, REST 순으로 4단. 기본은 `friends-airport.jpg`. 직접 올린 프로필 사진이 우선이다. |

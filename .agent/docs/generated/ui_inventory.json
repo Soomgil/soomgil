@@ -94,14 +94,7 @@
         },
         {
           "path": "/onboarding/preferences",
-          "name": "OnboardingPreferences",
-          "page": "src/pages/SwipePage.vue",
-          "requiresAuth": true,
-          "guestOnly": false
-        },
-        {
-          "path": "/search",
-          "name": "Search",
+          "name": "Home",
           "page": "src/pages/SearchResultsPage.vue",
           "requiresAuth": true,
           "guestOnly": false
@@ -117,7 +110,7 @@
           "path": "/trip-invites/:inviteCode",
           "name": "TripInviteAccept",
           "page": "src/pages/TripInviteAcceptPage.vue",
-          "requiresAuth": true,
+          "requiresAuth": false,
           "guestOnly": false
         },
         {
@@ -388,7 +381,7 @@
           "images": [],
           "forms": 0,
           "classNames": [
-            "`is-${tone}`",
+            "===",
             "confirm-dialog",
             "confirm-dialog__actions",
             "confirm-dialog__backdrop",
@@ -396,8 +389,10 @@
             "confirm-dialog__card",
             "confirm-dialog__confirm",
             "confirm-dialog__copy",
-            "confirm-dialog__icon",
-            "material-symbols-rounded"
+            "dialog-actions",
+            "dialog-button",
+            "dialog-title",
+            "tone"
           ],
           "assetRefs": []
         },
@@ -465,6 +460,25 @@
             "text-sm",
             "text-white",
             "transition-colors"
+          ],
+          "assetRefs": []
+        },
+        {
+          "path": "frontend/src/components/common/ExpandableText.vue",
+          "relativePath": "src/components/common/ExpandableText.vue",
+          "kind": "component",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [],
+          "images": [],
+          "forms": 0,
+          "classNames": [
+            "!open",
+            "clamped:",
+            "expandable-text",
+            "material-symbols-rounded",
+            "{",
+            "}"
           ],
           "assetRefs": []
         },
@@ -857,20 +871,24 @@
           "scriptSetup": true,
           "headings": [
             {
+              "level": 2,
+              "id": "",
+              "text": "{{spread.title}}"
+            },
+            {
               "level": 1,
               "id": "",
               "text": "다음 추억은 어디서 만들까요?"
-            },
-            {
-              "level": 2,
-              "id": "",
-              "text": "{{chapters[page]}}"
             }
           ],
           "images": [
             {
-              "src": "@/assets/images/soomgil.svg",
-              "alt": "Soomgil"
+              "src": "roomMap",
+              "alt": ""
+            },
+            {
+              "src": "roomMap",
+              "alt": "prints[index]?.caption"
             },
             {
               "src": "@/assets/images/soomgil.svg",
@@ -879,49 +897,79 @@
           ],
           "forms": 0,
           "classNames": [
+            "album-action",
+            "album-scroll",
             "chapter",
             "close-print",
             "copy",
-            "dot",
-            "exit-album",
             "exposure",
             "film",
             "film-brand",
-            "film-controls",
             "film-frame",
-            "intro-label",
+            "film-print",
+            "finale",
             "negative",
             "next-actions",
-            "pager",
             "reel",
+            "screen",
+            "scroll-hint",
             "sequence",
             "stage",
-            "stamp",
             "start-trip",
             "track",
             "{landscape:shot.wide}",
-            "{loaded,ready}",
-            "{wide:memories[index]?.wide}"
+            "{screen:shot.screen}",
+            "{wide:prints[index]?.wide}"
           ],
           "assetRefs": [
+            "@/assets/backgrounds/album-start.jpg",
             "@/assets/film/anniversary.jpg",
             "@/assets/film/breakfast.jpg",
             "@/assets/film/couple.jpg",
             "@/assets/film/family.jpg",
             "@/assets/film/friends.jpg",
+            "@/assets/film/landing-paper.jpg",
             "@/assets/film/leaves.jpg",
             "@/assets/film/ordinary.jpg",
             "@/assets/film/parents.jpg",
             "@/assets/film/petals.jpg",
+            "@/assets/film/room-map-phone.webp",
+            "@/assets/film/room-map.webp",
             "@/assets/film/snow.jpg",
             "@/assets/film/solo.jpg",
             "@/assets/film/summer-coast.jpg",
             "@/assets/film/traces.jpg",
             "@/assets/film/valley.jpg",
             "@/assets/film/walks.jpg",
-            "@/assets/film/white-album.jpg",
             "@/assets/images/soomgil.svg"
           ]
+        },
+        {
+          "path": "frontend/src/components/home/GuestQuizPrompt.vue",
+          "relativePath": "src/components/home/GuestQuizPrompt.vue",
+          "kind": "component",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [
+            {
+              "level": 2,
+              "id": "guest-question",
+              "text": "로그인 전에 검사한 결과를 내 계정에 저장할까요?"
+            }
+          ],
+          "images": [
+            {
+              "src": "cardUrl(card.id)",
+              "alt": ""
+            }
+          ],
+          "forms": 0,
+          "classNames": [
+            "choices",
+            "close",
+            "guest-quiz"
+          ],
+          "assetRefs": []
         },
         {
           "path": "frontend/src/components/home/HomeDiscovery.vue",
@@ -1052,6 +1100,18 @@
           ]
         },
         {
+          "path": "frontend/src/components/home/TicketIcon.vue",
+          "relativePath": "src/components/home/TicketIcon.vue",
+          "kind": "component",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [],
+          "images": [],
+          "forms": 0,
+          "classNames": [],
+          "assetRefs": []
+        },
+        {
           "path": "frontend/src/components/home/TravelGallery.vue",
           "relativePath": "src/components/home/TravelGallery.vue",
           "kind": "component",
@@ -1117,37 +1177,48 @@
             {
               "level": 2,
               "id": "quiz-title",
-              "text": "마음에 드는 풍경 4장을 골라주세요"
+              "text": "{{invitationCard?.name??(invited?companionNames[invited.code]:'')}}"
             }
           ],
           "images": [
             {
               "src": "personalityFriends",
               "alt": ""
+            },
+            {
+              "src": "cardUrl(invitationCard.id)",
+              "alt": "invitationCard.name"
             }
           ],
           "forms": 0,
           "classNames": [
             "album-action",
             "album-link",
-            "choices",
             "close",
-            "done",
             "invite",
-            "issued:",
+            "invite-art",
+            "invite-copy",
+            "invite-from",
+            "invite-line",
+            "invite-next",
+            "invite-story",
+            "legacy",
+            "portraits",
             "primary",
+            "print",
             "quiz-link",
-            "travel-choice",
-            "travel-result",
+            "quiz-v5",
+            "ticket-view",
+            "top",
             "travel-test",
-            "{",
-            "}"
+            "{journey:[",
+            "{letter:step===",
+            "{ready:printFile}"
           ],
           "assetRefs": [
+            "/travel-quiz/passport-seals.jpg",
             "@/assets/backgrounds/film-pass-friends.jpg",
-            "@/assets/backgrounds/pass-scenes.jpg",
-            "@/assets/backgrounds/travel-choices.webp",
-            "@/assets/images/soomgil.svg"
+            "@/assets/backgrounds/pass-scenes.jpg"
           ]
         },
         {
@@ -1270,33 +1341,6 @@
             "paper-grain"
           ],
           "assetRefs": []
-        },
-        {
-          "path": "frontend/src/components/layout/OnboardingHeader.vue",
-          "relativePath": "src/components/layout/OnboardingHeader.vue",
-          "kind": "component",
-          "scriptLang": "ts",
-          "scriptSetup": true,
-          "headings": [],
-          "images": [
-            {
-              "src": "logoUrl",
-              "alt": "숨길"
-            }
-          ],
-          "forms": 0,
-          "classNames": [
-            "material-symbols-rounded",
-            "onboarding-header",
-            "onboarding-header__actions",
-            "onboarding-header__brand",
-            "onboarding-header__inner",
-            "onboarding-header__message",
-            "onboarding-header__progress"
-          ],
-          "assetRefs": [
-            "@/assets/images/soomgil.svg"
-          ]
         },
         {
           "path": "frontend/src/components/layout/TravelCompanion.vue",
@@ -1751,6 +1795,28 @@
           "assetRefs": []
         },
         {
+          "path": "frontend/src/components/onboarding/TripTasteCard.vue",
+          "relativePath": "src/components/onboarding/TripTasteCard.vue",
+          "kind": "component",
+          "scriptLang": "ts",
+          "scriptSetup": true,
+          "headings": [],
+          "images": [],
+          "forms": 0,
+          "classNames": [
+            "`is-${view}`",
+            "dialog-button",
+            "dialog-close",
+            "is-primary",
+            "material-symbols-rounded",
+            "taste-actions",
+            "taste-card",
+            "taste-chip",
+            "taste-done"
+          ],
+          "assetRefs": []
+        },
+        {
           "path": "frontend/src/components/place/PlaceDiscoveryPanel.vue",
           "relativePath": "src/components/place/PlaceDiscoveryPanel.vue",
           "kind": "component",
@@ -2179,81 +2245,41 @@
             {
               "level": 3,
               "id": "trip-settings-title",
-              "text": "luggage 여행 관리"
-            },
-            {
-              "level": 4,
-              "id": "delete-trip-title",
-              "text": "여행 삭제"
+              "text": "여행 관리"
             },
             {
               "level": 4,
               "id": "invite-share-title",
-              "text": "초대 링크 공유"
-            },
-            {
-              "level": 4,
-              "id": "",
-              "text": "참여 중인 멤버"
+              "text": "초대 링크"
             }
           ],
           "images": [],
           "forms": 1,
           "classNames": [
             "===",
-            "[",
-            "advanced-modal",
-            "advanced-overlay",
-            "btn",
-            "danger-button",
-            "danger-zone",
-            "delete-confirmation",
+            "active:",
+            "activeTab",
+            "dialog-close",
+            "dialog-head",
+            "dialog-text-button",
+            "dialog-title",
             "field",
-            "form-label",
-            "form-label-text",
-            "ghost",
-            "icon-btn",
-            "invite-action-btn",
-            "invite-action-btn--ghost",
-            "invite-action-btn--primary",
-            "invite-actions",
-            "invite-error",
-            "invite-link-box",
-            "invite-link-icon",
-            "invite-share-section",
-            "managed-trip",
-            "management-section",
-            "management-section-head",
-            "management-section-icon",
-            "management-section-icon--danger",
+            "invite-meta",
+            "invite-url",
+            "is-danger",
             "material-symbols-rounded",
-            "member-avatar",
-            "member-count",
-            "member-info",
-            "member-invite-note",
-            "member-item",
-            "member-list",
-            "member-name",
-            "member-role",
-            "member.role",
-            "members-header",
-            "members-tab-content",
-            "modal-body",
-            "modal-card",
-            "modal-header",
-            "modal-members-section",
             "modal-overlay",
-            "modal-tabs",
             "open,",
-            "owner:",
-            "primary",
+            "settings-body",
+            "settings-delete",
+            "settings-field",
+            "settings-form",
+            "settings-members",
+            "settings-notice",
+            "settings-tabs",
             "show:",
-            "trip-create-actions",
-            "trip-create-error",
-            "trip-create-form",
             "trip-settings-card",
             "trip-settings-overlay",
-            "trip-settings-tab-content",
             "{"
           ],
           "assetRefs": []
@@ -2268,12 +2294,16 @@
             {
               "level": 1,
               "id": "",
-              "text": "새 투표를 시작할까요?"
+              "text": "새 투표"
             }
           ],
           "images": [],
           "forms": 0,
           "classNames": [
+            "dialog-button",
+            "dialog-head",
+            "dialog-title",
+            "is-primary",
             "material-symbols-rounded",
             "vote-setup",
             "vote-setup__chip",
@@ -2286,7 +2316,6 @@
             "vote-setup__header",
             "vote-setup__hint",
             "vote-setup__hint--warn",
-            "vote-setup__icon",
             "vote-setup__panel",
             "vote-setup__quantity",
             "vote-setup__row",
@@ -2304,15 +2333,28 @@
           "kind": "component",
           "scriptLang": "ts",
           "scriptSetup": true,
-          "headings": [],
+          "headings": [
+            {
+              "level": 2,
+              "id": "",
+              "text": "투표 전에 내 취향을 고를까요?"
+            }
+          ],
           "images": [],
           "forms": 0,
           "classNames": [
+            "dialog-actions",
+            "dialog-button",
+            "dialog-head",
+            "dialog-title",
+            "is-primary",
             "material-symbols-rounded",
             "page-with-hero",
             "section",
             "trip-vote",
             "trip-vote__back",
+            "trip-vote__idle",
+            "trip-vote__panel",
             "vote-return",
             "{"
           ],
@@ -2723,27 +2765,17 @@
           "kind": "page",
           "scriptLang": "ts",
           "scriptSetup": true,
-          "headings": [
-            {
-              "level": 2,
-              "id": "quiz-title",
-              "text": "나의 여행 탑승권 발급 중"
-            }
-          ],
+          "headings": [],
           "images": [],
           "forms": 0,
           "classNames": [
-            "close",
+            "album-action",
             "immersive",
-            "label",
-            "panel",
-            "passport-preview"
+            "passport-preview",
+            "try-quiz"
           ],
           "assetRefs": [
-            "@/assets/backgrounds/friends-airport.jpg",
-            "@/assets/backgrounds/pass-scenes.jpg",
-            "@/assets/backgrounds/travel-choices.webp",
-            "@/assets/backgrounds/travel-quiz-desk.webp"
+            "@/assets/backgrounds/album-quiz.jpg"
           ]
         },
         {
@@ -2923,16 +2955,19 @@
             "app-shell",
             "btn",
             "createModal.isOpen.value",
+            "dialog-actions",
+            "dialog-button",
+            "dialog-close",
+            "dialog-head",
+            "dialog-title",
             "field",
             "filter.value",
             "form-label",
             "form-label-text",
             "getTripStatus(trip)",
-            "ghost",
-            "icon-btn",
+            "is-primary",
             "material-symbols-rounded",
             "modal-card",
-            "modal-header",
             "modal-overlay",
             "my-trips-dashboard",
             "my-trips-timeline",
@@ -2953,13 +2988,11 @@
             "timeline-card-title",
             "timeline-card-vote",
             "travel-paper",
-            "trip-create-actions",
             "trip-create-button",
             "trip-create-card",
             "trip-create-error",
             "trip-create-form",
             "trip-create-hint",
-            "trip-create-intro",
             "trip-create-modal",
             "trip-dashboard-layout",
             "trip-dashboard-main",
@@ -2974,7 +3007,6 @@
             "trip-pagination",
             "trip-query",
             "trip-search-actions",
-            "trip-stamp",
             "trip-tabs",
             "trip-ticket",
             "trip-toolbar",
@@ -3149,23 +3181,74 @@
           "kind": "page",
           "scriptLang": "ts",
           "scriptSetup": true,
-          "headings": [],
+          "headings": [
+            {
+              "level": 3,
+              "id": "",
+              "text": "주변 여행지 {{ routeNearbyPlaces.length }}곳"
+            },
+            {
+              "level": 1,
+              "id": "",
+              "text": "{{ trip.title }}"
+            }
+          ],
           "images": [
             {
               "src": "m.avatarUrl",
               "alt": "m.displayName || '멤버'"
+            },
+            {
+              "src": "placeGallery(place)[0]",
+              "alt": ""
             }
           ],
           "forms": 0,
           "classNames": [
+            "===",
             "[",
             "avatar-img",
+            "avatar-presence-badge",
+            "avatar-tooltip",
+            "avatar-tooltip-status",
             "avatars",
             "avatars-group",
             "full-screen",
+            "map-more-button",
+            "map-more-menu",
+            "map-theme-button",
+            "map-theme-control",
+            "map-theme-popover",
+            "map-theme-swatch",
+            "map-tour-help-button",
+            "mapTheme",
+            "material-symbols-rounded",
+            "members-count",
+            "members-count-tooltip",
+            "members-count-tooltip__member",
+            "members-count-tooltip__status",
+            "members-count-with-tooltip",
+            "nearby-list-toggle",
+            "nearby-menu",
+            "nearby-results",
+            "route-back-link",
             "route-page-section",
             "section",
-            "trip-map-actions"
+            "selected:",
+            "sidebar-content",
+            "sidebar-toggle",
+            "theme.value",
+            "trip-map-actions",
+            "trip-map-buttons",
+            "trip-sidebar-back",
+            "trip-sidebar-meta",
+            "trip-sidebar-meta__row",
+            "trip-sidebar-summary",
+            "trip-sidebar-title",
+            "trip-vote-control",
+            "vote-pending-card",
+            "{",
+            "}"
           ],
           "assetRefs": [
             "@/assets/images/ai-profile.png"
@@ -3400,8 +3483,7 @@
           "classNames": [
             "action-label",
             "action-row",
-            "pick-disc",
-            "taste-actions"
+            "pick-disc"
           ],
           "assetRefs": []
         },
@@ -3473,20 +3555,19 @@
           "images": [],
           "forms": 0,
           "classNames": [
-            "app-shell",
-            "board",
-            "boarding:",
+            "===",
+            "album-side",
+            "boarding",
             "collection-help",
-            "help-tip",
             "material-symbols-rounded",
-            "section",
+            "shown:",
+            "shownView",
+            "side",
+            "side-close",
             "swipe-discovery",
-            "{",
-            "}"
+            "{"
           ],
-          "assetRefs": [
-            "@/assets/backgrounds/travel-friends.webp"
-          ]
+          "assetRefs": []
         },
         {
           "path": "frontend/src/pages/TripInviteAcceptPage.vue",
@@ -3498,37 +3579,24 @@
             {
               "level": 1,
               "id": "",
-              "text": "{{ tr('초대 수락 완료!', 'Invitation accepted!') }}"
+              "text": "{{ problemContent.title }}"
             }
           ],
-          "images": [
-            {
-              "src": "@/assets/backgrounds/arrival-invite.jpg",
-              "alt": ""
-            }
-          ],
+          "images": [],
           "forms": 0,
           "classNames": [
-            "`is-${state}`",
             "app-shell",
-            "arrival-cover",
+            "dialog-button",
             "invite-actions",
-            "invite-button",
             "invite-lead",
-            "invite-loading",
             "invite-page",
             "invite-shell",
             "invite-status",
-            "invite-trip-card",
-            "invite-trip-card__check",
-            "invite-trip-card__pin",
-            "material-symbols-rounded",
-            "primary",
-            "secondary"
+            "invite-symbol",
+            "is-primary",
+            "material-symbols-rounded"
           ],
-          "assetRefs": [
-            "@/assets/backgrounds/arrival-invite.jpg"
-          ]
+          "assetRefs": []
         },
         {
           "path": "frontend/src/pages/UserProfilePage.vue",
@@ -3963,7 +4031,6 @@
             "@/types/trip"
           ],
           "exports": [
-            "NearestTripDto",
             "tripApi"
           ]
         },
@@ -4125,6 +4192,17 @@
           "exports": []
         },
         {
+          "path": "frontend/src/components/common/ExpandableText.test.ts",
+          "relativePath": "src/components/common/ExpandableText.test.ts",
+          "imports": [
+            "./ExpandableText.vue",
+            "@vue/test-utils",
+            "vitest",
+            "vue"
+          ],
+          "exports": []
+        },
+        {
           "path": "frontend/src/components/common/ProfileImage.test.ts",
           "relativePath": "src/components/common/ProfileImage.test.ts",
           "imports": [
@@ -4185,6 +4263,56 @@
           ]
         },
         {
+          "path": "frontend/src/components/home/guestQuiz.ts",
+          "relativePath": "src/components/home/guestQuiz.ts",
+          "imports": [
+            "./travelQuiz"
+          ],
+          "exports": [
+            "readGuestQuiz",
+            "storeGuestQuiz"
+          ]
+        },
+        {
+          "path": "frontend/src/components/home/matchup.test.ts",
+          "relativePath": "src/components/home/matchup.test.ts",
+          "imports": [
+            "./matchup",
+            "./travelQuiz",
+            "vitest"
+          ],
+          "exports": []
+        },
+        {
+          "path": "frontend/src/components/home/matchup.ts",
+          "relativePath": "src/components/home/matchup.ts",
+          "imports": [
+            "./compatibility.json",
+            "@/composables/useTravelType"
+          ],
+          "exports": [
+            "Matchups",
+            "Reading",
+            "barNames",
+            "compatibility",
+            "loadMatchups",
+            "matchup",
+            "named"
+          ]
+        },
+        {
+          "path": "frontend/src/components/home/printMatch.ts",
+          "relativePath": "src/components/home/printMatch.ts",
+          "imports": [
+            "./matchup",
+            "./travelQuiz",
+            "@/assets/backgrounds/pass-scenes.jpg"
+          ],
+          "exports": [
+            "printTicket"
+          ]
+        },
+        {
           "path": "frontend/src/components/home/travelQuiz.test.ts",
           "relativePath": "src/components/home/travelQuiz.test.ts",
           "imports": [
@@ -4196,12 +4324,28 @@
         {
           "path": "frontend/src/components/home/travelQuiz.ts",
           "relativePath": "src/components/home/travelQuiz.ts",
-          "imports": [],
+          "imports": [
+            "./questions.json",
+            "./reasons.json",
+            "./results.json",
+            "@/composables/useTravelType"
+          ],
           "exports": [
-            "Choice",
+            "Quiz",
+            "Submission",
+            "analyze",
+            "cardUrl",
+            "cards",
+            "cleanName",
             "interests",
-            "questions",
-            "travelResult"
+            "inviteHash",
+            "mbtis",
+            "nameLimit",
+            "readFriend",
+            "score",
+            "shuffle",
+            "validQuiz",
+            "why"
           ]
         },
         {
@@ -4244,18 +4388,6 @@
           "imports": [
             "./AppHeader.vue",
             "@vue/test-utils",
-            "vitest"
-          ],
-          "exports": []
-        },
-        {
-          "path": "frontend/src/components/layout/OnboardingHeader.test.ts",
-          "relativePath": "src/components/layout/OnboardingHeader.test.ts",
-          "imports": [
-            "./OnboardingHeader.vue",
-            "@/stores/onboarding.store",
-            "@vue/test-utils",
-            "pinia",
             "vitest"
           ],
           "exports": []
@@ -4428,6 +4560,18 @@
           "exports": []
         },
         {
+          "path": "frontend/src/components/onboarding/TripTasteCard.test.ts",
+          "relativePath": "src/components/onboarding/TripTasteCard.test.ts",
+          "imports": [
+            "./TripTasteCard.vue",
+            "@/api/onboarding.api",
+            "@vue/test-utils",
+            "pinia",
+            "vitest"
+          ],
+          "exports": []
+        },
+        {
           "path": "frontend/src/components/place/PlaceDiscoveryPanel.test.ts",
           "relativePath": "src/components/place/PlaceDiscoveryPanel.test.ts",
           "imports": [
@@ -4509,6 +4653,7 @@
           "relativePath": "src/components/voting/TripVoteFlow.test.ts",
           "imports": [
             "@/components/voting/TripVoteFlow.vue",
+            "@/stores/onboarding.store",
             "@/types/voting",
             "@vue/test-utils",
             "pinia",
@@ -4615,6 +4760,23 @@
           ]
         },
         {
+          "path": "frontend/src/composables/useNextTrip.ts",
+          "relativePath": "src/composables/useNextTrip.ts",
+          "imports": [
+            "@/api/itinerary.api",
+            "@/api/trip.api",
+            "@/api/voting.api",
+            "@/i18n/ui-localizer",
+            "@/types/itinerary",
+            "@/types/trip",
+            "@/utils/nextTripStep",
+            "vue"
+          ],
+          "exports": [
+            "useNextTrip"
+          ]
+        },
+        {
           "path": "frontend/src/composables/useStoryView.ts",
           "relativePath": "src/composables/useStoryView.ts",
           "imports": [
@@ -4696,6 +4858,7 @@
           "relativePath": "src/composables/useTravelType.ts",
           "imports": [
             "@/api/http",
+            "@/components/home/travelQuiz",
             "@/stores/auth.store",
             "vue"
           ],
@@ -4876,7 +5039,6 @@
           "relativePath": "src/pages/SwipePage.test.ts",
           "imports": [
             "./SwipePage.vue",
-            "@/stores/auth.store",
             "@vue/test-utils",
             "pinia",
             "vitest"
@@ -4888,6 +5050,7 @@
           "relativePath": "src/pages/TripInviteAcceptPage.test.ts",
           "imports": [
             "./TripInviteAcceptPage.vue",
+            "@/utils/tripInvite",
             "@vue/test-utils",
             "vitest"
           ],
@@ -5025,9 +5188,9 @@
           "relativePath": "src/router/guards.ts",
           "imports": [
             "@/stores/auth.store",
-            "@/stores/onboarding.store",
             "@/stores/swipe.store",
             "@/stores/voting.store",
+            "@/utils/tripInvite",
             "vue-router"
           ],
           "exports": [
@@ -5044,10 +5207,11 @@
           "exports": []
         },
         {
-          "path": "frontend/src/router/onboarding-guard.test.ts",
-          "relativePath": "src/router/onboarding-guard.test.ts",
+          "path": "frontend/src/router/member-entry-guard.test.ts",
+          "relativePath": "src/router/member-entry-guard.test.ts",
           "imports": [
             "./guards",
+            "@/utils/tripInvite",
             "pinia",
             "vitest",
             "vue-router"
@@ -5096,6 +5260,7 @@
             "@/realtime/collaborationSession",
             "@/stores/onboarding.store",
             "@/types/auth",
+            "@/utils/tripInvite",
             "pinia",
             "vue"
           ],
@@ -5109,6 +5274,7 @@
           "imports": [
             "./onboarding.store",
             "@/api/onboarding.api",
+            "@/types/onboarding",
             "pinia",
             "vitest"
           ],
@@ -5551,6 +5717,7 @@
             "TripDetailMember",
             "TripFilter",
             "TripInvite",
+            "TripInvitePreview",
             "TripInviteStatus",
             "TripListParams",
             "TripMember",
@@ -5717,6 +5884,37 @@
           ]
         },
         {
+          "path": "frontend/src/utils/nextTripStep.test.ts",
+          "relativePath": "src/utils/nextTripStep.test.ts",
+          "imports": [
+            "./nextTripStep",
+            "@/types/itinerary",
+            "@/types/trip",
+            "@/types/voting",
+            "vitest"
+          ],
+          "exports": []
+        },
+        {
+          "path": "frontend/src/utils/nextTripStep.ts",
+          "relativePath": "src/utils/nextTripStep.ts",
+          "imports": [
+            "@/types/itinerary",
+            "@/types/trip",
+            "@/types/voting"
+          ],
+          "exports": [
+            "TripProgress",
+            "TripStep",
+            "TripStepKind",
+            "isTodo",
+            "koreaToday",
+            "nextTripStep",
+            "pickNextTrip",
+            "tripTiming"
+          ]
+        },
+        {
           "path": "frontend/src/utils/pathSimplification.test.ts",
           "relativePath": "src/utils/pathSimplification.test.ts",
           "imports": [
@@ -5743,6 +5941,29 @@
             "getItem",
             "removeItem",
             "setItem"
+          ]
+        },
+        {
+          "path": "frontend/src/utils/tripInvite.test.ts",
+          "relativePath": "src/utils/tripInvite.test.ts",
+          "imports": [
+            "./tripInvite",
+            "@/types/trip",
+            "vitest"
+          ],
+          "exports": []
+        },
+        {
+          "path": "frontend/src/utils/tripInvite.ts",
+          "relativePath": "src/utils/tripInvite.ts",
+          "imports": [
+            "@/types/trip"
+          ],
+          "exports": [
+            "clearPendingInvite",
+            "findShareableInvite",
+            "readPendingInvite",
+            "savePendingInvite"
           ]
         },
         {
@@ -6007,6 +6228,30 @@
           "animations": []
         },
         {
+          "path": "frontend/src/styles/dialog.css",
+          "relativePath": "src/styles/dialog.css",
+          "importsTailwind": false,
+          "tokens": [
+            "--dialog-control",
+            "--dialog-control-radius",
+            "--dialog-radius",
+            "--dialog-shadow",
+            "--dialog-space"
+          ],
+          "classes": [
+            "dialog-actions",
+            "dialog-button",
+            "dialog-close",
+            "dialog-head",
+            "dialog-text-button",
+            "dialog-title",
+            "is-danger",
+            "is-primary",
+            "material-symbols-rounded"
+          ],
+          "animations": []
+        },
+        {
           "path": "frontend/src/styles/editorial-banner.css",
           "relativePath": "src/styles/editorial-banner.css",
           "importsTailwind": false,
@@ -6050,9 +6295,7 @@
             "app-layout",
             "auth-modern-form",
             "bars",
-            "board-cell",
             "boarding",
-            "btn",
             "community-paper",
             "copy",
             "featured-photo",
@@ -6072,7 +6315,6 @@
             "muted",
             "my-trips-timeline",
             "nav",
-            "next-batch",
             "page-hero__gradient",
             "page-hero__lead",
             "page-hero__title",
@@ -6081,13 +6323,11 @@
             "passport",
             "photos",
             "place-detail-panel",
-            "place-tile",
             "post-type",
             "pref-heading",
             "pref-panel",
             "pref-panel__head",
             "preferences",
-            "primary",
             "recent-head",
             "region",
             "search-card",
@@ -6118,11 +6358,8 @@
             "story-toolbar",
             "story-topics",
             "swipe-discovery",
-            "taste-heading",
-            "taste-top",
             "text-muted",
             "ticket",
-            "tile-title",
             "timeline-card",
             "timeline-card-avatar-wrapper",
             "timeline-card-date",
@@ -6131,11 +6368,9 @@
             "topbar",
             "travel-paper",
             "trip-create-button",
-            "trip-create-card",
             "trip-list-head",
             "trip-query",
             "trip-search-actions",
-            "trip-settings-card",
             "trip-tabs",
             "trip-toolbar",
             "webp",
@@ -6262,20 +6497,16 @@
           ],
           "classes": [
             "active",
-            "btn",
             "field",
             "form-label",
-            "icon-btn",
             "is-active",
             "is-undated",
             "legal-region-input-wrap",
             "legal-region-options",
             "material-symbols-rounded",
-            "modal-header",
             "my-trips-dashboard",
             "my-trips-timeline",
             "my-trips-timeline-wrapper",
-            "primary",
             "timeline-card",
             "timeline-card-actions",
             "timeline-card-avatar-wrapper",
@@ -6290,13 +6521,11 @@
             "timeline-card-title",
             "timeline-card-vote",
             "travel-paper",
-            "trip-create-actions",
             "trip-create-button",
             "trip-create-card",
             "trip-create-error",
             "trip-create-form",
             "trip-create-hint",
-            "trip-create-intro",
             "trip-create-modal",
             "trip-dashboard-layout",
             "trip-dashboard-main",
@@ -6311,7 +6540,6 @@
             "trip-pagination",
             "trip-query",
             "trip-search-actions",
-            "trip-stamp",
             "trip-tabs",
             "trip-ticket",
             "trip-toolbar",
@@ -7192,12 +7420,12 @@
         }
       ],
       "summary": {
-        "routes": 18,
+        "routes": 17,
         "pages": 22,
-        "components": 70,
-        "sourceFiles": 170,
-        "styleFiles": 19,
-        "typeScriptSignals": 261
+        "components": 73,
+        "sourceFiles": 180,
+        "styleFiles": 20,
+        "typeScriptSignals": 274
       }
     },
     {

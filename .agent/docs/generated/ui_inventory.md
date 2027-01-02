@@ -6,7 +6,7 @@
 
 | 이름 | 타입 | 경로 | 상태 | 프레임워크 | 언어 | 요약 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| frontend | frontend | `frontend` | active | Vue | TypeScript | routes 18, pages 22, components 70 |
+| frontend | frontend | `frontend` | active | Vue | TypeScript | routes 17, pages 22, components 73 |
 | backend | backend | `backend` | active | Spring Boot | - | active |
 
 ## Frontend
@@ -26,10 +26,9 @@
 | `/verify-email` | VerifyEmail | `src/pages/VerifyEmailPage.vue` | 공개 | 예 |
 | `/reset-password` | ResetPassword | `src/pages/ResetPasswordPage.vue` | 공개 | 아니오 |
 | `/home` | Home | `src/pages/HomePage.vue` | 필요 | 아니오 |
-| `/onboarding/preferences` | OnboardingPreferences | `src/pages/SwipePage.vue` | 필요 | 아니오 |
-| `/search` | Search | `src/pages/SearchResultsPage.vue` | 필요 | 아니오 |
+| `/onboarding/preferences` | Home | `src/pages/SearchResultsPage.vue` | 필요 | 아니오 |
 | `/my-trips` | MyTrips | `src/pages/MyTripsPage.vue` | 필요 | 아니오 |
-| `/trip-invites/:inviteCode` | TripInviteAccept | `src/pages/TripInviteAcceptPage.vue` | 필요 | 아니오 |
+| `/trip-invites/:inviteCode` | TripInviteAccept | `src/pages/TripInviteAcceptPage.vue` | 공개 | 아니오 |
 | `/swipe` | Swipe | `src/pages/SwipePage.vue` | 필요 | 아니오 |
 | `/trips/:tripId/swipe` | Route | `src/pages/RoutePage.vue` | 필요 | 아니오 |
 | `/trips/:tripId/vote` | TripVote | `src/pages/CommunityPage.vue` | 공개 | 아니오 |
@@ -129,7 +128,7 @@
 - headings: h2 {{ title }}
 - forms: 0, images: 0
 - asset refs: 없음
-- classes: ``is-${tone}``, `confirm-dialog`, `confirm-dialog__actions`, `confirm-dialog__backdrop`, `confirm-dialog__cancel`, `confirm-dialog__card`, `confirm-dialog__confirm`, `confirm-dialog__copy`, `confirm-dialog__icon`, `material-symbols-rounded`
+- classes: `===`, `confirm-dialog`, `confirm-dialog__actions`, `confirm-dialog__backdrop`, `confirm-dialog__cancel`, `confirm-dialog__card`, `confirm-dialog__confirm`, `confirm-dialog__copy`, `dialog-actions`, `dialog-button`, `dialog-title`, `tone`
 
 #### frontend/src/components/common/EmptyState.vue
 
@@ -148,6 +147,15 @@
 - forms: 0, images: 0
 - asset refs: 없음
 - classes: `bg-brand-violet`, `flex`, `flex-col`, `font-bold`, `hover:bg-brand-violet/90`, `items-center`, `justify-center`, `material-symbols-rounded`, `mb-4`, `px-6`, `py-2`, `py-20`, `rounded-full`, `text-5xl`, `text-brand-rose`, `text-center`, `text-muted`, `text-sm`, `text-white`, `transition-colors`
+
+#### frontend/src/components/common/ExpandableText.vue
+
+- 종류: component
+- script: setup / ts
+- headings: 없음
+- forms: 0, images: 0
+- asset refs: 없음
+- classes: `!open`, `clamped:`, `expandable-text`, `material-symbols-rounded`, `{`, `}`
 
 #### frontend/src/components/common/FollowListModal.vue
 
@@ -243,10 +251,19 @@
 
 - 종류: component
 - script: setup / ts
-- headings: h1 다음 추억은 어디서 만들까요?, h2 {{chapters[page]}}
-- forms: 0, images: 2
-- asset refs: `@/assets/film/anniversary.jpg`, `@/assets/film/breakfast.jpg`, `@/assets/film/couple.jpg`, `@/assets/film/family.jpg`, `@/assets/film/friends.jpg`, `@/assets/film/leaves.jpg`, `@/assets/film/ordinary.jpg`, `@/assets/film/parents.jpg`, `@/assets/film/petals.jpg`, `@/assets/film/snow.jpg`, `@/assets/film/solo.jpg`, `@/assets/film/summer-coast.jpg`, `@/assets/film/traces.jpg`, `@/assets/film/valley.jpg`, `@/assets/film/walks.jpg`, `@/assets/film/white-album.jpg`, `@/assets/images/soomgil.svg`
-- classes: `chapter`, `close-print`, `copy`, `dot`, `exit-album`, `exposure`, `film`, `film-brand`, `film-controls`, `film-frame`, `intro-label`, `negative`, `next-actions`, `pager`, `reel`, `sequence`, `stage`, `stamp`, `start-trip`, `track`, `{landscape:shot.wide}`, `{loaded,ready}`, `{wide:memories[index]?.wide}`
+- headings: h2 {{spread.title}}, h1 다음 추억은 어디서 만들까요?
+- forms: 0, images: 3
+- asset refs: `@/assets/backgrounds/album-start.jpg`, `@/assets/film/anniversary.jpg`, `@/assets/film/breakfast.jpg`, `@/assets/film/couple.jpg`, `@/assets/film/family.jpg`, `@/assets/film/friends.jpg`, `@/assets/film/landing-paper.jpg`, `@/assets/film/leaves.jpg`, `@/assets/film/ordinary.jpg`, `@/assets/film/parents.jpg`, `@/assets/film/petals.jpg`, `@/assets/film/room-map-phone.webp`, `@/assets/film/room-map.webp`, `@/assets/film/snow.jpg`, `@/assets/film/solo.jpg`, `@/assets/film/summer-coast.jpg`, `@/assets/film/traces.jpg`, `@/assets/film/valley.jpg`, `@/assets/film/walks.jpg`, `@/assets/images/soomgil.svg`
+- classes: `album-action`, `album-scroll`, `chapter`, `close-print`, `copy`, `exposure`, `film`, `film-brand`, `film-frame`, `film-print`, `finale`, `negative`, `next-actions`, `reel`, `screen`, `scroll-hint`, `sequence`, `stage`, `start-trip`, `track`, `{landscape:shot.wide}`, `{screen:shot.screen}`, `{wide:prints[index]?.wide}`
+
+#### frontend/src/components/home/GuestQuizPrompt.vue
+
+- 종류: component
+- script: setup / ts
+- headings: h2 로그인 전에 검사한 결과를 내 계정에 저장할까요?
+- forms: 0, images: 1
+- asset refs: 없음
+- classes: `choices`, `close`, `guest-quiz`
 
 #### frontend/src/components/home/HomeDiscovery.vue
 
@@ -284,6 +301,15 @@
 - asset refs: `@/assets/backgrounds/pass-scenes.jpg`
 - classes: 없음
 
+#### frontend/src/components/home/TicketIcon.vue
+
+- 종류: component
+- script: setup / ts
+- headings: 없음
+- forms: 0, images: 0
+- asset refs: 없음
+- classes: 없음
+
 #### frontend/src/components/home/TravelGallery.vue
 
 - 종류: component
@@ -297,10 +323,10 @@
 
 - 종류: component
 - script: setup / ts
-- headings: h2 마음에 드는 풍경 4장을 골라주세요
-- forms: 0, images: 1
-- asset refs: `@/assets/backgrounds/film-pass-friends.jpg`, `@/assets/backgrounds/pass-scenes.jpg`, `@/assets/backgrounds/travel-choices.webp`, `@/assets/images/soomgil.svg`
-- classes: `album-action`, `album-link`, `choices`, `close`, `done`, `invite`, `issued:`, `primary`, `quiz-link`, `travel-choice`, `travel-result`, `travel-test`, `{`, `}`
+- headings: h2 {{invitationCard?.name??(invited?companionNames[invited.code]:'')}}
+- forms: 0, images: 2
+- asset refs: `/travel-quiz/passport-seals.jpg`, `@/assets/backgrounds/film-pass-friends.jpg`, `@/assets/backgrounds/pass-scenes.jpg`
+- classes: `album-action`, `album-link`, `close`, `invite`, `invite-art`, `invite-copy`, `invite-from`, `invite-line`, `invite-next`, `invite-story`, `legacy`, `portraits`, `primary`, `print`, `quiz-link`, `quiz-v5`, `ticket-view`, `top`, `travel-test`, `{journey:[`, `{letter:step===`, `{ready:printFile}`
 
 #### frontend/src/components/itinerary/RouteTransportPanel.vue
 
@@ -355,15 +381,6 @@
 - forms: 0, images: 0
 - asset refs: 없음
 - classes: `paper-grain`
-
-#### frontend/src/components/layout/OnboardingHeader.vue
-
-- 종류: component
-- script: setup / ts
-- headings: 없음
-- forms: 0, images: 1
-- asset refs: `@/assets/images/soomgil.svg`
-- classes: `material-symbols-rounded`, `onboarding-header`, `onboarding-header__actions`, `onboarding-header__brand`, `onboarding-header__inner`, `onboarding-header__message`, `onboarding-header__progress`
 
 #### frontend/src/components/layout/TravelCompanion.vue
 
@@ -500,6 +517,15 @@
 - asset refs: 없음
 - classes: `===`, `active:`, `index`, `material-symbols-rounded`, `stepIndex`, `swipe-tour`, `swipe-tour-actions`, `swipe-tour-backdrop`, `swipe-tour-card`, `swipe-tour-footer`, `swipe-tour-next`, `swipe-tour-previous`, `swipe-tour-progress`, `swipe-tour-spotlight`, `swipe-tour-topline`, `{`, `}`
 
+#### frontend/src/components/onboarding/TripTasteCard.vue
+
+- 종류: component
+- script: setup / ts
+- headings: 없음
+- forms: 0, images: 0
+- asset refs: 없음
+- classes: ``is-${view}``, `dialog-button`, `dialog-close`, `is-primary`, `material-symbols-rounded`, `taste-actions`, `taste-card`, `taste-chip`, `taste-done`
+
 #### frontend/src/components/place/PlaceDiscoveryPanel.vue
 
 - 종류: component
@@ -594,28 +620,28 @@
 
 - 종류: component
 - script: setup / ts
-- headings: h3 luggage 여행 관리, h4 여행 삭제, h4 초대 링크 공유, h4 참여 중인 멤버
+- headings: h3 여행 관리, h4 초대 링크
 - forms: 1, images: 0
 - asset refs: 없음
-- classes: `===`, `[`, `advanced-modal`, `advanced-overlay`, `btn`, `danger-button`, `danger-zone`, `delete-confirmation`, `field`, `form-label`, `form-label-text`, `ghost`, `icon-btn`, `invite-action-btn`, `invite-action-btn--ghost`, `invite-action-btn--primary`, `invite-actions`, `invite-error`, `invite-link-box`, `invite-link-icon`, `invite-share-section`, `managed-trip`, `management-section`, `management-section-head`, `management-section-icon`, `management-section-icon--danger`, `material-symbols-rounded`, `member-avatar`, `member-count`, `member-info`
+- classes: `===`, `active:`, `activeTab`, `dialog-close`, `dialog-head`, `dialog-text-button`, `dialog-title`, `field`, `invite-meta`, `invite-url`, `is-danger`, `material-symbols-rounded`, `modal-overlay`, `open,`, `settings-body`, `settings-delete`, `settings-field`, `settings-form`, `settings-members`, `settings-notice`, `settings-tabs`, `show:`, `trip-settings-card`, `trip-settings-overlay`, `{`
 
 #### frontend/src/components/voting/OwnerVoteSetupPanel.vue
 
 - 종류: component
 - script: setup / ts
-- headings: h1 새 투표를 시작할까요?
+- headings: h1 새 투표
 - forms: 0, images: 0
 - asset refs: 없음
-- classes: `material-symbols-rounded`, `vote-setup`, `vote-setup__chip`, `vote-setup__chip-remove`, `vote-setup__chips`, `vote-setup__cta`, `vote-setup__destination`, `vote-setup__error`, `vote-setup__footer`, `vote-setup__header`, `vote-setup__hint`, `vote-setup__hint--warn`, `vote-setup__icon`, `vote-setup__panel`, `vote-setup__quantity`, `vote-setup__row`, `vote-setup__row--question`, `vote-setup__row--regions`, `vote-setup__row-copy`, `vote-setup__stepper`, `vote-setup__title`
+- classes: `dialog-button`, `dialog-head`, `dialog-title`, `is-primary`, `material-symbols-rounded`, `vote-setup`, `vote-setup__chip`, `vote-setup__chip-remove`, `vote-setup__chips`, `vote-setup__cta`, `vote-setup__destination`, `vote-setup__error`, `vote-setup__footer`, `vote-setup__header`, `vote-setup__hint`, `vote-setup__hint--warn`, `vote-setup__panel`, `vote-setup__quantity`, `vote-setup__row`, `vote-setup__row--question`, `vote-setup__row--regions`, `vote-setup__row-copy`, `vote-setup__stepper`, `vote-setup__title`
 
 #### frontend/src/components/voting/TripVoteFlow.vue
 
 - 종류: component
 - script: setup / ts
-- headings: 없음
+- headings: h2 투표 전에 내 취향을 고를까요?
 - forms: 0, images: 0
 - asset refs: 없음
-- classes: `material-symbols-rounded`, `page-with-hero`, `section`, `trip-vote`, `trip-vote__back`, `vote-return`, `{`
+- classes: `dialog-actions`, `dialog-button`, `dialog-head`, `dialog-title`, `is-primary`, `material-symbols-rounded`, `page-with-hero`, `section`, `trip-vote`, `trip-vote__back`, `trip-vote__idle`, `trip-vote__panel`, `vote-return`, `{`
 
 #### frontend/src/components/voting/VoteCandidateDeck.vue
 
@@ -702,10 +728,10 @@
 
 - 종류: page
 - script: setup / ts
-- headings: h2 나의 여행 탑승권 발급 중
+- headings: 없음
 - forms: 0, images: 0
-- asset refs: `@/assets/backgrounds/friends-airport.jpg`, `@/assets/backgrounds/pass-scenes.jpg`, `@/assets/backgrounds/travel-choices.webp`, `@/assets/backgrounds/travel-quiz-desk.webp`
-- classes: `close`, `immersive`, `label`, `panel`, `passport-preview`
+- asset refs: `@/assets/backgrounds/album-quiz.jpg`
+- classes: `album-action`, `immersive`, `passport-preview`, `try-quiz`
 
 #### frontend/src/pages/LoginPage.vue
 
@@ -732,7 +758,7 @@
 - headings: h1 내 여행, h3 {{ trip.title }}, h3 새 여행 만들기
 - forms: 1, images: 1
 - asset refs: 없음
-- classes: `===`, `[getStatusCls(trip),`, `active`, `active:`, `activeFilter`, `album-cover`, `album-trips`, `app-shell`, `btn`, `createModal.isOpen.value`, `field`, `filter.value`, `form-label`, `form-label-text`, `getTripStatus(trip)`, `ghost`, `icon-btn`, `material-symbols-rounded`, `modal-card`, `modal-header`, `modal-overlay`, `my-trips-dashboard`, `my-trips-timeline`, `my-trips-timeline-wrapper`, `primary`, `show:`, `timeline-card`, `timeline-card-actions`, `timeline-card-avatar-wrapper`, `timeline-card-badges`
+- classes: `===`, `[getStatusCls(trip),`, `active`, `active:`, `activeFilter`, `album-cover`, `album-trips`, `app-shell`, `btn`, `createModal.isOpen.value`, `dialog-actions`, `dialog-button`, `dialog-close`, `dialog-head`, `dialog-title`, `field`, `filter.value`, `form-label`, `form-label-text`, `getTripStatus(trip)`, `is-primary`, `material-symbols-rounded`, `modal-card`, `modal-overlay`, `my-trips-dashboard`, `my-trips-timeline`, `my-trips-timeline-wrapper`, `primary`, `show:`, `timeline-card`
 
 #### frontend/src/pages/NotFoundPage.vue
 
@@ -774,10 +800,10 @@
 
 - 종류: page
 - script: setup / ts
-- headings: 없음
-- forms: 0, images: 1
+- headings: h3 주변 여행지 {{ routeNearbyPlaces.length }}곳, h1 {{ trip.title }}
+- forms: 0, images: 2
 - asset refs: `@/assets/images/ai-profile.png`
-- classes: `[`, `avatar-img`, `avatars`, `avatars-group`, `full-screen`, `route-page-section`, `section`, `trip-map-actions`
+- classes: `===`, `[`, `avatar-img`, `avatar-presence-badge`, `avatar-tooltip`, `avatar-tooltip-status`, `avatars`, `avatars-group`, `full-screen`, `map-more-button`, `map-more-menu`, `map-theme-button`, `map-theme-control`, `map-theme-popover`, `map-theme-swatch`, `map-tour-help-button`, `mapTheme`, `material-symbols-rounded`, `members-count`, `members-count-tooltip`, `members-count-tooltip__member`, `members-count-tooltip__status`, `members-count-with-tooltip`, `nearby-list-toggle`, `nearby-menu`, `nearby-results`, `route-back-link`, `route-page-section`, `section`, `selected:`
 
 #### frontend/src/pages/SearchResultsPage.vue
 
@@ -804,7 +830,7 @@
 - headings: 없음
 - forms: 0, images: 0
 - asset refs: 없음
-- classes: `action-label`, `action-row`, `pick-disc`, `taste-actions`
+- classes: `action-label`, `action-row`, `pick-disc`
 
 #### frontend/src/pages/SwipeBurst.vue
 
@@ -839,17 +865,17 @@
 - script: setup / ts
 - headings: 없음
 - forms: 0, images: 0
-- asset refs: `@/assets/backgrounds/travel-friends.webp`
-- classes: `app-shell`, `board`, `boarding:`, `collection-help`, `help-tip`, `material-symbols-rounded`, `section`, `swipe-discovery`, `{`, `}`
+- asset refs: 없음
+- classes: `===`, `album-side`, `boarding`, `collection-help`, `material-symbols-rounded`, `shown:`, `shownView`, `side`, `side-close`, `swipe-discovery`, `{`
 
 #### frontend/src/pages/TripInviteAcceptPage.vue
 
 - 종류: page
 - script: setup / ts
-- headings: h1 {{ tr('초대 수락 완료!', 'Invitation accepted!') }}
-- forms: 0, images: 1
-- asset refs: `@/assets/backgrounds/arrival-invite.jpg`
-- classes: ``is-${state}``, `app-shell`, `arrival-cover`, `invite-actions`, `invite-button`, `invite-lead`, `invite-loading`, `invite-page`, `invite-shell`, `invite-status`, `invite-trip-card`, `invite-trip-card__check`, `invite-trip-card__pin`, `material-symbols-rounded`, `primary`, `secondary`
+- headings: h1 {{ problemContent.title }}
+- forms: 0, images: 0
+- asset refs: 없음
+- classes: `app-shell`, `dialog-button`, `invite-actions`, `invite-lead`, `invite-page`, `invite-shell`, `invite-status`, `invite-symbol`, `is-primary`, `material-symbols-rounded`
 
 #### frontend/src/pages/UserProfilePage.vue
 
@@ -899,6 +925,12 @@
 
 - Tailwind import: 없음
 - tokens: `--edge`, `--heart-color`, `--reader-ink`, `--sky`
+- animations: 없음
+
+#### frontend/src/styles/dialog.css
+
+- Tailwind import: 없음
+- tokens: `--dialog-control`, `--dialog-control-radius`, `--dialog-radius`, `--dialog-shadow`, `--dialog-space`
 - animations: 없음
 
 #### frontend/src/styles/editorial-banner.css
