@@ -1,20 +1,26 @@
 services:
-  postgres:
-    image: postgres:16-alpine
+  mysql:
+    image: mysql:8.4
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${DB_NAME:-soomgil}
-      POSTGRES_PASSWORD: ${DB_PASSWORD:-change-me}
-      POSTGRES_USER: ${DB_USERNAME:-soomgil}
+      MYSQL_DATABASE: ${DB_NAME:-soomgil}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-change-me}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-change-me-root}
+      # backend/docker/mysql/init의 권한 설정이 이 계정 이름을 쓰므로 .env로 바꾸지 않는다.
+      MYSQL_USER: soomgil
     ports:
-      - '${DB_PORT:-5432}:5432'
+      - '${DB_PORT:-3306}:3306'
     volumes:
-      - postgres-data:/var/lib/postgresql/data
+      - mysql-data:/var/lib/mysql
+      - ./backend/docker/mysql/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U ${DB_USERNAME:-soomgil} -d ${DB_NAME:-soomgil}']
+      # 초기화 중인 임시 서버는 TCP를 열지 않으므로 127.0.0.1로 확인한다.
+      test: ['CMD-SHELL', 'mysqladmin ping -h 127.0.0.1 -usoomgil -p"$$MYSQL_PASSWORD" --silent']
       interval: 10s
       timeout: 5s
       retries: 5
+      # 첫 실행은 데이터 폴더를 만드느라 몇 분 걸릴 수 있다.
+      start_period: 300s
 
   redis:
     image: redis:7-alpine
@@ -86,8 +92,9 @@ services:
       SERVER_PORT: 8080
       # 로컬 Prometheus가 로그인 없이 지표를 읽도록 허용한다. compose.aws.yaml에는 넣지 않는다.
       PROMETHEUS_ENDPOINT_PUBLIC: 'true'
-      DB_HOST: postgres
-      DB_PORT: 5432
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USERNAME: soomgil
       REDIS_HOST: redis
       REDIS_PORT: 6379
       # Defaults to Mailpit. Set MAIL_HOST/MAIL_PORT and the SMTP options in .env
@@ -136,7 +143,7 @@ services:
       - ./backend:/workspace
       - backend-gradle-cache:/root/.gradle
     depends_on:
-      postgres:
+      mysql:
         condition: service_healthy
       redis:
         condition: service_healthy
@@ -194,7 +201,7 @@ services:
       - prometheus
 
 volumes:
-  postgres-data:
+  mysql-data:
   redis-data:
   minio-data:
   backend-gradle-cache:
